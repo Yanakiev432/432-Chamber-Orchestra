@@ -27,7 +27,7 @@
   let cfg;
   let bar;
   const bg = document.documentElement.lang.toLowerCase().startsWith('bg');
-  const labels = bg ? {title:'Статистика на посещенията',text:'Разрешавате ли анонимизирано измерване на използването на сайта чрез Google Analytics? Рекламното проследяване е изключено. Можете да промените избора си по всяко време.',yes:'Разрешавам статистиката',no:'Отказвам',settings:'Настройки за статистика'} : {title:'Website statistics',text:'Allow Google Analytics to measure website usage? Advertising tracking is disabled. You can change your choice at any time.',yes:'Allow analytics',no:'Decline',settings:'Analytics settings'};
+  const labels = bg ? {title:'Статистика на посещенията',text:'Разрешавате ли измерване на използването на сайта чрез Google Analytics? Рекламното проследяване е изключено. Можете да промените избора си по всяко време.',yes:'Разрешавам статистиката',no:'Отказвам',settings:'Настройки за статистика'} : {title:'Website statistics',text:'Allow Google Analytics to measure website usage? Advertising tracking is disabled. You can change your choice at any time.',yes:'Allow analytics',no:'Decline',settings:'Analytics settings'};
   // No Google resources are requested until an affirmative consent choice.
   const gtag = function(){ window.dataLayer.push(arguments); };
   function loadTag() {
