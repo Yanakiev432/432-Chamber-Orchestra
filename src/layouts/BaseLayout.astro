@@ -35,6 +35,15 @@ const seoAlternate = alternateHref === null ? null : alternate;
     <Header lang={lang} nav={content.nav} alternateLang={content.alternateLang} alternateHref={alternate} />
     <main class="bg-brand-bg">
       <slot />
+      {["/bg/shop/", "/en/shop/", "/bg/recordings/", "/en/recordings/"].includes(Astro.url.pathname.replace(/\/?$/, "/")) && (
+        <section class="section" aria-label={lang === "bg" ? "Предишни покупки" : "Previous purchases"}>
+          <div class="container">
+            <h2>{lang === "bg" ? "Предишни покупки" : "Previous purchases"}</h2>
+            <p>{lang === "bg" ? "Ако сте закупили записи през предишния ни онлайн магазин, влезте в съществуващия си клиентски профил. Новите покупки се извършват през Bandcamp." : "If you purchased recordings through our previous online shop, sign in to your existing customer account. New purchases are handled through Bandcamp."}</p>
+            <p><a href="/en/my-account/">{lang === "bg" ? "Вход за предишни покупки" : "Sign in for previous purchases"}</a></p>
+          </div>
+        </section>
+      )}
     </main>
     <Footer footer={content.footer} />
   </body>
