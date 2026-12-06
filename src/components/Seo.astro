@@ -25,10 +25,8 @@ const {
 // Configured Astro site is always absolute, even without PUBLIC_SITE_URL.
 const siteUrl = (Astro.site ?? new URL("https://432hz-orchestra.com/")).toString().replace(/\/$/, "");
 const previewMode = import.meta.env.PUBLIC_PREVIEW_MODE === "true";
-const toUrl = (path: string) => {
-  if (/^https?:\/\//.test(path)) return path;
-  return siteUrl ? `${siteUrl}${path.startsWith("/") ? path : `/${path}`}` : path;
-};
+// Serialize IRI paths as valid absolute URLs, matching the sitemap representation.
+const toUrl = (path: string) => new URL(path.startsWith("/") || /^https?:\/\//.test(path) ? path : `/${path}`, `${siteUrl}/`).href;
 
 const canonical = toUrl(canonicalHref);
 const alternate = alternateHref ? toUrl(alternateHref) : null;
