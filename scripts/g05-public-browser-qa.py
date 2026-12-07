@@ -63,6 +63,21 @@ async def home(page,site,lang,device):
     await page.evaluate("document.fonts.ready")
     dims=await page.evaluate("""() => ({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,scrollWidth:document.documentElement.scrollWidth})""")
     expected=DEVICES[device]["viewport"]
+    if dims["width"]!=expected["width"] or abs(dims["height"]-expected["height"])>1 or dims["scrollWidth"]>expected["width"]+2:
+        diagnostic=await page.evaluate("""() => {
+          const w=document.documentElement.clientWidth, v=visualViewport;
+          const elements=[...document.querySelectorAll('body *')].map(e=>{
+            const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+            return {tag:e.tagName.toLowerCase(),id:e.id||'',className:typeof e.className==='string'?e.className.slice(0,200):'svg',
+              left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),
+              scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,position:s.position,overflowX:s.overflowX,
+              whiteSpace:s.whiteSpace,display:s.display};
+          }).filter(x=>x.width>0&&x.right>390+2).sort((a,b)=>b.right-a.right).slice(0,20);
+          return {innerWidth,innerHeight,clientWidth:w,scrollWidth:document.documentElement.scrollWidth,
+             visualWidth:v.width,visualHeight:v.height,visualScale:v.scale,screenWidth:screen.width,
+             viewport:document.querySelector('meta[name=viewport]')?.content,overflow:elements};
+        }""")
+        print("G05_VIEWPORT_DIAGNOSTIC "+json.dumps({"site":site,"locale":lang,"device":device,**diagnostic},ensure_ascii=True),flush=True)
     need(dims["width"]==expected["width"] and abs(dims["height"]-expected["height"])<=1,"ACTUAL_VIEWPORT_MISMATCH")
     need(dims["scrollWidth"]<=dims["width"]+2,"HORIZONTAL_OVERFLOW_"+str(dims["scrollWidth"]))
     png=await page.screenshot(scale='css',timeout=10000,animations='disabled')
