@@ -1,8 +1,8 @@
 {
   "host": "432hz-orchestra.com",
-  "enabled": false,
-  "googleSettingsReviewed": false,
-  "mode": null,
-  "measurementId": null,
+  "enabled": true,
+  "googleSettingsReviewed": true,
+  "mode": "ga4",
+  "measurementId": "G-YMLKYY9HGT",
   "containerId": null
 }
