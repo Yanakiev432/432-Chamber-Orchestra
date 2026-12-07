@@ -1,0 +1,27 @@
+name: G05 anonymous public browser QA
+on:
+  push:
+    branches:
+      - agent/g05-public-browser-qa-20261207
+    paths:
+      - .github/workflows/g05-public-browser-qa.yml
+      - scripts/g05-public-browser-qa.py
+permissions:
+  contents: read
+jobs:
+  public-browser-matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned public browser test dependency
+        run: |
+          python -m venv "${RUNNER_TEMP}/g05-venv"
+          "${RUNNER_TEMP}/g05-venv/bin/python" -m pip install --disable-pip-version-check playwright==1.51.0
+          "${RUNNER_TEMP}/g05-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Run read-only browser matrix
+        run: |
+          "${RUNNER_TEMP}/g05-venv/bin/python" scripts/g05-public-browser-qa.py
+# Public routes only. No secrets, deployment, artifacts, cache or POST requests.
