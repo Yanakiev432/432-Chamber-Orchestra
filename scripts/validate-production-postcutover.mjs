@@ -211,4 +211,24 @@ for(const name of retiredRoutes){
   assert.equal(new URL(r.headers.get("location"),expectedOrigin).href,expectedOrigin+redirects[route]);
  }else assert.equal(r.status,404,"Retired route should not expose old runtime "+route);
 }
-console.log(JSON.stringify({gate:"ORCHESTRA_POSTCUTOVER_ARTIFACT_PASS",generatedFiles:files.length,allowedReleaseFiles:included.length,withheld:withheld.length,publicHtml:385,allGeneratedHtml:html.length,publicAssetGroups:Object.keys(pins).length,publicAudio:audio,retiredRoutesVerified:retiredRoutes.length,sitemap:urls.length,htmlByteParityClaimed:false,precutoverHistoricalGatePreserved:true}));
+// G05: verify that retired service diagnostics and GeoIP data are not public.
+// HEAD avoids downloading any potentially sensitive legacy content.
+const legacyPrivateServiceProbes = [
+ "/wp-content/debug.log",
+ "/wp-content/uploads/GeoLite2-Country.mmdb",
+ "/wp-content/uploads/GeoIP.dat",
+ "/wp-content/uploads/GeoIPv6.dat"
+];
+for (const path of legacyPrivateServiceProbes) {
+ const response = await fetch(new URL(path, expectedOrigin), {
+  method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(15000)
+ });
+ assert.equal(response.status, 403, "Legacy service file must remain forbidden: " + path);
+}
+// Buyer entry supports GET, not HEAD. Do not send customer credentials.
+const buyerEntry = await fetch(new URL("/past-purchases/", expectedOrigin), {
+ redirect: "manual", signal: AbortSignal.timeout(15000)
+});
+assert.equal(buyerEntry.status, 200, "Historical buyer entry must remain reachable");
+assert.ok((await buyerEntry.text()).includes("Past purchases"), "Unexpected buyer entry body");
+console.log(JSON.stringify({gate:"ORCHESTRA_POSTCUTOVER_ARTIFACT_PASS",generatedFiles:files.length,allowedReleaseFiles:included.length,withheld:withheld.length,publicHtml:385,allGeneratedHtml:html.length,publicAssetGroups:Object.keys(pins).length,publicAudio:audio,retiredRoutesVerified:retiredRoutes.length,legacyPrivateServiceProbes:legacyPrivateServiceProbes.length,buyerEntryGetVerified:true,sitemap:urls.length,htmlByteParityClaimed:false,precutoverHistoricalGatePreserved:true}));
