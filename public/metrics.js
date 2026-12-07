@@ -44,6 +44,7 @@
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
     if (cfg.mode === 'ga4') {
+      gtag('set',{send_page_view:false});
       gtag('js',new Date());
       gtag('config',cfg.measurementId,{...safeContext,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_flags:'SameSite=Lax;Secure'});
       gtag('event','page_view',{...safeContext,send_to:cfg.measurementId});
