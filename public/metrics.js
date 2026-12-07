@@ -10,7 +10,7 @@
   const url = new URL(canonical.href);
   if (url.origin !== location.origin || url.search || url.hash) return;
   const path = decodeURIComponent(url.pathname).toLowerCase();
-  if (/(?:^|\/)(?:admin|wp-admin|wp-login|api|api-os|os|login|account|my-account|checkout|cart|survey|anketa|anketa-sravnenie|music-comparison-survey|анкета)(?:\/|$)/i.test(path)) return;
+  if (/(?:^|\/)(?:admin|wp-admin|wp-login|api|api-os|os|login|account|my-account|past-purchases|checkout|cart|survey|anketa|anketa-sravnenie|music-comparison-survey|анкета)(?:\/|$)/i.test(path)) return;
   if (/survey|анкета|anketa/i.test(path) || location.hash) return;
   const utmKeys = new Set(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id']);
   const attribution = new URLSearchParams(location.search);
