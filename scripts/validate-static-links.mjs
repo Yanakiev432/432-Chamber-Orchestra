@@ -9,6 +9,8 @@ let checked = 0;
 let internalLinks = 0;
 let imageAndScriptAssets = 0;
 const pages = [];
+const dynamicPurchasePages = new Set(['/bg/recordings/','/en/recordings/','/bg/shop/','/en/shop/']);
+const verifiedDynamicRoutes = new Set();
 
 function walk(dir) {
   for (const item of readdirSync(dir, { withFileTypes: true })) {
@@ -56,6 +58,12 @@ for (const page of pages) {
     try { file = actualFile(url); }
     catch (error) { failures.push({ from: currentRoute, target: raw, error: error.message }); continue; }
     if (!existsSync(file) || !statSync(file).isFile()) {
+      // The buyer PHP front controller is independently deployed, never bundled in Astro.
+      if (rootOrigin === 'https://432hz-orchestra.com' && dynamicPurchasePages.has(currentRoute) &&
+          url.href === rootOrigin + '/past-purchases/' && /^<a\b/i.test(tag)) {
+        verifiedDynamicRoutes.add(currentRoute);
+        continue;
+      }
       failures.push({ from: currentRoute, target: raw, error: "MISSING_STATIC_ROUTE_OR_ASSET" });
       continue;
     }
@@ -68,11 +76,22 @@ for (const page of pages) {
     }
   }
 }
+if (verifiedDynamicRoutes.size !== dynamicPurchasePages.size) {
+  failures.push({error:'EXPECTED_DYNAMIC_PURCHASE_LINKS_MISSING',count:verifiedDynamicRoutes.size});
+} else {
+  try {
+    const response = await fetch(rootOrigin + '/past-purchases/', {redirect:'error',signal:AbortSignal.timeout(15000)});
+    if (response.status !== 200 || !/text\/html/i.test(response.headers.get('content-type') ?? '')) throw new Error('Bad buyer entry response');
+    const page = await response.text();
+    if (!page.includes('Past purchases') && !page.includes('Previous purchases')) throw new Error('Unexpected buyer entry page');
+  } catch (e) { failures.push({error:'LIVE_BUYER_ENTRY_UNVERIFIED',detail:e.message}); }
+}
 const result = {
   pages: pages.length,
   checkedHrefAndSrc: checked,
   internalLinksAndAssets: internalLinks,
   assetReferences: imageAndScriptAssets,
+  verifiedDynamicPurchaseRoutes: verifiedDynamicRoutes.size,
   failures: failures.slice(0, 30),
   failureCount: failures.length
 };
