@@ -20,7 +20,7 @@ const commands=[
  ["Historical route preservation",["scripts/validate-legacy-parity.mjs"]],
  ["Internal links",["scripts/validate-static-links.mjs"]],
  ["Production sitemap/canonical SEO",["scripts/validate-seo-build.mjs"]],
- ["Production artifact fail-closed allowlist",["scripts/validate-production-release-candidate.mjs"]]
+ ["Post-cutover artifact fail-closed allowlist",["scripts/validate-production-postcutover.mjs"]]
 ];
 for(const [name,args] of commands){
  console.log("PRODUCTION_BUILD_STEP "+name);
