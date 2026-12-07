@@ -132,6 +132,20 @@ async def foundation_form(page,lang,kind):
 async def critical(page,site,lang,device):
     origin=SITES[site][0]
     if site=="orchestra":
+        await load(page,origin+"/"+lang+"/first-sound/",lang)
+        form=page.locator('form[id^="listening-circle-form-"]')
+        need(await form.count()==1,"LISTENING_FORM_COUNT")
+        select=form.locator('select[name="HELP_TYPE"]')
+        await select.select_option("suggest_company_host_patron")
+        fit=await form.evaluate("""f=>{
+          const w=document.documentElement.clientWidth, r=f.getBoundingClientRect();
+          const fields=[...f.querySelectorAll('input:not([type=hidden]),select,textarea')];
+          return {fit:r.right<=w+2&&r.left>=0&&document.documentElement.scrollWidth<=w+2&&
+            fields.every(e=>{const b=e.getBoundingClientRect();return b.right<=w+2&&b.left>=0;}),
+            width:innerWidth,scrollWidth:document.documentElement.scrollWidth,fields:fields.length};
+        }""")
+        need(fit["fit"],"LISTENING_FORM_OVERFLOW_"+str(fit["scrollWidth"]))
+        need(fit["width"]==DEVICES[device]["viewport"]["width"],"LISTENING_FORM_VIEWPORT")
         await load(page,origin+"/"+lang+"/recordings/",lang)
         await load(page,origin+"/"+lang+"/recordings/excerpts/",lang)
         audio=await audio_play(page,11)
@@ -139,7 +153,7 @@ async def critical(page,site,lang,device):
         r=await page.goto(origin+"/past-purchases/",wait_until="domcontentloaded",timeout=30000)
         need(r is not None and r.status==200,"BUYER_ENTRY_HTTP")
         need(await page.locator("form").count()>0,"BUYER_ENTRY_FORM")
-        return {"buyer_entry":True,**audio}
+        return {"buyer_entry":True,"listening_form_fit":True,"long_option_test":True,**audio}
     if site=="foundation":
         a=await foundation_form(page,lang,"contact");b=await foundation_form(page,lang,"eoi")
         await load(page,origin+"/"+lang+"/support/",lang)
