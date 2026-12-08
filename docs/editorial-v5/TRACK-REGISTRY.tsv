@@ -1,0 +1,50 @@
+release_id	track	proposed_composer	proposed_title	evidence_status	notes	reference
+01	01	Marc-Antoine Charpentier	Te Deum, H 146: Prélude	review		
+01	02	Johann Pachelbel	Canon in D major	review		
+01	03	Charles Gounod / Johann Sebastian Bach	Ave Maria (after BWV 846)	review	Separate Gounod's melody from Bach's source prelude.	
+01	04	Antonio Vivaldi	The Four Seasons, RV 269, ‘Spring’: I. Allegro	review		
+01	05	Antonio Vivaldi	The Four Seasons, RV 297, ‘Winter’: II. Largo	review		
+01	06	Luigi Boccherini	String Quintet in E major, G 275: III. Minuetto	review		
+01	07	Pyotr Ilyich Tchaikovsky	The Nutcracker, Suite, Op. 71a: Russian Dance (Trepak)	review		
+01	08	Pyotr Ilyich Tchaikovsky	The Nutcracker, Suite, Op. 71a: Waltz of the Flowers	review		
+01	09	Johann Strauss II / Josef Strauss	Pizzicato Polka	review		
+01	10	Johann Strauss II	An der schönen blauen Donau, Op. 314	review		
+01	11	Johann Strauss II	Geschichten aus dem Wienerwald, Op. 325	review		
+01	12	Johann Strauss I	Radetzky-Marsch, Op. 228	review	Encore; radio sequence excludes public duplicate.	
+02	01	Gottfried von Jacquin	Due pupille amabili, KV Anh. A 47,01 (formerly K. 439)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
+02	02	Gottfried von Jacquin	Se lontan, ben mio, tu sei, KV Anh. A 47,02 (formerly K. 438)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
+02	03	Gottfried von Jacquin	Ecco quel fiero istante, KV Anh. A 47,03 (formerly K. 436)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
+02	04	Gottfried von Jacquin	Mi lagnerò tacendo, KV Anh. A 47,04 (formerly K. 437)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
+02	05	Wolfgang Amadeus Mozart	Più non si trovano, K. 549	catalogue_verified	Separate Mozart composition; see Mozarteum.	https://kv.mozarteum.at/en/work/piu-non-si-trovano-6308
+02	06	Gottfried von Jacquin	Luci care, luci belle, KV Anh. A 47,05 (formerly K. 346/439a)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
+03	01	Marc-Antoine Charpentier	Te Deum, H 146: Prélude	review		
+03	02	George Frideric Handel	Water Music, Suite in D major, HWV 349: Alla Hornpipe	review	Movement numbering depends on edition; verify.	
+03	03	George Frideric Handel	Solomon, HWV 67: Sinfonia to Act III, ‘The Arrival of the Queen of Sheba’	review		
+03	04	César Franck	Panis angelicus	review	Source version and arrangement credit pending.	
+03	05	Alexander Borodin	String Quartet No. 2 in D major: III. Notturno (Andante)	review	Part I recording, distinct from Part II.	
+03	06	Modest Mussorgsky	Sorochyntsi Fair: Hopak	review		
+03	07	Pyotr Ilyich Tchaikovsky	The Nutcracker, Suite, Op. 71a: Russian Dance (Trepak)	review		
+03	08	Claude Debussy	Suite bergamasque: III. Clair de lune	review		
+03	09	Pietro Mascagni	Cavalleria rusticana: Intermezzo sinfonico	owner_confirmed_recording	Owner-confirmed WAV; independent score audit pending.	
+03	10	Scott Joplin	The Entertainer	review		
+03	11	Carlos Gardel	Por una cabeza	review	Lyricist and arranger fields to verify separately.	
+03	12	Eduardo di Capua / Alfredo Mazzucchi	’O sole mio	review	Joint musical credit and lyricist to audit.	
+03	13	Bob Thiele / George David Weiss	What a Wonderful World	review	Joint writing credit; exact roles pending.	
+03	14	John Lennon / Paul McCartney	Yesterday	review	Published joint credit.	
+03	15	Matvey Blanter	Katyusha	review	Lyricist to audit separately.	
+03	16	Vasily Solovyov-Sedoy	Podmoskovnye vechera	review	Lyricist to audit separately.	
+04	01	Johann Sebastian Bach	Jesu, meine Freude	open_identity	No BWV until audio/score comparison; Q01.	
+04	02	Roman Hoffstetter (attributed)	String Quartet in F major, Op. 3, No. 5, Hob. III:17: II. Andante cantabile, ‘Serenade’	qualified_attribution	Formerly attributed to Joseph Haydn; Schott; Q06.	https://www.schott-music.com/en/quartet-f-major-no370122.html
+04	03	Alexander Borodin	String Quartet No. 2 in D major: III. Notturno (Andante)	review	Part II recording, distinct from Part I.	
+04	04	Johannes Brahms	Hungarian Dance No. 5	open_recorded_key	Do not add key until confirmed; Q05.	
+04	05	Giacomo Puccini	Gianni Schicchi: Aria ‘O mio babbino caro’	review	Instrumental quartet arrangement; arranger not established.	
+04	06	Astor Piazzolla	Libertango	review		
+04	07	Zequinha de Abreu	Tico-Tico no Fubá	review		
+05	01	Johann Sebastian Bach	Orchestral Suite No. 3 in D major, BWV 1068: II. Air	review		
+06	01	Georges Bizet	Carmen: Aragonaise (Prelude to Act IV)	provisional_identity	Computational evidence; independent score alignment pending, Q02.	
+07	01	Erik Satie	Gymnopédie No. 1	review		
+08	01	Franz Schubert	Moment musical in F minor, D 780, No. 3 (Op. 94, No. 3)	review		
+09	01	Wolfgang Amadeus Mozart	Divertimento in D major, K. 136 (125a)	open_movement	Rehearsal excerpt; movement(s) unverified, Q04.	
+10	01	Antonio Vivaldi	Concerto in G major, RV 151, ‘Alla rustica’: I. Presto	review	Rehearsal recording; excludes demo.	
+10	02	Antonio Vivaldi	Concerto in G major, RV 151, ‘Alla rustica’: II. Adagio	review	Rehearsal recording.	
+10	03	Antonio Vivaldi	Concerto in G major, RV 151, ‘Alla rustica’: III. Allegro	review	Rehearsal recording.	
