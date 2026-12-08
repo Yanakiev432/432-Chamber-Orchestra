@@ -1,4 +1,5 @@
 ---
+import ReleaseCover from "./ReleaseCover.astro";
 const { item, label, sourceLabel } = Astro.props as {
   item: {
     title: string;
@@ -14,6 +15,7 @@ const { item, label, sourceLabel } = Astro.props as {
 ---
 
 <article class="flex min-h-full flex-col border border-brand-border bg-brand-surface p-5">
+          <ReleaseCover url={item.url} title={item.title} />
   <div class="flex items-center justify-between gap-4">
     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">{item.type ?? sourceLabel}</p>
     {(item.year || item.published) && <p class="font-mono text-xs text-brand-muted">{item.year ?? item.published}</p>}

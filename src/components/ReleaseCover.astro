@@ -1,0 +1,17 @@
+---
+const { url, title } = Astro.props as { url: string; title: string };
+const covers: Record<string, string> = {
+  "have-yourself-a-432-hz-christmas-live-concert": "01_christmas",
+  "wolfgang-amadeus-mozart-six-notturni-canzonetti": "02_mozart_six_notturni",
+  "432-hz-quartet-music": "03_quartet_part_i",
+  "432-hz-quartet-music-part-2": "04_quartet_part_ii",
+  "j-s-bach-2-air-orchestral-suite-no-3-432-hz": "05_bach_air",
+  "g-bizet-entracte-suite-carmen-432-hz": "06_bizet_entracte",
+  "e-satie-gymnopedie-no-1-432-hz": "07_satie_gymnopedie",
+  "fr-schubert-moment-musicaux-no-3-d-780-432-hz": "08_schubert_moment_musical",
+  "432-chamber-orchestra-w-a-mozart-divertimento-in-d-dur-kv-136-yanakiev-recording-from-rehearsal": "09_mozart_divertimento",
+  "432-chamber-orchestra-antonio-vivaldi-concerto-alla-ristica-in-g-rv-151-432-hz-yanakiev-recording-from-rehearsal": "10_vivaldi_alla_rustica"
+};
+const cover = url.startsWith("https://432orchestra.bandcamp.com/") ? covers[url.split("/").filter(Boolean).at(-1) ?? ""] : undefined;
+---
+{cover && <a data-432-cover={cover} href={url} target="_blank" rel="noopener noreferrer" style="display:block;width:100%;max-width:24rem;margin:0 auto 1.25rem"><img src={`/orchestra/covers-v4-20261208/${cover}.webp`} width="1200" height="1200" loading="lazy" decoding="async" alt={`${title} — Bandcamp`} style="display:block;width:100%;height:auto" /></a>}
