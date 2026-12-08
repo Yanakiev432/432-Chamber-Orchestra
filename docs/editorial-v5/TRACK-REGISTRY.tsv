@@ -15,7 +15,7 @@ release_id	track	proposed_composer	proposed_title	evidence_status	notes	referenc
 02	02	Gottfried von Jacquin	Se lontan, ben mio, tu sei, KV Anh. A 47,02 (formerly K. 438)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
 02	03	Gottfried von Jacquin	Ecco quel fiero istante, KV Anh. A 47,03 (formerly K. 436)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
 02	04	Gottfried von Jacquin	Mi lagnerò tacendo, KV Anh. A 47,04 (formerly K. 437)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
-02	05	Wolfgang Amadeus Mozart	Più non si trovano, K. 549	catalogue_verified	Separate Mozart composition; see Mozarteum.	https://kv.mozarteum.at/en/work/piu-non-si-trovano-6308
+02	05	Wolfgang Amadeus Mozart	Più non si trovano, K. 549	catalogue_verified	Separate Mozart composition; see Mozarteum.	https://kv.mozarteum.at/de/work/6308
 02	06	Gottfried von Jacquin	Luci care, luci belle, KV Anh. A 47,05 (formerly K. 346/439a)	catalogue_verified	Wolfgang Amadeus Mozart: arranger of source setting; recorded arrangement credit distinct.	https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
 03	01	Marc-Antoine Charpentier	Te Deum, H 146: Prélude	review		
 03	02	George Frideric Handel	Water Music, Suite in D major, HWV 349: Alla Hornpipe	review	Movement numbering depends on edition; verify.	
@@ -33,18 +33,18 @@ release_id	track	proposed_composer	proposed_title	evidence_status	notes	referenc
 03	14	John Lennon / Paul McCartney	Yesterday	review	Published joint credit.	
 03	15	Matvey Blanter	Katyusha	review	Lyricist to audit separately.	
 03	16	Vasily Solovyov-Sedoy	Podmoskovnye vechera	review	Lyricist to audit separately.	
-04	01	Johann Sebastian Bach	Jesu, meine Freude	open_identity	No BWV until audio/score comparison; Q01.	
+04	01	Johann Sebastian Bach	Herz und Mund und Tat und Leben, BWV 147: X. Chorale ‘Jesus bleibet meine Freude’	strong_audio_match	Owner identifies a cantata chorale. Opening matches BWV 147; VI and X share the music, X is conventional title. Complete score alignment not performed.	https://www.bachvereniging.nl/en/bwv/bwv-147
 04	02	Roman Hoffstetter (attributed)	String Quartet in F major, Op. 3, No. 5, Hob. III:17: II. Andante cantabile, ‘Serenade’	qualified_attribution	Formerly attributed to Joseph Haydn; Schott; Q06.	https://www.schott-music.com/en/quartet-f-major-no370122.html
 04	03	Alexander Borodin	String Quartet No. 2 in D major: III. Notturno (Andante)	review	Part II recording, distinct from Part I.	
-04	04	Johannes Brahms	Hungarian Dance No. 5	open_recorded_key	Do not add key until confirmed; Q05.	
+04	04	Johannes Brahms	Hungarian Dance No. 5 in G minor	audio_key_supported	Recorded key G minor supported by full, opening and closing chroma profiles; original piano key F-sharp minor. Arranger unknown.	https://repertoire-explorer.musikmph.de/prefaces/4638.html
 04	05	Giacomo Puccini	Gianni Schicchi: Aria ‘O mio babbino caro’	review	Instrumental quartet arrangement; arranger not established.	
 04	06	Astor Piazzolla	Libertango	review		
 04	07	Zequinha de Abreu	Tico-Tico no Fubá	review		
 05	01	Johann Sebastian Bach	Orchestral Suite No. 3 in D major, BWV 1068: II. Air	review		
-06	01	Georges Bizet	Carmen: Aragonaise (Prelude to Act IV)	provisional_identity	Computational evidence; independent score alignment pending, Q02.	
+06	01	Georges Bizet	Carmen: Aragonaise (Prelude to Act IV)	high_confidence_candidate	Previous three-candidate chroma/DTW and fresh incipit comparison support Aragonaise; no full-score certification. Owner recalls Russian arranger, identity unknown; omit name.	https://www.flutetunes.com/tunes.php?id=560
 07	01	Erik Satie	Gymnopédie No. 1	review		
 08	01	Franz Schubert	Moment musical in F minor, D 780, No. 3 (Op. 94, No. 3)	review		
-09	01	Wolfgang Amadeus Mozart	Divertimento in D major, K. 136 (125a)	open_movement	Rehearsal excerpt; movement(s) unverified, Q04.	
+09	01	Wolfgang Amadeus Mozart	Divertimento in D major, K. 136 (125a): I. Allegro	strong_audio_match	Opening aligns with I. Allegro; retain rehearsal excerpt label because complete movement coverage not certified.	https://kv.mozarteum.at/en/work/2346
 10	01	Antonio Vivaldi	Concerto in G major, RV 151, ‘Alla rustica’: I. Presto	review	Rehearsal recording; excludes demo.	
 10	02	Antonio Vivaldi	Concerto in G major, RV 151, ‘Alla rustica’: II. Adagio	review	Rehearsal recording.	
-10	03	Antonio Vivaldi	Concerto in G major, RV 151, ‘Alla rustica’: III. Allegro	review	Rehearsal recording.	
+10	03	Antonio Vivaldi	Concerto in G major, RV 151, ‘Alla rustica’: III. Allegro	review	Rehearsal recording.
