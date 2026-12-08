@@ -1,26 +1,28 @@
-# Open musicological questions — V5
+# Musicological decisions and residual uncertainties — V5
 
-These are not missing audio files. All 49 recordings have a local technical QA history. This register is not certification of every title.
+2026-12-09. Owner supplied the clarification that Bach is a cantata chorale, approved the historical notturni/canzonettas naming, accepts Hungarian Dance No. 5 without a key, and has no further arrangement score information. Do not request undocumented arranger names again. All 49 recordings have a technical QA history; this is not full musicological certification.
 
-| ID | Recording | Status | Required evidence / safe treatment |
+| ID | Recording | Editorial decision | Residual limitation |
 |---|---|---|---|
-| Q01 | Quartet II 01 — Jesu, meine Freude | Open recording identity | Compare the actual 215.509 s recording against candidate scores, including BWV 227 chorale movements, BWV 610, BWV 713 and other settings. Shared melody or duration alone is insufficient. Omit BWV until identified. |
-| Q02 | Bizet single — Carmen | Provisional identification | Previous computational evidence supports Aragonaise; independently align melody, harmony and form against score and confirm complete excerpt. Do not present as score-certified. |
-| Q03 | Six Notturni | Catalogue attribution verified; editorial change pending | Five pieces are catalogued as Gottfried von Jacquin, arranged by Mozart (KV Anh. A 47,01–05); Mozart's KV 549 is separate. Preserve historical release title/URL as legacy fields; use accurate per-track credit and distinguish Yanakiev's recorded arrangement. |
-| Q04 | Mozart K. 136 rehearsal | Open movement identity | Compare actual 245.942 s recording against score, identify movement(s) and completeness. Label rehearsal excerpt until resolved. |
-| Q05 | Brahms Hungarian Dance No. 5 | Open recorded key | Analyse pitch/harmonic centre of actual 214.730 s WAV relative to A = 432 Hz. Do not infer key from piano/orchestral edition. |
-| Q06 | Hoffstetter Serenade | Qualified attribution | Schott notes broad scholarly agreement but absence of irrefutable proof. Use Roman Hoffstetter (attributed; formerly attributed to Haydn); avoid treating uncertainty as a new missing recording. |
-| Q07 | Quartet arrangements | Credits incomplete | Check score/title pages, original parts, session documentation or rights-holder confirmation; omit unknown arranger names, not known composers. |
-| Q08 | Song texts and joint credits | Bibliographic audit pending | Distinguish lyricist from composer (e.g. Por una cabeza, Katyusha, Podmoskovnye vechera, 'O sole mio, What a Wonderful World). Verify role and authoritative spelling; preserve source credits until resolved. |
-| Q09 | All other tracks | Per-track audit pending | Verify titles/catalogue numbers/versions with primary editions; no claim that 49/49 musicological identities have independent certification. |
+| Q01 | Quartet II 01 | J. S. Bach: Herz und Mund und Tat und Leben, BWV 147: X. Chorale ‘Jesus bleibet meine Freude’ | Strong audio match to BWV 147 opening; not the distinct Crüger tune Jesu, meine Freude. VI and X share musical material, so instrumental recording cannot distinguish text; X used as conventional title. Full score alignment not yet done. |
+| Q02 | Bizet single | Carmen: Aragonaise (Prelude to Act IV) | Prior comparative chroma/DTW and new MIDI opening comparison support; no complete score certification. Owner recalls a Russian arranger but cannot identify them. Do not invent a name. |
+| Q03 | Six Notturni | Six Notturni (Canzonettas); Gottfried von Jacquin and Wolfgang Amadeus Mozart | NMA historical group title and new Köchel individual attribution both retained. Five pieces Jacquin (Mozart arranger), one Mozart K. 549. Keep legacy URL. |
+| Q04 | Mozart K. 136 | Divertimento in D major, K. 136 (125a): I. Allegro | Opening evidence strongly supports I; retain rehearsal excerpt context, do not claim complete movement. |
+| Q05 | Brahms | Hungarian Dance No. 5 in G minor | Audio chroma supports G minor; key optional per owner, arrangement source unknown. |
+| Q06 | Hoffstetter | Roman Hoffstetter (attributed); formerly attributed to Joseph Haydn | Qualification retained; Schott notes broad scholarly agreement. |
+| Q07 | Quartet arrangements | Name ensemble and describe arrangement for string quartet where supported; omit unknown arranger | No further owner enquiry; documentary attribution/rights checks remain separate. |
+| Q08 | Song texts and joint credits | Retain documented credits; distinguish composers, lyricists and arrangers | Bibliographic audit pending. |
+| Q09 | Other tracks | British English house titles in TRACK-REGISTRY.tsv | Per-track independent score audit pending. |
 
-## Verified references
+See AUDIO-IDENTIFICATION-20261209.md for reproducible-method description and measured results. These decisions update the editorial registry only; not a claim that revised covers, website, Bandcamp or radio ZIPs have been deployed.
+
+## Sources
 - Mozarteum, five notturni: https://kv.mozarteum.at/en/work/gottfried-von-jacquin-funf-notturni-12279
-- Mozarteum, K. 549: https://kv.mozarteum.at/en/work/piu-non-si-trovano-6308
-- 2024 catalogue presentation: https://mozarteum.at/en/presentation-of-the-new-koechel-catalogue
+- Mozarteum, K. 549: https://kv.mozarteum.at/de/work/6308
+- Neue Mozart-Ausgabe, historical group title: https://dme.mozarteum.at/DME/objs/pdf/nma_222_-37_-2_eng.pdf
 - Schott, Quartet F major: https://www.schott-music.com/en/quartet-f-major-no370122.html
-- Carus, BWV 227: https://www.carus-verlag.com/musiknoten-und-aufnahmen/johann-sebastian-bach-jesu-meine-freude-3122700.html
-- Candidate score index BWV 610: https://imslp.org/wiki/Jesu%2C_meine_Freude%2C_BWV_610_(Bach%2C_Johann_Sebastian)
-- Candidate score index BWV 713: https://imslp.org/wiki/Chorale_Preludes%2C_BWV_690-713_(Bach%2C_Johann_Sebastian)
-
-The reference confirms the work or scholarly attribution, not necessarily the identity of the orchestra's specific recording. No new audio analysis was conducted for this documentation commit.
+- Netherlands Bach Society, BWV 147: https://www.bachvereniging.nl/en/bwv/bwv-147
+- Bach chorale tune index: https://bach-chorales.com/ChoraleTuneIndex.htm
+- Mozart K. 136: https://kv.mozarteum.at/en/work/2346
+- Brahms/Parlow transposition: https://repertoire-explorer.musikmph.de/prefaces/4638.html
+- Bizet reference: https://www.flutetunes.com/tunes.php?id=560
