@@ -12,7 +12,7 @@ const { lang } = Astro.props as { lang: Language };
 const copy = photoArchivePageCopy[lang];
 ---
 
-<Section id="photo-archive" eyebrow={lang === "bg" ? "Архив" : "Archive"} heading={copy.title} tone="ruled">
+<Section id="photo-archive" heading={copy.title} headingLevel={1} tone="ruled">
   <div class="space-y-6 text-lg leading-9 text-brand-muted">
     {copy.intro.map((paragraph) => <p>{paragraph}</p>)}
   </div>
