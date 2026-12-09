@@ -1,0 +1,5 @@
+# Orchestra production contract review (not approved for deployment)
+
+Base editorial commit: 413c7e7b2c305310b55806fc7a9d4c02b1455e01. Review-only candidate. The original live validation remains mandatory and retains its exact HTTP checks. No change to production, access controls, protected media, legacy buyer routes or historical pre-cutover gate. The static review check is not a deployment gate by itself.
+
+Evidence: 634-file reviewed archive on Lenovo SHA-256 05d50aea69f654f7183e0039c8eacafc08cae77bc848a3a0d8e52c84768b3292; same-host backup 658 files SHA-256 79783dc333d0e763d8aef6d30f357280c18b57143ad6cec925a09b38afada624. Nine unchanged resource groups matched backup, all 22 WebP files match prior live bytes. Exact path set, counts, SHA-256 pins, audio whitelist, retired notices, robots/sitemap and 24 named redirects enforced. Six source/config files and nine retired notices remain excluded. New CSS/XML pins are build-derived, not live approvals. No deletion of old live assets. No claim of production restoration or approval. Active routing remains a separate unresolved incident. No deployment workflow added or triggered.
