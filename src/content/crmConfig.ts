@@ -71,10 +71,10 @@ export const listeningCircleCopy = {
     privacy:
       "Съгласявам се да получавам имейли от Фондация 432 Херца / 432 Chamber Orchestra относно слушателския кръг, концерти, записи, архив, кампании и възможности за подкрепа. Мога да се отпиша по всяко време.",
     submit: "Влизам в слушателския кръг",
-    activeStatus: "Формата ще бъде изпратена към конфигурираната CRM интеграция.",
-    externalStatus: "Формата за слушателския кръг е свързана към външна страница за записване.",
+    activeStatus: "Изпратете заявката чрез формата.",
+    externalStatus: "Записването се извършва на отделна страница.",
     inactiveStatus:
-      "Формата за слушателския кръг се свързва. До активирането ѝ пишете на info@432hz-foundation.com с тема „Слушателски кръг“.",
+      "За записване пишете на info@432hz-foundation.com с тема „Слушателски кръг“.",
     emailCta: "Пишете за слушателския кръг",
     externalCta: "Отворете формата",
     emailSubject: "Слушателски кръг",
@@ -100,10 +100,10 @@ export const listeningCircleCopy = {
     privacy:
       "I agree to receive emails from Foundation 432 Hertz / 432 Chamber Orchestra about the Listening Circle, concerts, recordings, archive, campaigns, and ways to support the work. I can unsubscribe at any time.",
     submit: "Join the Listening Circle",
-    activeStatus: "The form will submit to the configured CRM integration.",
-    externalStatus: "The Listening Circle form is connected through an external signup page.",
+    activeStatus: "Submit your request using the form.",
+    externalStatus: "Registration is available on a separate page.",
     inactiveStatus:
-      "The Listening Circle form is being connected. Until activation, write to info@432hz-foundation.com with “Listening Circle” in the subject.",
+      "To register, write to info@432hz-foundation.com with “Listening Circle” in the subject.",
     emailCta: "Write about the Listening Circle",
     externalCta: "Open the form",
     emailSubject: "Listening Circle",
