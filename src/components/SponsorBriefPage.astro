@@ -112,8 +112,8 @@ const sections: Array<{title:string;body:string[];list?:string[];note?:string}> 
 
 <style>
   @media print {
-    :global(header),
-    :global(footer) {
+    :global(body > header),
+    :global(body > footer) {
       display: none !important;
     }
 
