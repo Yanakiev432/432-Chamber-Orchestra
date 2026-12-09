@@ -1,22 +1,15 @@
-"""Scoped post-change acceptance: public anonymous pages only."""
-import asyncio,json,re,hashlib
+"""Final bounded UX09: actual anchor keyboard journey and contrast samples."""
+import asyncio,json,re
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
 OUT=Path("ux-evidence");OUT.mkdir(exist_ok=True)
-O="https://432hz-orchestra.com";F="https://432hz-foundation.com";R="https://432project.432hz-orchestra.com"
-HOSTS={urlparse(x).hostname for x in (O,F,R)}
-CASES={
-"orchestra-home":(O,"/bg/","/en/"),
-"recordings":(O,"/bg/recordings/","/en/recordings/"),
-"support":(F,"/bg/support/","/en/support/"),
-"partnerships":(F,"/bg/partnerships/","/en/partnerships/"),
-"evidence":(R,"/bg/dokazatelstva-i-status/","/en/evidence-and-status/"),
-"archive":(R,"/bg/istoricheski-arhiv/","/en/historical-archive/")}
-VIEW={320:640,390:844,768:1024}
-rows=[]
+O="https://432hz-orchestra.com";F="https://432hz-foundation.com";R="https://432project.432hz-orchestra.com";M="https://maestroyanakiev.com"
+HOSTS={urlparse(x).hostname for x in (O,F,R,M)}
+ROUTES={"orchestra":(O,"/bg/recordings/","/en/recordings/"),"support":(F,"/bg/support/","/en/support/"),"contact":(F,"/bg/contact/","/en/contact/"),"partnership":(F,"/bg/partnerships/","/en/partnerships/"),"research":(R,"/bg/dokazatelstva-i-status/","/en/evidence-and-status/"),"maestro":(M,"/bg/иван-янакиев/","/")}
+ROWS=[]
 async def run(browser,key,lang,w):
- origin,bg,en=CASES[key];url=origin+(bg if lang=="bg" else en);h=VIEW[w];case=f"{key}-{lang}-{w}"
+ origin,bg,en=ROUTES[key];url=origin+(bg if lang=="bg" else en);h={320:640,390:844,768:1024}[w];name=f"{key}-{lang}-{w}"
  ctx=await browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
  blocked=[]
  async def route(req):
@@ -26,72 +19,45 @@ async def run(browser,key,lang,w):
   elif urlparse(r.url).scheme!="https" or urlparse(r.url).hostname not in HOSTS:await req.abort()
   else:await req.continue_()
  await ctx.route("**/*",route)
- await ctx.add_init_script("""(()=>{window.__ux={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ux.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{};try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__ux.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}})()""")
  p=await ctx.new_page()
  try:
   res=await p.goto(url,wait_until="domcontentloaded",timeout=30000)
   await p.locator("main").first.wait_for(state="visible",timeout=10000)
   await p.evaluate("document.fonts.ready")
-  # Observe consent without opting into tracking.
   try:
    d=p.get_by_role("button",name=re.compile(r"^(Decline|Отказвам)$"));await d.first.wait_for(state="visible",timeout=1200);await d.first.click(timeout=3000)
   except Exception:pass
-  await p.evaluate("window.scrollTo(0,0)")
-  await p.wait_for_timeout(1500)
-  d=await p.evaluate("""()=>{let h=document.querySelector('main h1'),r=h?.getBoundingClientRect();return {width:innerWidth,height:innerHeight,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,lang:document.documentElement.lang,h1:h?.innerText,headingSize:h?getComputedStyle(h).fontSize:null,headingTop:r?.top,headingBottom:r?.bottom,lab:window.__ux,dcl:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null}}""")
-  checks={"http":bool(res and res.status==200),"actual_viewport":d["width"]==w and d["height"]==h,"no_overflow":d["scroll"]<=w+1,"locale":d["lang"].lower().startswith(lang),"heading_visible":bool(d["h1"] and d["headingTop"]>=0 and d["headingBottom"]<=h)}
-  shot=OUT/(case+".jpg");await p.screenshot(path=str(shot),type="jpeg",quality=75,animations="disabled",scale="css")
+  samples=await p.evaluate("""()=>{function rgba(s){return s.match(/[\\d.]+/g)?.slice(0,4).map(Number)}function lum(c){return c.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)}function contrast(e){let s=getComputedStyle(e),fg=rgba(s.color),bg=null;for(let x=e;x;x=x.parentElement){let z=getComputedStyle(x);if(z.backgroundImage!=='none')return null;let c=rgba(z.backgroundColor);if(c&&c.length===4&&c[3]===0)continue;if(c&&(c.length===3||c[3]===1)){bg=c;break}if(c)return null}if(!fg||!bg||fg.length===4&&fg[3]<1)return null;let a=lum(fg),b=lum(bg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05),size=parseFloat(s.fontSize),weight=parseInt(s.fontWeight),threshold=size>=24||size>=18.667&&weight>=700?3:4.5;return {text:e.innerText.trim().slice(0,90),ratio:Math.round(ratio*100)/100,threshold,pass:ratio>=threshold,size,weight}}let candidates=[...document.querySelectorAll('main h1,main section:first-child p,main section:first-child a,header a,header summary')].filter(e=>{let r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.top<innerHeight&&r.bottom>0&&e.innerText.trim()});return candidates.slice(0,16).map(contrast).filter(Boolean)}""")
+  # Explicitly record only computable opaque foreground/background pairs.
+  checks={"http":bool(res and res.status==200),"sampled_contrast":len(samples)>0 and all(x["pass"] for x in samples),"no_overflow":await p.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+1")}
   extra={}
-  if key in ("orchestra-home","recordings"):
-   checks["stylesheet"]=await p.locator('link[href="/_astro/index.ux320-af64a56cf8da.css"]').count()==1
-   menu=p.locator("header details summary").first
-   await menu.click()
-   nav=p.locator("header details[open] nav").first
-   rect=await nav.bounding_box()
-   extra["open_menu"]={"rect":rect,"inner":await p.evaluate("innerWidth"),"scroll":await p.evaluate("document.documentElement.scrollWidth"),"links":await nav.locator("a").count()}
-   checks["open_menu_fits"]=bool(rect and rect["x"]>=-1 and rect["x"]+rect["width"]<=w+1 and extra["open_menu"]["scroll"]<=w+1 and extra["open_menu"]["links"]>=8)
-   await p.screenshot(path=str(OUT/(case+"-menu.jpg")),type="jpeg",quality=75,scale="css")
-   await menu.click()
-  if key in ("support","partnerships"):
-   href="#support-pathways" if key=="support" else f"/{lang}/contact/"
-   a=p.locator(f'main section:first-child a[href="{href}"]').first
-   rect=await a.bounding_box()
-   extra["primary_action"]={"rect":rect,"label":await a.inner_text()}
-   checks["action_first_screen"]=bool(rect and rect["y"]>=0 and rect["y"]+rect["height"]<=h+1 and rect["x"]>=-1 and rect["x"]+rect["width"]<=w+1 and rect["height"]>=44)
-   if key=="support":
-    checks["all_paths"]=await p.locator('#support-pathways a[href="#bank-transfer"]').count()==1 and await p.locator(f'#support-pathways a[href="/{lang}/partnerships/"]').count()==1 and await p.locator(f'#support-pathways a[href="/{lang}/contact/"]').count()==1
-    await a.click();checks["pathway_anchor"]=urlparse(p.url).fragment=="support-pathways" and await p.locator("#support-pathways").is_visible()
-    # Independently sample the original page, not the fragment navigation's residual focus start.
-    await p.goto(url,wait_until="domcontentloaded")
-    await p.locator("main").first.wait_for(state="visible")
-   else:
-    await a.click();await p.wait_for_url("**/"+lang+"/contact/")
-    checks["partner_contact"]=await p.locator("main form").count()==1
-  if key=="evidence":
-   checks["current_playback_copy"]=await p.get_by_text("Наличните публични записи могат да се прослушат в сравнителния архив." if lang=="bg" else "The available public recordings can be heard in the comparative archive.",exact=False).count()==1
-   if lang=="bg":checks["localized_eyebrow"]=await p.get_by_text("ТВЪРДЕНИЕ ≠ ПЛАН ≠ ДЕЙНОСТ ≠ РЕЗУЛТАТ",exact=True).count()==1
-  if key=="archive" and lang=="bg":
-   checks["localized_eyebrow"]=await p.get_by_text("36 ЗАПИСА · 18 БЪЛГ. · 18 АНГЛ. · 229 АУДИОПРИЛОЖЕНИЯ",exact=True).count()==1
-  await p.evaluate("window.scrollTo(0,0);document.activeElement?.blur()")
-  focus=[]
-  for _ in range(10):
-   await p.keyboard.press("Tab")
-   focus.append(await p.evaluate("""()=>{let e=document.activeElement,s=getComputedStyle(e),r=e.getBoundingClientRect();return {visible:e.matches(':focus-visible'),outline:parseFloat(s.outlineWidth)>0&&s.outlineStyle!=='none',underline:s.textDecorationLine.includes('underline'),inView:r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}}"""))
-  extra["keyboard_trace"]=focus
-  checks["keyboard_sample"]=any(x["visible"] and x["inView"] and (x["outline"] or x["underline"]) for x in focus)
+  if key=="support":
+   a=p.locator('main a[href="#support-pathways"]').first
+   await a.focus();await p.keyboard.press("Enter")
+   await p.wait_for_function("location.hash==='#support-pathways'")
+   await p.wait_for_timeout(650)
+   trace=[]
+   for _ in range(3):
+    await p.keyboard.press("Tab");await p.wait_for_timeout(250)
+    trace.append(await p.evaluate("""()=>{let e=document.activeElement,r=e.getBoundingClientRect(),s=getComputedStyle(e);return {href:e.getAttribute('href'),label:e.innerText.trim(),within:!!e.closest('#support-pathways'),visible:e.matches(':focus-visible'),outline:parseFloat(s.outlineWidth)>0&&s.outlineStyle!=='none',inView:r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}}"""))
+   extra["post_anchor_trace"]=trace
+   checks["anchor_keyboard"]=len(trace)==3 and all(x["within"] and x["visible"] and x["outline"] and x["inView"] for x in trace) and [x["href"] for x in trace]==["#bank-transfer",f"/{lang}/partnerships/",f"/{lang}/contact/"]
+   await p.screenshot(path=str(OUT/(name+"-focus.jpg")),type="jpeg",quality=75,scale="css")
   checks["no_write"]=not blocked
-  row={"case":case,"status":"PASS" if all(checks.values()) else "FAIL","checks":checks,"metrics":d,"extra":extra,"screenshot_sha256":hashlib.sha256(shot.read_bytes()).hexdigest()}
- except Exception as e:row={"case":case,"status":"FAIL","reason":type(e).__name__,"detail":str(e)[:250]}
+  row={"case":name,"status":"PASS" if all(checks.values()) else "FAIL","checks":checks,"contrast":samples,"extra":extra}
+ except Exception as e:row={"case":name,"status":"FAIL","reason":type(e).__name__,"detail":str(e)[:200]}
  finally:await ctx.close()
- rows.append(row);print("UX_AFTER "+json.dumps(row,ensure_ascii=True),flush=True)
+ ROWS.append(row);print("UX09_FINAL "+json.dumps(row,ensure_ascii=True),flush=True)
 async def main():
  async with async_playwright() as pw:
   b=await pw.chromium.launch(headless=True)
   try:
-   for key in CASES:await asyncio.gather(*(run(b,key,l,w) for l in ("bg","en") for w in VIEW))
+   for key in ROUTES:
+    widths=(320,390,768) if key=="support" else (390,)
+    await asyncio.gather(*(run(b,key,l,w) for l in ("bg","en") for w in widths))
   finally:await b.close()
- (OUT/"metrics.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
- count=sum(x["status"]=="PASS" for x in rows);expected=len(CASES)*2*len(VIEW)
- print("UX_AFTER_SUMMARY "+json.dumps({"expected":expected,"executed":len(rows),"pass":count}))
+ expected=16;count=sum(x["status"]=="PASS" for x in ROWS)
+ (OUT/"metrics.json").write_text(json.dumps(ROWS,ensure_ascii=False,indent=2),encoding="utf-8")
+ print("UX09_FINAL_SUMMARY "+json.dumps({"expected":expected,"executed":len(ROWS),"pass":count}))
  if count!=expected:raise SystemExit(1)
 if __name__=="__main__":asyncio.run(main())
