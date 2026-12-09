@@ -1,0 +1,33 @@
+name: UX anonymous first-screen review
+on:
+  push:
+    branches:
+      - agent/ux-visual-20261209
+    paths:
+      - .github/workflows/ux-visual-review.yml
+      - scripts/ux-visual-review.py
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned browser and image tooling
+        run: |
+          python -m venv "${RUNNER_TEMP}/ux-venv"
+          "${RUNNER_TEMP}/ux-venv/bin/python" -m pip install --disable-pip-version-check playwright==1.51.0 pillow==11.1.0
+          "${RUNNER_TEMP}/ux-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Capture public first screens
+        run: |
+          "${RUNNER_TEMP}/ux-venv/bin/python" scripts/ux-visual-review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-public-first-screens
+          path: ux-evidence/
+          retention-days: 3
+# Only public pages. No authenticated data, POST, analytics, deploy or secrets.
