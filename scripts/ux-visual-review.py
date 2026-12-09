@@ -61,6 +61,9 @@ async def run(browser,key,lang,w):
    if key=="support":
     checks["all_paths"]=await p.locator('#support-pathways a[href="#bank-transfer"]').count()==1 and await p.locator(f'#support-pathways a[href="/{lang}/partnerships/"]').count()==1 and await p.locator(f'#support-pathways a[href="/{lang}/contact/"]').count()==1
     await a.click();checks["pathway_anchor"]=urlparse(p.url).fragment=="support-pathways" and await p.locator("#support-pathways").is_visible()
+    # Independently sample the original page, not the fragment navigation's residual focus start.
+    await p.goto(url,wait_until="domcontentloaded")
+    await p.locator("main").first.wait_for(state="visible")
    else:
     await a.click();await p.wait_for_url("**/"+lang+"/contact/")
     checks["partner_contact"]=await p.locator("main form").count()==1
@@ -74,6 +77,7 @@ async def run(browser,key,lang,w):
   for _ in range(10):
    await p.keyboard.press("Tab")
    focus.append(await p.evaluate("""()=>{let e=document.activeElement,s=getComputedStyle(e),r=e.getBoundingClientRect();return {visible:e.matches(':focus-visible'),outline:parseFloat(s.outlineWidth)>0&&s.outlineStyle!=='none',underline:s.textDecorationLine.includes('underline'),inView:r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}}"""))
+  extra["keyboard_trace"]=focus
   checks["keyboard_sample"]=any(x["visible"] and x["inView"] and (x["outline"] or x["underline"]) for x in focus)
   checks["no_write"]=not blocked
   row={"case":case,"status":"PASS" if all(checks.values()) else "FAIL","checks":checks,"metrics":d,"extra":extra,"screenshot_sha256":hashlib.sha256(shot.read_bytes()).hexdigest()}
