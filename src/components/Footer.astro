@@ -35,7 +35,7 @@ const { footer } = Astro.props;
           ))}
         </ul>
       </nav>
-      <p class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">{footer.motto}</p>
+      {footer.motto && <p class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">{footer.motto}</p>}
     </div>
   </div>
 </footer>
