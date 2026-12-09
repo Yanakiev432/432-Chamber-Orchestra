@@ -255,26 +255,22 @@ export const siteContent: Record<Language, SiteCopy> = {
     alternateLang: "en",
     alternateHref: "/en/",
     meta: {
-      title: "Камерен оркестър 432 | Струнна музика и записи в Bandcamp",
+      title: "Камерен оркестър 432",
       description:
         "Камерен оркестър 432 — история, репертоар, концертни записи и изследвания върху музикалния строй. Независим струнен състав от София."
     },
     nav: [
       { label: "Оркестър", href: sharedAnchors.orchestra },
-      { label: "История", href: "/bg/относно/камерен-оркестър-432/" },
-      { label: "Снимки", href: "/bg/archive/" },
-      { label: "Артистична идентичност", href: sharedAnchors.identity },
-      { label: "Програми", href: sharedAnchors.programs },
+      { label: "Концерти", href: sharedAnchors.archive },
       { label: "Записи", href: "/bg/recordings/" },
-      { label: "Концерти / Архив", href: sharedAnchors.archive },
-      { label: "Подкрепа", href: sharedAnchors.support },
+      { label: "Фотографии", href: "/bg/archive/" },
       { label: "Контакт", href: sharedAnchors.contact }
     ],
     hero: {
       eyebrow: "Независим струнен оркестър · София",
       title: "432 Chamber Orchestra",
       text:
-        "Камерен оркестър 432 изпълнява репертоара си в концертен строй a¹ = 432 Hz. Със звученето си той представя акустичните особености на този строй и дава възможност на слушателите сами да открият как възприемат и преживяват музиката при него. Елате и чуйте сами.",
+        "Камерен оркестър 432 изпълнява репертоара си в концертен строй a¹ = 432 Hz.",
       positioning: ["Камерна прецизност", "Историческа осведоменост", "Внимание към звученето"],
       finalLine:
         "Концерти, звукозаписи и архивни свидетелства за последователно музикално търсене.",
@@ -699,7 +695,7 @@ export const siteContent: Record<Language, SiteCopy> = {
         { label: "Преса / Медии", href: "/bg/press/" },
         { label: "Спонсорско резюме", href: "/bg/sponsor-brief/" }
       ],
-      motto: "Независим · Изискан · Разпознаваем"
+      motto: ""
     }
   },
   en: {
@@ -708,26 +704,22 @@ export const siteContent: Record<Language, SiteCopy> = {
     alternateLang: "bg",
     alternateHref: "/bg/",
     meta: {
-      title: "432 Chamber Orchestra | String Music & Bandcamp Recordings",
+      title: "432 Chamber Orchestra",
       description:
         "432 Chamber Orchestra, Sofia: its history, repertoire, concert recordings and research into musical pitch and tuning."
     },
     nav: [
       { label: "Orchestra", href: sharedAnchors.orchestra },
-      { label: "History", href: "/en/about/432-chamber-orchestra/" },
-      { label: "Photos", href: "/en/archive/" },
-      { label: "Artistic Identity", href: sharedAnchors.identity },
-      { label: "Programs", href: sharedAnchors.programs },
+      { label: "Concerts", href: sharedAnchors.archive },
       { label: "Recordings", href: "/en/recordings/" },
-      { label: "Concerts / Archive", href: sharedAnchors.archive },
-      { label: "Support", href: sharedAnchors.support },
+      { label: "Photographs", href: "/en/archive/" },
       { label: "Contact", href: sharedAnchors.contact }
     ],
     hero: {
       eyebrow: "Independent String Orchestra · Sofia",
       title: "432 Chamber Orchestra",
       text:
-        "432 Chamber Orchestra performs its repertoire at concert pitch a¹ = 432 Hz. Through its sound, the orchestra presents the acoustic characteristics of this pitch and invites listeners to discover how they hear and experience the music. Come and listen for yourself.",
+        "432 Chamber Orchestra performs its repertoire at concert pitch a¹ = 432 Hz.",
       positioning: ["Chamber precision", "Historical perspective", "Attentive musicianship"],
       finalLine:
         "Concerts, recordings and archival testimony to a sustained musical enquiry.",
@@ -1147,7 +1139,7 @@ export const siteContent: Record<Language, SiteCopy> = {
         { label: "Press / Media", href: "/en/press/" },
         { label: "Sponsor brief", href: "/en/sponsor-brief/" }
       ],
-      motto: "Independent · Refined · Remarkable"
+      motto: ""
     }
   }
 };
@@ -1177,23 +1169,23 @@ export const campaignLandingContent = {
     alternateHref: "/en/first-sound/",
     canonicalHref: "/bg/first-sound/",
     meta: {
-      title: "Първият звук отново · 432 Chamber Orchestra",
+      title: "Новини от Камерен оркестър 432",
       description:
-        "Влезте в първия слушателски кръг около 432 Chamber Orchestra: независим струнен оркестър със седалище в София, който изгражда записи, архив, документация и следваща стъпка."
+        "Информация за концерти и записи на Камерен оркестър 432."
     },
     hero: {
-      eyebrow: "Кампания · Първият звук отново",
-      headline: "Живата музика не трябва да изчезва след една вечер.",
+      eyebrow: "Новини",
+      headline: "Новини от оркестъра",
       subheadline:
-        "432 Chamber Orchestra изгражда слушателска общност около струнен звук, който оставя следа: записи, партитури, архив, документация и следваща стъпка.",
-      primaryCta: "Присъединете се към слушателската общност",
-      secondaryCta: "Подкрепете първия звук"
+        "Информация за предстоящи концерти и нови записи.",
+      primaryCta: "Заявяване на интерес",
+      secondaryCta: "Подкрепа"
     },
     mainCopy: [
       "Оркестърът поддържа връзка с публиката и извън концертната зала чрез записи, архив и срещи, посветени на музиката.",
       "Камерна прецизност Историческа осведоменост Внимание към звученето",
       "Оркестърът се завръща чрез дисциплинирана последователност от работни и оркестрови стъпки: слушателски кръг, първи документиран формат, запис, архив, отчет и следваща оркестрова фаза.",
-      "Първата форма на подкрепа е вниманието. Присъединете се към слушателската общност, ако вярвате, че независимата класическа музика трябва да бъде чута, документирана и съхранена."
+      "Първата форма на подкрепа е вниманието. Заявяване на интерес, ако вярвате, че независимата класическа музика трябва да бъде чута, документирана и съхранена."
     ],
     goal: {
       heading: "Първи слушателски кръг",
@@ -1201,7 +1193,7 @@ export const campaignLandingContent = {
       counterNote: "Броячът ще бъде активиран след свързване на формата."
     },
     form: {
-      heading: "Влезте в първия слушателски кръг",
+      heading: "Заявяване на интерес",
       firstName: "Име",
       lastName: "Фамилия",
       email: "Имейл",
@@ -1234,23 +1226,23 @@ export const campaignLandingContent = {
     alternateHref: "/bg/first-sound/",
     canonicalHref: "/en/first-sound/",
     meta: {
-      title: "The First Sound Again · 432 Chamber Orchestra",
+      title: "432 Chamber Orchestra — news",
       description:
-        "Join the first Listening Circle around 432 Chamber Orchestra: an independent string orchestra based in Sofia, building recordings, archive, documentation, and a next step."
+        "News of concerts and recordings by 432 Chamber Orchestra."
     },
     hero: {
-      eyebrow: "Campaign · The First Sound Again",
-      headline: "Live music should not disappear after one evening.",
+      eyebrow: "News",
+      headline: "Orchestra news",
       subheadline:
-        "432 Chamber Orchestra is building a listening community around string sound that leaves a trace: recordings, scores, archive, documentation, and a next step.",
-      primaryCta: "Join the listening community",
-      secondaryCta: "Support the First Sound"
+        "Information about forthcoming concerts and new recordings.",
+      primaryCta: "Register interest",
+      secondaryCta: "Support"
     },
     mainCopy: [
       "The orchestra remains in contact with its audience beyond the concert hall through recordings, archival materials and musical discussions.",
       "Chamber precision Historical perspective Attentive musicianship",
       "The orchestra is returning through a disciplined sequence of working and orchestral steps: listening circle, first documented format, recording, archive, report, and the next orchestral phase.",
-      "The first form of support is attention. Join the listening community if you believe independent classical music should be heard, documented, and preserved."
+      "The first form of support is attention. Register interest if you believe independent classical music should be heard, documented, and preserved."
     ],
     goal: {
       heading: "First Listening Circle",
@@ -1258,7 +1250,7 @@ export const campaignLandingContent = {
       counterNote: "The counter will be activated after the form is connected."
     },
     form: {
-      heading: "Join the First Listening Circle",
+      heading: "Register interest",
       firstName: "First name",
       lastName: "Last name",
       email: "Email",
@@ -1267,7 +1259,7 @@ export const campaignLandingContent = {
       message: "Short message",
       privacy:
         "I agree to receive emails from Foundation 432 Hertz / 432 Chamber Orchestra about the Listening Circle, concerts, recordings, archive, campaigns, and ways to support the work. I can unsubscribe at any time.",
-      submit: "Join the listening community",
+      submit: "Register interest",
       inactiveNote:
         "The Listening Circle form is being connected. Until activation, write to info@432hz-foundation.com with “Listening Circle” in the subject.",
       options: [

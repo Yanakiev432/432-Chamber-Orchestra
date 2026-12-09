@@ -5,8 +5,8 @@ import { join, resolve } from "node:path";
 const bgMotto = "Независим · Изискан · Разпознаваем";
 const enMotto = "Independent · Refined · Remarkable";
 const source = readFileSync("src/content/siteContent.ts", "utf8");
-assert.ok(source.includes('motto: "' + bgMotto + '"'), "Bulgarian footer wording missing");
-assert.ok(source.includes('motto: "' + enMotto + '"'), "English footer wording missing");
+assert.ok(!source.includes('motto: "' + bgMotto + '"'), "Retired Bulgarian motto persists");
+assert.ok(!source.includes('motto: "' + enMotto + '"'), "Retired English motto persists");
 const rejected = /Независим\s*·\s*(?:Документиран\s*·\s*Отчетен|С история\s*·\s*С характер|Утвърден\s*·\s*Самобитен)|Independent\s*·\s*(?:Documented\s*·\s*Accountable|History\s*·\s*Character|Established\s*·\s*Distinctive)/;
 const consolidated = new Set(JSON.parse(readFileSync("src/content/publicDemoAttachmentRoutes.json","utf8")).items.map(x=>join(resolve("dist"),x.path.slice(1),"index.html")));
 for(const lang of ["bg","en"]) consolidated.add(join(resolve("dist"),lang,"recordings","excerpts","index.html"));
@@ -30,15 +30,16 @@ function visit(dir) {
       }
       assert.ok(footer, "Page footer missing: " + path);
       assert.ok(!rejected.test(footer), "Outdated orchestra motto: " + path);
+      assert.ok(footer.includes("204925949") && footer.includes("info@432hz-foundation.com"), "Foundation legal/contact details missing: " + path);
       if (path.includes(join("dist", "bg") + "/") || path.includes(join("dist", "bg") + "\\")) {
-        assert.ok(footer.includes(bgMotto), "Bulgarian motto missing: " + path);
+        assert.ok(!footer.includes(bgMotto) && !footer.includes(enMotto), "Retired motto persists: " + path);
         assert.ok(footer.includes("Фондация 432 Херца") || footer.includes("foundation"), "Foundation details missing: " + path);
         bulgarian++;
       } else if (path.includes(join("dist", "en") + "/") || path.includes(join("dist", "en") + "\\")) {
-        assert.ok(footer.includes(enMotto), "English motto missing: " + path);
+        assert.ok(!footer.includes(bgMotto) && !footer.includes(enMotto), "Retired motto persists: " + path);
         english++;
       } else {
-        assert.ok(footer.includes(bgMotto) || footer.includes(enMotto), "Motto missing: " + path);
+        assert.ok(!footer.includes(bgMotto) && !footer.includes(enMotto), "Retired motto persists: " + path);
       }
     }
   }

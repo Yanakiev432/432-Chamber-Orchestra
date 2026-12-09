@@ -1,44 +1,74 @@
 ---
-import { foundationData, getBankRows, siteContent, type Language } from "../content/siteContent";
+import { foundationData, type Language } from "../content/siteContent";
 import { brandAssets } from "../content/brandAssets";
 
 const { lang } = Astro.props as { lang: Language };
-const content = siteContent[lang];
 const foundation = foundationData[lang];
-const bankRows = getBankRows(lang);
 const contactEmail = "info@432hz-foundation.com";
 const isBg = lang === "bg";
 const printLabel = isBg ? "Изтеглете / отпечатайте спонсорското резюме" : "Download / print sponsor brief";
 const conversationLabel = isBg ? "Заявете разговор за партньорство" : "Request sponsor conversation";
-const sections = isBg
-  ? [
-      { title: "За оркестъра", body: ["432 Chamber Orchestra е независим струнен оркестър с основа в София. Фондация 432 Херца е юридическата и организационната структура зад оркестъра."] },
-      { title: "Основател", body: ["Иван Янакиев е основател на 432 Chamber Orchestra. Работата му съчетава диригентска практика, струнно-оркестрова дисциплина, изследване, документация и предишната история на оркестъра."] },
-      { title: "Защо сега", body: ["Завръщането трябва да произведе документиран артистичен резултат: работа, запис, архивна следа, отчетност и следваща оркестрова фаза."] },
-      { title: "Първият звук отново", body: ["Първата мобилизационна кампания започва със слушателска общност и сериозни разговори с компании, домакини и патрони."] },
-      { title: "Първа документирана стъпка", body: ["Първата подкрепяема фаза е компактна работна стъпка с музикантски хонорари, репетиционна работа, документация и архивна/проектна страница."] },
-      { title: "Концерт на оркестъра", body: content.support.fundraising.returnProgramme.paragraphs, list: content.support.fundraising.returnProgramme.programmeItems, note: content.support.fundraising.returnProgramme.confirmationNote },
-      { title: "Цел за финансиране", body: [content.support.fundraising.fundingTarget.intro, content.support.fundraising.fundingTarget.disciplineNote], list: content.support.fundraising.fundingTarget.items.map((item) => `${item.title} — ${item.amount}. ${item.description}`) },
-      { title: content.support.fundraising.fundingTarget.breakdownHeading, body: [], list: content.support.fundraising.fundingTarget.breakdownItems },
-      { title: "Какво финансира подкрепата", body: [], list: content.support.fundraising.returnProgramme.supportItems },
-      { title: "Нива на подкрепа", body: [], list: content.support.fundraising.supportLevels.items.map((item) => `${item.title} — ${item.amount}. ${item.description}`) },
-      { title: "Отчетност", body: [content.foundation.accountability.text], list: content.foundation.accountability.items },
-      { title: "Юридическо лице и контакт", body: [`${foundation.name}; ${foundation.eikLabel}: ${foundation.eik}; ${foundation.city}; валута: EUR; администратор на данни: ${foundation.name}; контакт: ${contactEmail}.`], list: bankRows.map((row) => `${row.label}: ${row.value}`) }
+const sections: Array<{title:string;body:string[];list?:string[];note?:string}> = isBg ? [
+  {
+    "title": "Оркестърът",
+    "body": [
+      "Камерен оркестър 432 е основан в София от диригента Иван Янакиев през 2013 г. Дебютира през 2015 г. в Първо студио на БНР и получава отличието „Дебют“ в анкетата „Музикант на годината 2015“."
     ]
-  : [
-      { title: "About the orchestra", body: ["432 Chamber Orchestra is an independent string orchestra based in Sofia. Foundation 432 Hertz is the legal and organisational structure behind the orchestra."] },
-      { title: "Founder", body: ["Ivan Yanakiev is the founder of 432 Chamber Orchestra. His work brings together conducting, string-orchestra discipline, research, documentation, and the previous history of the orchestra."] },
-      { title: "Why now", body: ["The return should produce a documented artistic result: work, recording, archive trace, accountability, and a next orchestral phase."] },
-      { title: "The First Sound Again", body: ["The first mobilisation campaign begins with a listening community and serious conversations with companies, hosts, and patrons."] },
-      { title: "First documented step", body: ["The first supportable phase is a compact working step with musician fees, rehearsal work, documentation, and an archive/project page."] },
-      { title: "Orchestra concert", body: content.support.fundraising.returnProgramme.paragraphs, list: content.support.fundraising.returnProgramme.programmeItems, note: content.support.fundraising.returnProgramme.confirmationNote },
-      { title: "Funding target", body: [content.support.fundraising.fundingTarget.intro, content.support.fundraising.fundingTarget.disciplineNote], list: content.support.fundraising.fundingTarget.items.map((item) => `${item.title} — ${item.amount}. ${item.description}`) },
-      { title: content.support.fundraising.fundingTarget.breakdownHeading, body: [], list: content.support.fundraising.fundingTarget.breakdownItems },
-      { title: "What support funds", body: [], list: content.support.fundraising.returnProgramme.supportItems },
-      { title: "Support levels", body: [], list: content.support.fundraising.supportLevels.items.map((item) => `${item.title} — ${item.amount}. ${item.description}`) },
-      { title: "Reporting and accountability", body: [content.foundation.accountability.text], list: content.foundation.accountability.items },
-      { title: "Legal entity and contact", body: [`${foundation.name}; ${foundation.eikLabel}: ${foundation.eik}; ${foundation.city}; currency: EUR; data controller: ${foundation.name}; contact: ${contactEmail}.`], list: bankRows.map((row) => `${row.label}: ${row.value}`) }
-    ];
+  },
+  {
+    "title": "Концерти и записи",
+    "body": [
+      "Подготвя се следваща концертна програма. Датата, репертоарът, съставът и бюджетът предстои да бъдат уточнени."
+    ]
+  },
+  {
+    "title": "За какво е необходима подкрепа",
+    "body": [],
+    "list": [
+      "Музикантски възнаграждения и репетиции",
+      "Концертна зала и организация",
+      "Партитури и обработки",
+      "Звукозапис и представяне на концертите"
+    ]
+  },
+  {
+    "title": "Партньорство",
+    "body": [
+      "Конкретната цел, бюджетът и условията на сътрудничеството се уточняват с фондацията."
+    ]
+  },
+  { title: "Фондация и контакт", body: [`${foundation.name}; ${foundation.eikLabel}: ${foundation.eik}; ${foundation.city}; ${contactEmail}`] }
+] : [
+  {
+    "title": "The orchestra",
+    "body": [
+      "432 Chamber Orchestra was founded in Sofia in 2013 by conductor Ivan Yanakiev. It made its debut at Bulgarian National Radio’s Studio 1 in 2015 and received the Debut distinction in the 2015 Musician of the Year awards."
+    ]
+  },
+  {
+    "title": "Concerts and recordings",
+    "body": [
+      "A further concert programme is in preparation. Its date, repertoire, performing forces and budget have yet to be confirmed."
+    ]
+  },
+  {
+    "title": "What support can fund",
+    "body": [],
+    "list": [
+      "Musicians’ fees and rehearsals",
+      "Concert venue and production",
+      "Scores and arrangements",
+      "Recording and concert promotion"
+    ]
+  },
+  {
+    "title": "Partnership",
+    "body": [
+      "The purpose, budget and terms of collaboration are agreed with the Foundation."
+    ]
+  },
+  { title: "Foundation and contact", body: [`${foundation.name}; ${foundation.eikLabel}: ${foundation.eik}; ${foundation.city}; ${contactEmail}`] }
+];
 ---
 
 <section class="print-brief bg-brand-bg py-10 text-brand-text print:bg-brand-surface print:py-0">
@@ -58,10 +88,10 @@ const sections = isBg
         <p class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">{isBg ? "Спонсорско резюме" : "Sponsor brief"}</p>
         <h1 class="mt-3 font-serif text-4xl leading-tight text-brand-primary">432 Chamber Orchestra</h1>
         <p class="mt-3 text-base leading-7 text-brand-muted">
-          {isBg ? "Първият звук отново · документ за компании, патрони и партньори" : "The First Sound Again · brief for companies, patrons, and partners"}
+          {isBg ? "Информация за партньори и дарители" : "Information for partners and donors"}
         </p>
       </header>
-
+      <p class="mt-4"><a class="underline underline-offset-4" href={lang === "bg" ? "https://432hz-foundation.com/bg/support/" : "https://432hz-foundation.com/en/support/"}>{lang === "bg" ? "Дарения и условия за подкрепа" : "Donations and terms of support"}</a></p>
       <div class="mt-8 grid gap-7">
         {sections.map((section) => (
           <section class="break-inside-avoid border-t border-brand-border pt-5">
@@ -82,8 +112,8 @@ const sections = isBg
 
 <style>
   @media print {
-    :global(header),
-    :global(footer) {
+    :global(body > header),
+    :global(body > footer) {
       display: none !important;
     }
 

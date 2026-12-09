@@ -46,11 +46,12 @@ const buttonClass = hasActionEndpoint
 const statusMessage = hasActionEndpoint ? copy.activeStatus : hasExternalFormUrl ? copy.externalStatus : copy.inactiveStatus;
 ---
 
+{hasActionEndpoint ? (
 <form
   id={`listening-circle-form-${source}`}
   class={`grid min-w-0 gap-5 border ${borderClass} ${surfaceClass} p-6 md:p-8`}
-  method={hasActionEndpoint ? "post" : undefined}
-  action={hasActionEndpoint ? actionEndpoint : undefined}
+  method="post"
+  action={actionEndpoint}
   aria-describedby={statusId} style="grid-template-columns: minmax(0, 1fr)"
 >
   <h2 class={tone === "dark" ? "font-serif text-3xl leading-tight text-white md:text-4xl" : "font-serif text-3xl leading-tight text-brand-primary md:text-4xl"}>{heading ?? copy.heading}</h2>
@@ -110,13 +111,20 @@ const statusMessage = hasActionEndpoint ? copy.activeStatus : hasExternalFormUrl
     message={statusMessage}
   />
 
-  {
-    hasActionEndpoint ? (
-      <button class={buttonClass} type="submit">{copy.submit}</button>
-    ) : hasExternalFormUrl ? (
-      <a class={buttonClass} href={externalFormUrl} target="_blank" rel="noopener noreferrer">{copy.externalCta}</a>
-    ) : (
-      <a class={buttonClass} href={emailHref}>{copy.emailCta}</a>
-    )
-  }
+  <button class={buttonClass} type="submit">{copy.submit}</button>
 </form>
+) : (
+<section
+  id={`listening-circle-form-${source}`}
+  class={`grid min-w-0 gap-5 border ${borderClass} ${surfaceClass} p-6 md:p-8`}
+  aria-describedby={statusId}
+>
+  <h2 class={tone === "dark" ? "font-serif text-3xl leading-tight text-white md:text-4xl" : "font-serif text-3xl leading-tight text-brand-primary md:text-4xl"}>{heading ?? copy.heading}</h2>
+  <CRMIntegrationNotice id={statusId} tone={tone} message={statusMessage} />
+  {hasExternalFormUrl ? (
+    <a class={buttonClass} href={externalFormUrl} target="_blank" rel="noopener noreferrer">{copy.externalCta}</a>
+  ) : (
+    <a class={buttonClass} href={emailHref}>{copy.emailCta}</a>
+  )}
+</section>
+)}

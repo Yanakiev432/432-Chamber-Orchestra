@@ -1,0 +1,70 @@
+name: Editorial homepage build and regression
+on:
+  push:
+    branches: [agent/editorial-home-20261209]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          corepack enable
+          corepack prepare pnpm@10.34.5 --activate
+          pnpm install --frozen-lockfile
+      - run: pnpm build
+        id: build
+        env:
+          PUBLIC_SITE_URL: https://432hz-orchestra.com
+          PUBLIC_PREVIEW_MODE: 'false'
+      - run: pnpm links:validate
+        if: always() && steps.build.outcome == 'success'
+        env:
+          PUBLIC_SITE_URL: https://432hz-orchestra.com
+          PUBLIC_PREVIEW_MODE: 'false'
+      - run: pnpm seo:validate
+        if: always() && steps.build.outcome == 'success'
+        env:
+          PUBLIC_SITE_URL: https://432hz-orchestra.com
+          PUBLIC_PREVIEW_MODE: 'false'
+      - name: Validate editorial scope
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,html
+          for lang in ('bg','en'):
+            s=(Path('dist')/lang/'index.html').read_text()
+            main=re.search(r'<main\b[^>]*>(.*?)</main>',s,re.S)[1]
+            txt=html.unescape(re.sub(r'<[^>]+>',' ',main))
+            words=len(re.findall(r'\b\w+\b',txt))
+            h2=len(re.findall(r'<h2\b',main))
+            print('EDITORIAL_HOME',lang,words,h2)
+            assert words<=150 and h2==3
+            assert 'a<sup>1</sup> = 432 Hz' in main
+            for anchor in ('orchestra','artistic-identity','programs','archive','support','contact','recordings','bank-transfer'):
+              assert f'id="{anchor}"' in main
+            for phrase in ('Музиката е жива.','The music is alive.','Първият звук отново','The First Sound Again','preview формат','Independent · Refined · Remarkable','Независим · Изискан · Разпознаваем'):
+              assert phrase not in s
+          PY
+      - name: Render editorial build on local Chromium
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/editorial-http.log 2>&1 &
+          python scripts/editorial-home-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-home-build
+          path: |
+            dist/bg/index.html
+            dist/en/index.html
+            editorial-preview/
+          retention-days: 3

@@ -23,9 +23,16 @@ const gmediaCount = JSON.parse(readFileSync(resolve("src/content/legacyGmediaRou
 const taxonomyCount = JSON.parse(readFileSync(resolve("src/content/legacyTaxonomyRoutes.json"), "utf8")).items.length;
 const extendedCount = JSON.parse(readFileSync(resolve("src/content/legacyExtendedRoutes.json"), "utf8")).items.length;
 const attachmentCount = JSON.parse(readFileSync(resolve("src/content/legacyFeaturedAttachments.json"), "utf8")).items.length;
-const demoAttachmentCount = JSON.parse(readFileSync(resolve("src/content/publicDemoAttachmentRoutes.json"), "utf8")).items.length;
+const consolidatedPaths = JSON.parse(readFileSync(resolve("src/content/publicDemoAttachmentRoutes.json"), "utf8")).items.map((item) => item.path).concat(["/bg/recordings/excerpts/", "/en/recordings/excerpts/"]);
+assert.equal(consolidatedPaths.length, 24, "Expected 24 consolidated audio redirects");
+assert.equal(new Set(consolidatedPaths).size, 24, "Duplicate consolidated redirect");
+for (const path of consolidatedPaths) {
+  const page = load(path.slice(1) + "index.html");
+  assert.ok(/http-equiv="refresh" content="0;url=\/(bg|en)\/recordings\/#quartet-part-i"/.test(page), "Consolidated route must redirect to quartet recordings: " + path);
+  assert.ok(page.includes('content="noindex"'), "Consolidated route must be noindex: " + path);
+}
 const photoAttachmentCount = JSON.parse(readFileSync(resolve("src/content/publicPhotoAttachmentRoutes.json"), "utf8")).items.length;
-assert.equal(sitemapUrls.length, 29 + importedCount - retiredShopPaths.length + gmediaCount + taxonomyCount + extendedCount + attachmentCount + demoAttachmentCount + photoAttachmentCount, "Sitemap must enumerate every curated and historical page.");
+assert.equal(sitemapUrls.length, 27 + importedCount - retiredShopPaths.length + gmediaCount + taxonomyCount + extendedCount + attachmentCount + photoAttachmentCount, "Sitemap must enumerate every curated and historical page.");
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Duplicate sitemap URLs.");
 assert.ok(sitemapUrls.every((url) => url.startsWith(origin + "/")), "Sitemap URLs must be absolute and use the configured origin.");
 
@@ -43,9 +50,9 @@ const htmlUrls = htmlFiles.map((file) => {
   const path = rel === "index.html" ? "/" : "/" + rel.slice(0, -"index.html".length);
   return new URL(path, origin).href;
 });
-const excluded = new Set([new URL("/",origin).href,...retiredShopPaths.map((path)=>new URL(path,origin).href)]);
+const excluded = new Set([new URL("/",origin).href,...retiredShopPaths.map((path)=>new URL(path,origin).href),...consolidatedPaths.map((path)=>new URL(path,origin).href)]);
 const indexableHtmlUrls = htmlUrls.filter((url) => !excluded.has(url));
-assert.deepEqual(new Set(sitemapUrls), new Set(indexableHtmlUrls), "Sitemap must contain only canonical content, excluding root redirect and nine retired-commerce notices.");
+assert.deepEqual(new Set(sitemapUrls), new Set(indexableHtmlUrls), "Sitemap must contain only canonical content, excluding root redirect, nine retired-commerce notices and 24 verified consolidated audio redirects.");
 for (const legacyPath of retiredShopPaths) {
   const page = load(legacyPath.slice(1)+"index.html");
   assert.ok(page.includes('<meta name="robots" content="noindex,nofollow"'),"Retired commerce page must stay noindex: "+legacyPath);
