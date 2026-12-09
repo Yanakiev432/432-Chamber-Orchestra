@@ -1,0 +1,72 @@
+{
+  "01": {
+    "title": "Have Yourself a 432 Hz Christmas",
+    "bytes": 895911804,
+    "sha256": "6fb8489c93a7425c0860a69501b6268e399669620b9b990f57d3ee8388b7f782",
+    "tracks": 12,
+    "file": "01_Christmas_WAV_48k24_V5.zip"
+  },
+  "02": {
+    "title": "Six Notturni (Canzonettas)",
+    "bytes": 208944982,
+    "sha256": "3dfc38092d8d87fe80488455e7a68b85f8b77e23c4634d8bb4864b2793d26171",
+    "tracks": 6,
+    "file": "02_Mozart_Six_Notturni_WAV_48k24_V5.zip"
+  },
+  "03": {
+    "title": "432 Hz Quartet Music",
+    "bytes": 885496650,
+    "sha256": "e9798f960b4b51396bd42304cbcdff61a6996eb43024ead6f2849268b740de81",
+    "tracks": 16,
+    "file": "03_Quartet_Part_I_WAV_48k24_V5.zip"
+  },
+  "04": {
+    "title": "432 Hz Quartet Music",
+    "bytes": 462578675,
+    "sha256": "7fc3924cbc1aba7153811f9b161b20026bedc9abd4a2fa777b425984a4933193",
+    "tracks": 7,
+    "file": "04_Quartet_Part_II_WAV_48k24_V5.zip"
+  },
+  "05": {
+    "title": "Orchestral Suite No. 3 in D major, BWV 1068: II. Air",
+    "bytes": 39503875,
+    "sha256": "351e9973452c0e17a237d938b78ddb7dca4359fce0803674929aef408a78ec12",
+    "tracks": 1,
+    "file": "05_Bach_Air_WAV_48k24_V5.zip"
+  },
+  "06": {
+    "title": "Carmen: Aragonaise (Prelude to Act IV)",
+    "bytes": 40515770,
+    "sha256": "ea0aef292854b6fcb46233ca2a33b0186d0fad492e2165bbec32b8f6835e2850",
+    "tracks": 1,
+    "file": "06_Bizet_Entracte_WAV_48k24_V5.zip"
+  },
+  "07": {
+    "title": "Gymnopédie No. 1",
+    "bytes": 58059571,
+    "sha256": "09d9a6d033879f07816bd5f3448c1b145a8ac5bd8d1644c1b0c7280abb6c1372",
+    "tracks": 1,
+    "file": "07_Satie_Gymnopedie_WAV_48k24_V5.zip"
+  },
+  "08": {
+    "title": "Moment musical in F minor, D 780, No. 3 (Op. 94, No. 3)",
+    "bytes": 34722830,
+    "sha256": "32173a72b9fb54f7a3955cf0366b7f6654fe311ca18b1be6d6f77922449550af",
+    "tracks": 1,
+    "file": "08_Schubert_Moment_musical_WAV_48k24_V5.zip"
+  },
+  "09": {
+    "title": "Divertimento in D major, K. 136 (125a): I. Allegro",
+    "bytes": 73029052,
+    "sha256": "4c80fc26df887f8537295e087e921c65a0618d4068752784e92242859b2e5653",
+    "tracks": 1,
+    "file": "09_Mozart_Divertimento_WAV_48k24_V5.zip"
+  },
+  "10": {
+    "title": "Concerto in G major, RV 151, ‘Alla rustica’",
+    "bytes": 70170241,
+    "sha256": "d621e29e1685754e9d3f672777550d381ac0587acfd8b2fddfafca4786232526",
+    "tracks": 3,
+    "file": "10_Vivaldi_Alla_Rustica_WAV_48k24_V5.zip"
+  }
+}

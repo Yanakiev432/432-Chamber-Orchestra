@@ -1,0 +1,602 @@
+{
+  "status": "PREPARED_NOT_APPLIED",
+  "constraints": [
+    "Keep existing Bandcamp release identities and URLs; no duplicate releases.",
+    "Do not alter pricing, licensing, purchase settings, audio files, or download permissions.",
+    "Verify the existing track-to-recording mapping before editing, especially Christmas: 12 distinct recordings in radio edition, historical public duplicate retained until reviewed.",
+    "Unknown arrangers and unresolved score certification must not be invented.",
+    "Owner-authorised browser editor access required."
+  ],
+  "releases": [
+    {
+      "id": "01_Christmas",
+      "url": "https://432orchestra.bandcamp.com/album/have-yourself-a-432-hz-christmas-live-concert",
+      "legacy_title": "Have Yourself a 432 Hz Christmas",
+      "editorial_title": "Have Yourself a 432 Hz Christmas",
+      "subtitle": "Live concert · Radio edition",
+      "artist": "432 Chamber Orchestra",
+      "credit": "Ivan K. Yanakiev · conductor",
+      "credits": [
+        "Videlin Dzhedzhev · solo violin",
+        "Vaklina Raicheva · solo harp",
+        "Svetlana Pencheva-Simeonova · solo violoncello"
+      ],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/01_Christmas_Front_3000.jpg",
+        "sha256": "239cbcf2582d2145c98cbc7cbd762aad249bc034dd6c819d6d7ad0f45a7bc9cc"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Marc-Antoine Charpentier (1643–1704)",
+          "title": "Te Deum, H 146: Prélude",
+          "duration": "1:18",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 2,
+          "composer": "Johann Pachelbel (1653–1706)",
+          "title": "Canon in D major",
+          "duration": "4:48",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 3,
+          "composer": "Charles Gounod (1818–1893) / Johann Sebastian Bach (1685–1750)",
+          "title": "Ave Maria (after BWV 846)",
+          "duration": "5:03",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 4,
+          "composer": "Antonio Vivaldi (1678–1741)",
+          "title": "The Four Seasons, RV 269, ‘Spring’: I. Allegro",
+          "duration": "3:18",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 5,
+          "composer": "Antonio Vivaldi (1678–1741)",
+          "title": "The Four Seasons, RV 297, ‘Winter’: II. Largo",
+          "duration": "1:48",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 6,
+          "composer": "Luigi Boccherini (1743–1805)",
+          "title": "String Quintet in E major, G 275: III. Minuetto",
+          "duration": "3:21",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 7,
+          "composer": "Pyotr Ilyich Tchaikovsky (1840–1893)",
+          "title": "The Nutcracker, Suite, Op. 71a: Russian Dance (Trepak)",
+          "duration": "1:09",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 8,
+          "composer": "Pyotr Ilyich Tchaikovsky (1840–1893)",
+          "title": "The Nutcracker, Suite, Op. 71a: Waltz of the Flowers",
+          "duration": "6:28",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 9,
+          "composer": "Johann Strauss II (1825–1899) / Josef Strauss (1827–1870)",
+          "title": "Pizzicato Polka",
+          "duration": "2:14",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 10,
+          "composer": "Johann Strauss II (1825–1899)",
+          "title": "An der schönen blauen Donau, Op. 314",
+          "duration": "9:23",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 11,
+          "composer": "Johann Strauss II (1825–1899)",
+          "title": "Geschichten aus dem Wienerwald, Op. 325",
+          "duration": "10:35",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 12,
+          "composer": "Johann Strauss I (1804–1849)",
+          "title": "Radetzky-Marsch, Op. 228",
+          "duration": "2:15",
+          "status": "review",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "02_Mozart_Six_Notturni",
+      "url": "https://432orchestra.bandcamp.com/album/wolfgang-amadeus-mozart-six-notturni-canzonetti",
+      "legacy_title": "Six Notturni",
+      "editorial_title": "Six Notturni (Canzonettas)",
+      "subtitle": "For three voices and string trio",
+      "artist": "432 Chamber Orchestra Trio",
+      "credit": "Ivan K. Yanakiev · conductor and arranger",
+      "credits": [
+        "Stefani Krasteva · soprano",
+        "Elitsa Zheleva · soprano",
+        "Valentin Ivanov · tenor"
+      ],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/02_Mozart_Six_Notturni_Front_3000.jpg",
+        "sha256": "59a4554b60d65ee01bdccdd1c79a35209f563209d68bddbd43ff9becfc1119e2"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Gottfried von Jacquin (1767–1792)",
+          "title": "Due pupille amabili, KV Anh. A 47,01 (formerly K. 439)",
+          "duration": "1:08",
+          "status": "catalogue_verified",
+          "source_arranger": "Wolfgang Amadeus Mozart"
+        },
+        {
+          "number": 2,
+          "composer": "Gottfried von Jacquin (1767–1792)",
+          "title": "Se lontan, ben mio, tu sei, KV Anh. A 47,02 (formerly K. 438)",
+          "duration": "1:30",
+          "status": "catalogue_verified",
+          "source_arranger": "Wolfgang Amadeus Mozart"
+        },
+        {
+          "number": 3,
+          "composer": "Gottfried von Jacquin (1767–1792)",
+          "title": "Ecco quel fiero istante, KV Anh. A 47,03 (formerly K. 436)",
+          "duration": "1:48",
+          "status": "catalogue_verified",
+          "source_arranger": "Wolfgang Amadeus Mozart"
+        },
+        {
+          "number": 4,
+          "composer": "Gottfried von Jacquin (1767–1792)",
+          "title": "Mi lagnerò tacendo, KV Anh. A 47,04 (formerly K. 437)",
+          "duration": "3:10",
+          "status": "catalogue_verified",
+          "source_arranger": "Wolfgang Amadeus Mozart"
+        },
+        {
+          "number": 5,
+          "composer": "Wolfgang Amadeus Mozart (1756–1791)",
+          "title": "Più non si trovano, K. 549",
+          "duration": "2:40",
+          "status": "catalogue_verified",
+          "source_arranger": ""
+        },
+        {
+          "number": 6,
+          "composer": "Gottfried von Jacquin (1767–1792)",
+          "title": "Luci care, luci belle, KV Anh. A 47,05 (formerly K. 346/439a)",
+          "duration": "1:38",
+          "status": "catalogue_verified",
+          "source_arranger": "Wolfgang Amadeus Mozart"
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "03_Quartet_Part_I",
+      "url": "https://432orchestra.bandcamp.com/album/432-hz-quartet-music",
+      "legacy_title": "432 Hz Quartet Music",
+      "editorial_title": "432 Hz Quartet Music",
+      "subtitle": "Part I",
+      "artist": "432 Chamber Orchestra Quartet",
+      "credit": "Ivan K. Yanakiev · artistic director",
+      "credits": [
+        "Videlin Dzhedzhev · violin I",
+        "Yosif Yosifov · violin II",
+        "Tanya Spasova · viola",
+        "Palmira Gribneva · violoncello"
+      ],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/03_Quartet_Part_I_Front_3000.jpg",
+        "sha256": "8c2cfae905ef0bb2403d14c85927f915f4c6b49d2a6f803aa4c58ccd9a30e934"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Marc-Antoine Charpentier (1643–1704)",
+          "title": "Te Deum, H 146: Prélude",
+          "duration": "1:25",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 2,
+          "composer": "George Frideric Handel (1685–1759)",
+          "title": "Water Music, Suite in D major, HWV 349: Alla Hornpipe",
+          "duration": "4:09",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 3,
+          "composer": "George Frideric Handel (1685–1759)",
+          "title": "Solomon, HWV 67: Sinfonia to Act III, ‘The Arrival of the Queen of Sheba’",
+          "duration": "3:13",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 4,
+          "composer": "César Franck (1822–1890)",
+          "title": "Panis angelicus",
+          "duration": "4:09",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 5,
+          "composer": "Alexander Borodin (1833–1887)",
+          "title": "String Quartet No. 2 in D major: III. Notturno (Andante)",
+          "duration": "8:02",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 6,
+          "composer": "Modest Mussorgsky (1839–1881)",
+          "title": "Sorochyntsi Fair: Hopak",
+          "duration": "1:36",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 7,
+          "composer": "Pyotr Ilyich Tchaikovsky (1840–1893)",
+          "title": "The Nutcracker, Suite, Op. 71a: Russian Dance (Trepak)",
+          "duration": "1:22",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 8,
+          "composer": "Claude Debussy (1862–1918)",
+          "title": "Suite bergamasque: III. Clair de lune",
+          "duration": "5:01",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 9,
+          "composer": "Pietro Mascagni (1863–1945)",
+          "title": "Cavalleria rusticana: Intermezzo sinfonico",
+          "duration": "3:05",
+          "status": "owner_confirmed_recording",
+          "source_arranger": ""
+        },
+        {
+          "number": 10,
+          "composer": "Scott Joplin (c. 1868–1917)",
+          "title": "The Entertainer",
+          "duration": "3:43",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 11,
+          "composer": "Carlos Gardel (c. 1890–1935)",
+          "title": "Por una cabeza",
+          "duration": "3:27",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 12,
+          "composer": "Eduardo di Capua (1865–1917) / Alfredo Mazzucchi (1878–1972)",
+          "title": "’O sole mio",
+          "duration": "2:24",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 13,
+          "composer": "Bob Thiele (1922–1996) / George David Weiss (1921–2010)",
+          "title": "What a Wonderful World",
+          "duration": "2:40",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 14,
+          "composer": "John Lennon (1940–1980) / Paul McCartney (b. 1942)",
+          "title": "Yesterday",
+          "duration": "2:35",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 15,
+          "composer": "Matvey Blanter (1903–1990)",
+          "title": "Katyusha",
+          "duration": "2:01",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 16,
+          "composer": "Vasily Solovyov-Sedoy (1907–1979)",
+          "title": "Podmoskovnye vechera",
+          "duration": "2:12",
+          "status": "review",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "04_Quartet_Part_II",
+      "url": "https://432orchestra.bandcamp.com/album/432-hz-quartet-music-part-2",
+      "legacy_title": "432 Hz Quartet Music",
+      "editorial_title": "432 Hz Quartet Music",
+      "subtitle": "Part II",
+      "artist": "432 Chamber Orchestra Quartet",
+      "credit": "Ivan K. Yanakiev · artistic director",
+      "credits": [
+        "Videlin Dzhedzhev · violin I",
+        "Lilyana Yakimova-Dimitrova · violin II",
+        "Ana Tsvetkova · viola",
+        "Svetlana Pencheva-Simeonova · violoncello"
+      ],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/04_Quartet_Part_II_Front_3000.jpg",
+        "sha256": "4932e452aa7e99c5d91a1ccae40c8997efb9ccd5128cd4d48feef3686c3a32f7"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Johann Sebastian Bach (1685–1750)",
+          "title": "Herz und Mund und Tat und Leben, BWV 147: X. Chorale ‘Jesus bleibet meine Freude’",
+          "duration": "3:36",
+          "status": "strong_audio_match",
+          "source_arranger": ""
+        },
+        {
+          "number": 2,
+          "composer": "Roman Hoffstetter (1742–1815), attributed",
+          "title": "String Quartet in F major, Op. 3, No. 5, Hob. III:17: II. Andante cantabile, ‘Serenade’",
+          "duration": "3:05",
+          "status": "qualified_attribution",
+          "source_arranger": ""
+        },
+        {
+          "number": 3,
+          "composer": "Alexander Borodin (1833–1887)",
+          "title": "String Quartet No. 2 in D major: III. Notturno (Andante)",
+          "duration": "7:41",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 4,
+          "composer": "Johannes Brahms (1833–1897)",
+          "title": "Hungarian Dance No. 5 in G minor",
+          "duration": "3:35",
+          "status": "audio_key_supported",
+          "source_arranger": ""
+        },
+        {
+          "number": 5,
+          "composer": "Giacomo Puccini (1858–1924)",
+          "title": "Gianni Schicchi: Aria ‘O mio babbino caro’",
+          "duration": "2:10",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 6,
+          "composer": "Astor Piazzolla (1921–1992)",
+          "title": "Libertango",
+          "duration": "2:39",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 7,
+          "composer": "Zequinha de Abreu (1880–1935)",
+          "title": "Tico-Tico no Fubá",
+          "duration": "3:51",
+          "status": "review",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "05_Bach_Air",
+      "url": "https://432orchestra.bandcamp.com/track/j-s-bach-2-air-orchestral-suite-no-3-432-hz",
+      "legacy_title": "Air",
+      "editorial_title": "Orchestral Suite No. 3 in D major, BWV 1068: II. Air",
+      "subtitle": "Arranged for string quartet",
+      "artist": "432 Chamber Orchestra Quartet",
+      "credit": "Ivan K. Yanakiev · conductor",
+      "credits": [],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/05_Bach_Air_Front_3000.jpg",
+        "sha256": "382dd39601602d45fbcd2b22e9eefd2bfd1287042ceb5e9ddb6ac5b1b12ae487"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Johann Sebastian Bach (1685–1750)",
+          "title": "Orchestral Suite No. 3 in D major, BWV 1068: II. Air",
+          "duration": "2:09",
+          "status": "review",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "06_Bizet_Entracte",
+      "url": "https://432orchestra.bandcamp.com/track/g-bizet-entracte-suite-carmen-432-hz",
+      "legacy_title": "Aragonaise",
+      "editorial_title": "Carmen: Aragonaise (Prelude to Act IV)",
+      "subtitle": "Arranged for string quartet",
+      "artist": "432 Chamber Orchestra Quartet",
+      "credit": "Ivan K. Yanakiev · conductor",
+      "credits": [],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/06_Bizet_Entracte_Front_3000.jpg",
+        "sha256": "90522b4f64cbaab095b93cae07e72015dd1b32a37594d42c9ee233d8dd9b2978"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Georges Bizet (1838–1875)",
+          "title": "Carmen: Aragonaise (Prelude to Act IV)",
+          "duration": "2:12",
+          "status": "high_confidence_candidate",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "07_Satie_Gymnopedie",
+      "url": "https://432orchestra.bandcamp.com/track/e-satie-gymnopedie-no-1-432-hz",
+      "legacy_title": "Gymnopédie No. 1",
+      "editorial_title": "Gymnopédie No. 1",
+      "subtitle": "Arranged for string quartet",
+      "artist": "432 Chamber Orchestra Quartet",
+      "credit": "Ivan K. Yanakiev · conductor",
+      "credits": [],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/07_Satie_Gymnopedie_Front_3000.jpg",
+        "sha256": "fc0269ff178896518a92c6bdb8e2d4065e2e0947ec4ba06dfee57eff2cde5e51"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Erik Satie (1866–1925)",
+          "title": "Gymnopédie No. 1",
+          "duration": "3:14",
+          "status": "review",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "08_Schubert_Moment_musical",
+      "url": "https://432orchestra.bandcamp.com/track/fr-schubert-moment-musicaux-no-3-d-780-432-hz",
+      "legacy_title": "Moment musical No. 3",
+      "editorial_title": "Moment musical in F minor, D 780, No. 3 (Op. 94, No. 3)",
+      "subtitle": "Arranged for string quartet",
+      "artist": "432 Chamber Orchestra Quartet",
+      "credit": "Ivan K. Yanakiev · conductor",
+      "credits": [],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/08_Schubert_Moment_musical_Front_3000.jpg",
+        "sha256": "a7de4591a286ce8a22db70fdd8b187e918820d73b65bdab56aca65796f332e2c"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Franz Schubert (1797–1828)",
+          "title": "Moment musical in F minor, D 780, No. 3 (Op. 94, No. 3)",
+          "duration": "1:54",
+          "status": "review",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "09_Mozart_Divertimento",
+      "url": "https://432orchestra.bandcamp.com/track/432-chamber-orchestra-w-a-mozart-divertimento-in-d-dur-kv-136-yanakiev-recording-from-rehearsal",
+      "legacy_title": "Divertimento in D major, KV 136 (125a)",
+      "editorial_title": "Divertimento in D major, K. 136 (125a): I. Allegro",
+      "subtitle": "Rehearsal recording",
+      "artist": "432 Chamber Orchestra",
+      "credit": "Ivan K. Yanakiev · conductor",
+      "credits": [],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/09_Mozart_Divertimento_Front_3000.jpg",
+        "sha256": "8335a73e8e849a0e5581b4877bd57bb101333a1127fd7028266f8486d35dff57"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Wolfgang Amadeus Mozart (1756–1791)",
+          "title": "Divertimento in D major, K. 136 (125a): I. Allegro",
+          "duration": "4:06",
+          "status": "strong_audio_match",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    },
+    {
+      "id": "10_Vivaldi_Alla_Rustica",
+      "url": "https://432orchestra.bandcamp.com/album/432-chamber-orchestra-antonio-vivaldi-concerto-alla-ristica-in-g-rv-151-432-hz-yanakiev-recording-from-rehearsal",
+      "legacy_title": "Concerto in G major, RV 151 “Alla rustica”",
+      "editorial_title": "Concerto in G major, RV 151, ‘Alla rustica’",
+      "subtitle": "Rehearsal recording",
+      "artist": "432 Chamber Orchestra",
+      "credit": "Ivan K. Yanakiev · conductor",
+      "credits": [],
+      "front_cover": {
+        "path": "docs/editorial-v5/production/Covers/10_Vivaldi_Alla_Rustica_Front_3000.jpg",
+        "sha256": "227d76f83e9eb1e782f8a38b953eb479a1e22a3a1ed5bb2a4b77143ff3aac67e"
+      },
+      "tracks": [
+        {
+          "number": 1,
+          "composer": "Antonio Vivaldi (1678–1741)",
+          "title": "Concerto in G major, RV 151, ‘Alla rustica’: I. Presto",
+          "duration": "1:20",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 2,
+          "composer": "Antonio Vivaldi (1678–1741)",
+          "title": "Concerto in G major, RV 151, ‘Alla rustica’: II. Adagio",
+          "duration": "0:59",
+          "status": "review",
+          "source_arranger": ""
+        },
+        {
+          "number": 3,
+          "composer": "Antonio Vivaldi (1678–1741)",
+          "title": "Concerto in G major, RV 151, ‘Alla rustica’: III. Allegro",
+          "duration": "1:35",
+          "status": "review",
+          "source_arranger": ""
+        }
+      ],
+      "state": "PREPARED_NOT_APPLIED"
+    }
+  ],
+  "archive_only": [
+    {
+      "id": "elgar-elegy",
+      "site_cover": "public/orchestra/archive-covers-20261209/11_elgar_elegy_archive.webp"
+    },
+    {
+      "id": "vivaldi-demo",
+      "site_cover": "public/orchestra/archive-covers-20261209/12_vivaldi_alla_rustica_demo.webp"
+    }
+  ]
+}
