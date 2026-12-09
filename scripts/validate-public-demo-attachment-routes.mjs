@@ -53,11 +53,8 @@ for (const route of routes) {
   const file=join(resolve("dist"),route.path.slice(1),"index.html");
   assert.ok(existsSync(file),"Missing demo attachment page: "+route.path);
   const html=readFileSync(file,"utf8");
-  assert.ok(html.includes('src="'+track.src+'"'),"Wrong audio in historic media page: "+route.path);
-  assert.ok(html.includes('href="'+route.excerptPath+'"'),"Specific excerpt anchor link missing");
-  assert.equal(html.includes('content="noindex,nofollow"'),previewMode,"Demo attachment robots policy must match preview/production mode");
-  assert.ok(html.includes(route.originalUrl),"Original source URL not credited");
-  assert.ok(html.includes('<audio '),"No actual audio player on historical page");
+  assert.ok(!/<audio\b/i.test(html),"Duplicate audio player: "+route.path);
+  assert.ok(html.includes("/"+route.language+"/recordings/#quartet-part-i"),"Missing consolidation redirect: "+route.path);
   seen.set(track.number,(seen.get(track.number)||0)+1);
 }
 assert.equal(seen.size,11);
@@ -65,9 +62,8 @@ assert.ok([...seen.values()].every((n)=>n===2));
 for (const language of ["bg","en"]) {
   const path=join(resolve("dist"),language,"recordings","excerpts","index.html");
   const html=readFileSync(path,"utf8");
-  for (const track of tracks)
-    assert.ok(html.includes('id="excerpt-'+String(track.number).padStart(2,"0")+'"'),
-      "Specific recording anchor missing: "+language+" "+track.number);
+  assert.ok(html.includes("/"+language+"/recordings/#quartet-part-i"),"Missing consolidated album redirect: "+language);
+  assert.ok(!/<audio\b/i.test(html),"Duplicate audio player: "+language);
 }
 console.log(JSON.stringify({
   gate:"HISTORICAL_PUBLIC_DEMO_ATTACHMENT_PASS",

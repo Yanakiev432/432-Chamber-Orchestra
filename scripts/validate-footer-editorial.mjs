@@ -8,6 +8,9 @@ const source = readFileSync("src/content/siteContent.ts", "utf8");
 assert.ok(source.includes('motto: "' + bgMotto + '"'), "Bulgarian footer wording missing");
 assert.ok(source.includes('motto: "' + enMotto + '"'), "English footer wording missing");
 const rejected = /Независим\s*·\s*(?:Документиран\s*·\s*Отчетен|С история\s*·\s*С характер|Утвърден\s*·\s*Самобитен)|Independent\s*·\s*(?:Documented\s*·\s*Accountable|History\s*·\s*Character|Established\s*·\s*Distinctive)/;
+const consolidated = new Set(JSON.parse(readFileSync("src/content/publicDemoAttachmentRoutes.json","utf8")).items.map(x=>join(resolve("dist"),x.path.slice(1),"index.html")));
+for(const lang of ["bg","en"]) consolidated.add(join(resolve("dist"),lang,"recordings","excerpts","index.html"));
+let redirectCount = 0;
 let pages = 0;
 let bulgarian = 0;
 let english = 0;
@@ -20,6 +23,11 @@ function visit(dir) {
       pages++;
       const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
       if (path === join(resolve("dist"), "index.html")) continue; // Locale redirect has no visual footer.
+      if (consolidated.has(path)) {
+        assert.ok(/http-equiv="refresh" content="0;url=\/(bg|en)\/recordings\/#quartet-part-i"/.test(html));
+        assert.ok(html.includes('content="noindex"'));
+        redirectCount++; continue;
+      }
       assert.ok(footer, "Page footer missing: " + path);
       assert.ok(!rejected.test(footer), "Outdated orchestra motto: " + path);
       if (path.includes(join("dist", "bg") + "/") || path.includes(join("dist", "bg") + "\\")) {
@@ -39,5 +47,6 @@ visit(resolve("dist"));
 const demoCount=JSON.parse(readFileSync("src/content/publicDemoAttachmentRoutes.json","utf8")).items.length;
 const photoCount=JSON.parse(readFileSync("src/content/publicPhotoAttachmentRoutes.json","utf8")).items.length;
 assert.equal(pages, 318 + demoCount + photoCount, "Unexpected page count");
+assert.equal(redirectCount,24);
 assert.ok(bulgarian > 50 && english > 50, "Both languages must be checked");
 console.log(JSON.stringify({ gate: "ORCHESTRA_EDITORIAL_FOOTER_PASS", pages, bulgarian, english }));

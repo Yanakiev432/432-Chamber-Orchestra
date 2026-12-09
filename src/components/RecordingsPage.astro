@@ -2,7 +2,6 @@
 import ReleaseCover from "./ReleaseCover.astro";
 import { bandcampCatalog, bandcampCatalogTrackCount, bandcampCatalogueUrl } from "../content/bandcampCatalog";
 import type { Language } from "../content/siteContent";
-import publicExcerpts from "../content/publicAudioExcerpts.json";
 
 const { lang } = Astro.props as { lang: Language };
 const bg = lang === "bg";
@@ -26,14 +25,9 @@ const bg = lang === "bg";
     <a class="mt-7 inline-flex min-h-11 items-center border border-brand-primary bg-brand-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-white hover:bg-brand-primaryHover" href={bandcampCatalogueUrl} target="_blank" rel="noopener noreferrer">
       {bg ? "Вижте целия каталог в Bandcamp" : "Open full Bandcamp catalogue"}
     </a>
-    <div class="mt-5">
-      <a href={`/${lang}/recordings/excerpts/`} class="inline-flex border-b border-brand-accent pb-1 text-sm font-semibold text-brand-primary hover:text-brand-accent">
-        {bg ? `Ранни звукозаписни откъси (${publicExcerpts.tracks.length})` : `Early recording excerpts (${publicExcerpts.tracks.length})`}
-      </a>
-    </div>
     <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {bandcampCatalog.map((release) => (
-        <article class="flex min-h-full flex-col justify-between border border-brand-border bg-brand-surface p-6">
+        <article id={release.id === "quartet-original" ? "quartet-part-i" : undefined} class="flex min-h-full flex-col justify-between border border-brand-border bg-brand-surface p-6">
           <ReleaseCover url={release.url} title={release.title} />
           <div>
             <p class="text-xs font-semibold uppercase tracking-[0.12em] text-brand-accent">

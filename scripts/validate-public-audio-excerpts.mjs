@@ -44,14 +44,11 @@ for(const lang of ["bg","en"]){
  const file=resolve("dist",lang,"recordings","excerpts","index.html");
  assert.ok(existsSync(file),"Missing excerpt page "+lang);
  const html=readFileSync(file,"utf8");
- assert.equal((html.match(/<audio\b/g)||[]).length,11,"Not all excerpts are playable: "+lang);
- assert.ok(html.includes("a<sup>1</sup> = 432 Hz"),"Concert pitch notation missing: "+lang);
- for(const track of collection.tracks){
-  assert.equal(html.split('src="'+track.src+'"').length-1,1,"Wrong player source count: "+track.src);
-  assert.ok(html.includes(track.title[lang]),"Audio title missing: "+track.number);
- }
+ assert.ok(!/<audio\b/i.test(html),"Duplicate excerpt player: "+lang);
+ assert.ok(html.includes('/'+lang+'/recordings/#quartet-part-i'),"Missing consolidation redirect: "+lang);
  const disc=readFileSync(resolve("dist",lang,"recordings","index.html"),"utf8");
- assert.ok(disc.includes('href="/'+lang+'/recordings/excerpts/"'),"Missing discography link: "+lang);
+ assert.ok(!disc.includes('href="/'+lang+'/recordings/excerpts/"'),"Duplicate discography link: "+lang);
+ assert.ok(disc.includes('id="quartet-part-i"'),"Missing Quartet Part I anchor: "+lang);
 }
 console.log(JSON.stringify({
  gate:"PUBLIC_AUDIO_EXCERPTS_PROTECTED_MEDIA_GATE_PASS",
