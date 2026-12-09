@@ -10,8 +10,10 @@ const covers: Record<string, string> = {
   "e-satie-gymnopedie-no-1-432-hz": "07_satie_gymnopedie",
   "fr-schubert-moment-musicaux-no-3-d-780-432-hz": "08_schubert_moment_musical",
   "432-chamber-orchestra-w-a-mozart-divertimento-in-d-dur-kv-136-yanakiev-recording-from-rehearsal": "09_mozart_divertimento",
-  "432-chamber-orchestra-antonio-vivaldi-concerto-alla-ristica-in-g-rv-151-432-hz-yanakiev-recording-from-rehearsal": "10_vivaldi_alla_rustica"
+  "432-chamber-orchestra-antonio-vivaldi-concerto-alla-ristica-in-g-rv-151-432-hz-yanakiev-recording-from-rehearsal": "10_vivaldi_alla_rustica",
+  "edward-elgar-elegy-for-strings-op-58-432-hz": "11_elgar_elegy_archive",
+  "demo-vivaldi-antonio-concerto-in-g-alla-rustica-rv-151-432-hz-demo": "12_vivaldi_alla_rustica_demo"
 };
 const cover = url.startsWith("https://432orchestra.bandcamp.com/") ? covers[url.split("/").filter(Boolean).at(-1) ?? ""] : undefined;
 ---
-{cover && <a data-432-cover={cover} href={url} target="_blank" rel="noopener noreferrer" style="display:block;width:100%;max-width:24rem;margin:0 auto 1.25rem"><img src={`/orchestra/covers-v5-20261209/${cover}.webp`} width="1200" height="1200" loading="lazy" decoding="async" alt={`${title} — Bandcamp`} style="display:block;width:100%;height:auto" /></a>}
+{cover && <a data-432-cover={cover} href={url} target="_blank" rel="noopener noreferrer" style="display:block;width:100%;max-width:24rem;margin:0 auto 1.25rem"><img src={`/orchestra/${cover.startsWith("11_") || cover.startsWith("12_") ? "archive-covers-20261209" : "covers-v5-20261209"}/${cover}.webp`} width="1200" height="1200" loading="lazy" decoding="async" alt={`${title} — Bandcamp`} style="display:block;width:100%;height:auto" /></a>}

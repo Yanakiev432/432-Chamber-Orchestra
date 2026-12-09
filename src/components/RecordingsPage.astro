@@ -45,7 +45,7 @@ const bg = lang === "bg";
             </p>
           </div>
           <a class="mt-6 inline-flex min-h-11 items-center justify-center border border-brand-primary px-4 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-brand-primary transition hover:bg-brand-bg" href={release.url} target="_blank" rel="noopener noreferrer">
-            {bg ? "Слушайте и купете" : "Listen & buy"}
+            {release.id === "elgar-elegy" || release.id === "vivaldi-demo" ? (bg ? "Слушайте" : "Listen") : (bg ? "Слушайте и купете" : "Listen & buy")}
           </a>
         </article>
       ))}

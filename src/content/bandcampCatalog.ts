@@ -12,8 +12,8 @@ export const bandcampCatalog = [
   { id: "satie-gymnopedie", title: "Erik Satie — Gymnopédie No. 1", year: 2016, trackCount: 1, kind: "track", url: "https://432orchestra.bandcamp.com/track/e-satie-gymnopedie-no-1-432-hz" },
   { id: "schubert-moment", title: "Franz Schubert — Moment musical in F minor, D 780, No. 3 (Op. 94, No. 3)", year: 2016, trackCount: 1, kind: "track", url: "https://432orchestra.bandcamp.com/track/fr-schubert-moment-musicaux-no-3-d-780-432-hz" },
   { id: "bach-air", title: "Johann Sebastian Bach — Orchestral Suite No. 3 in D major, BWV 1068: II. Air", year: 2016, trackCount: 1, kind: "track", url: "https://432orchestra.bandcamp.com/track/j-s-bach-2-air-orchestral-suite-no-3-432-hz" },
-  { id: "elgar-elegy", title: "Edward Elgar — Elegy for Strings, Op. 58 (432 Hz)", year: 2013, trackCount: 1, kind: "track", url: "https://432orchestra.bandcamp.com/track/edward-elgar-elegy-for-strings-op-58-432-hz" },
-  { id: "vivaldi-demo", title: "Vivaldi — Concerto alla rustica, RV 151 (2013 demo)", year: 2013, trackCount: 3, kind: "album", url: "https://432orchestra.bandcamp.com/album/demo-vivaldi-antonio-concerto-in-g-alla-rustica-rv-151-432-hz-demo" }
+  { id: "elgar-elegy", title: "Edward Elgar — Elegy for Strings, Op. 58 (archive recording)", year: 2013, trackCount: 1, kind: "track", url: "https://432orchestra.bandcamp.com/track/edward-elgar-elegy-for-strings-op-58-432-hz" },
+  { id: "vivaldi-demo", title: "Antonio Vivaldi — Concerto in G major, RV 151, ‘Alla rustica’ (demo recording)", year: 2013, trackCount: 3, kind: "album", url: "https://432orchestra.bandcamp.com/album/demo-vivaldi-antonio-concerto-in-g-alla-rustica-rv-151-432-hz-demo" }
 ] as const;
 
 export const bandcampCatalogTrackCount = bandcampCatalog.reduce((sum, release) => sum + release.trackCount, 0);

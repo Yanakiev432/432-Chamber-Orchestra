@@ -1,0 +1,22 @@
+[
+  {
+    "file": "11_elgar_elegy_archive.webp",
+    "sha256": "8c65f233f4960f57116756e19818131bf8e5f4dd4f040105832d158fcca8c74a",
+    "label": "ARCHIVE RECORDING",
+    "title": [
+      "Elegy for Strings",
+      "Op. 58"
+    ],
+    "web_only": true
+  },
+  {
+    "file": "12_vivaldi_alla_rustica_demo.webp",
+    "sha256": "1e55ac066fdf529a82f972d50680c81b299372f5650b62870b54f24d432e9d5d",
+    "label": "DEMO RECORDING",
+    "title": [
+      "Concerto in G major",
+      "RV 151, ‘Alla rustica’"
+    ],
+    "web_only": true
+  }
+]

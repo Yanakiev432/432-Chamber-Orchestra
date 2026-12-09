@@ -66,5 +66,17 @@ def main():
    assert len(links)==n,(rel,len(links),n)
    assert 'Six Notturni (Canzonettas)' in s and 'I. Allegro' in s
    for k,u,a in links:assert k+'.webp'==a.split('/')[-1] and (assets/(k+'.webp')).exists()
-  print('PASS: 4 pages, 38 clickable cover instances, 10 assets')
+  print('PASS: 4 pages, 38 V5 cover instances, 10 V5 assets')
+  archive=args.dist/'orchestra/archive-covers-20261209'
+  assert len(list(archive.glob('*.webp')))==2
+  for lang in ('bg','en'):
+   html=(args.dist/lang/'recordings/index.html').read_text(encoding='utf-8')
+   cards=[a for a in re.findall(r'<article\b[^>]*>.*?</article>',html,re.S) if 'data-432-cover=' in a]
+   assert len(cards)==12
+   for card in cards:
+    archived='/orchestra/archive-covers-20261209/' in card
+    buy='Слушайте и купете' if lang=='bg' else 'Listen &amp; buy'
+    assert (buy in card)!=archived
+   assert sum('/orchestra/archive-covers-20261209/' in c for c in cards)==2
+  print('PASS: 2 archival covers and listen-only actions in both languages')
 if __name__=='__main__':main()
