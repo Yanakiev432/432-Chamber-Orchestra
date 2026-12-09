@@ -32,10 +32,10 @@ jobs:
           import re,html
           for lang in ('bg','en'):
             s=(Path('dist')/lang/'index.html').read_text()
-            main=re.search(r'<main\\b[^>]*>(.*?)</main>',s,re.S)[1]
+            main=re.search(r'<main\b[^>]*>(.*?)</main>',s,re.S)[1]
             txt=html.unescape(re.sub(r'<[^>]+>',' ',main))
-            words=len(re.findall(r'\\b\\w+\\b',txt))
-            h2=len(re.findall(r'<h2\\b',main))
+            words=len(re.findall(r'\b\w+\b',txt))
+            h2=len(re.findall(r'<h2\b',main))
             print('EDITORIAL_HOME',lang,words,h2)
             assert words<=150 and h2==3
             assert 'a<sup>1</sup> = 432 Hz' in main
