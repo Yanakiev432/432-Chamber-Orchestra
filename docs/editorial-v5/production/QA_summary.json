@@ -1,0 +1,35 @@
+{
+  "releases": 10,
+  "tracks": 49,
+  "covers": 20,
+  "mp3_packages": 0,
+  "bytes": 2768933450,
+  "decode_pass": 49,
+  "peak_above_minus1": [
+    [
+      "02_Mozart_Six_Notturni",
+      3,
+      -0.1
+    ],
+    [
+      "04_Quartet_Part_II",
+      4,
+      -0.4
+    ],
+    [
+      "04_Quartet_Part_II",
+      7,
+      -0.7
+    ]
+  ],
+  "loudness_range": [
+    -37.5,
+    -18.9
+  ],
+  "free": 15826333696,
+  "path": "C:\\Users\\User\\Documents\\432 Chamber Orchestra\\Marketing\\Radio\\Catalogue_DART_v1_4_WAV_ONLY_V5_20261209",
+  "artwork_version": "V5",
+  "audio_payload_sha256_pass": 49,
+  "metadata_parity_pass": 49,
+  "complete_independent_score_certification": false
+}

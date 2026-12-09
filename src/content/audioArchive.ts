@@ -92,60 +92,60 @@ export const audioArchive = {
     }
   },
   featuredBandcamp: {
-    title: "Wolfgang Amadeus Mozart - Six Notturni (Canzonetti)",
+    title: "Gottfried von Jacquin / Wolfgang Amadeus Mozart — Six Notturni (Canzonettas)",
     url: "https://432orchestra.bandcamp.com/album/wolfgang-amadeus-mozart-six-notturni-canzonetti",
     type: "album",
     year: "2019",
-    releaseDate: "December 11, 2019",
-    description: "Wolfgang Amadeus Mozart - Sechs Canzonetti (Notturni). Arrangement for string trio and trio singers.",
-    credits: "432 Chamber Orchestra Trio; Stefani Krasteva - Sopran; Elitsa Zheleva - Soprano; Valentin Ivanov - Tenor; Ivan Yanakiev - Conductor.",
+    releaseDate: "11 December 2019",
+    description: "Six Notturni (Canzonettas). Five by Gottfried von Jacquin, arranged by Mozart; K. 549 by Mozart. For three voices and string trio.",
+    credits: "432 Chamber Orchestra Trio; Stefani Krasteva — soprano; Elitsa Zheleva — soprano; Valentin Ivanov — tenor; Ivan K. Yanakiev — conductor and arranger.",
     tracks: [
-      { title: "Wolfgang Amadeus Mozart - Sechs Notturni - 1. Due pupille amabili", duration: "01:07" },
-      { title: "Wolfgang Amadeus Mozart - Sechs Notturni - 2. Se lontan ben mio tu sei", duration: "01:29" },
-      { title: "Wolfgang Amadeus Mozart - Sechs Notturni - 3. Ecco quel fiero", duration: "01:47" },
-      { title: "Wolfgang Amadeus Mozart - Sechs Notturni - 4. Mi lagnero tacendo", duration: "03:10" },
-      { title: "Wolfgang Amadeus Mozart - Sechs Notturni - 5. Piu non si trovano", duration: "02:40" },
-      { title: "Wolfgang Amadeus Mozart - Sechs Notturni - 6. Luci care, luci belle", duration: "01:37" }
+      { title: "Gottfried von Jacquin — Due pupille amabili, KV Anh. A 47,01 (formerly K. 439)", duration: "1:08" },
+      { title: "Gottfried von Jacquin — Se lontan, ben mio, tu sei, KV Anh. A 47,02 (formerly K. 438)", duration: "1:30" },
+      { title: "Gottfried von Jacquin — Ecco quel fiero istante, KV Anh. A 47,03 (formerly K. 436)", duration: "1:48" },
+      { title: "Gottfried von Jacquin — Mi lagnerò tacendo, KV Anh. A 47,04 (formerly K. 437)", duration: "3:10" },
+      { title: "Wolfgang Amadeus Mozart — Più non si trovano, K. 549", duration: "2:40" },
+      { title: "Gottfried von Jacquin — Luci care, luci belle, KV Anh. A 47,05 (formerly K. 346/439a)", duration: "1:38" }
     ]
   },
   bandcamp: [
     {
-      title: "432 Hz Quartet Music",
+      title: "432 Hz Quartet Music — Part I",
       url: "https://432orchestra.bandcamp.com/album/432-hz-quartet-music",
       type: "album",
       year: "2017",
       description: "A 16-track legacy string quartet release."
     },
     {
-      title: "432 Hz Quartet Music part 2",
+      title: "432 Hz Quartet Music — Part II",
       url: "https://432orchestra.bandcamp.com/album/432-hz-quartet-music-part-2",
       type: "album",
       year: "2019",
       description: "Legacy quartet archive recording."
     },
     {
-      title: "Have yourself a 432 Hz Christmas - Live Concert",
+      title: "Have Yourself a 432 Hz Christmas — Live concert",
       url: "https://432orchestra.bandcamp.com/album/have-yourself-a-432-hz-christmas-live-concert",
       type: "album",
       year: "2018",
       description: "Legacy live concert archive release."
     },
     {
-      title: "W. A. Mozart - Divertimento in D dur KV 136 - Recording from rehearsal",
+      title: "Wolfgang Amadeus Mozart — Divertimento in D major, K. 136 (125a): I. Allegro (rehearsal recording)",
       url: "https://432orchestra.bandcamp.com/album/432-chamber-orchestra-w-a-mozart-divertimento-in-d-dur-kv-136-yanakiev-recording-from-rehearsal",
       type: "album",
       year: "2017",
       description: "Legacy rehearsal recording."
     },
     {
-      title: "Antonio Vivaldi - Concerto Alla Rustica in G RV 151 - Recording from rehearsal",
+      title: "Antonio Vivaldi — Concerto in G major, RV 151, ‘Alla rustica’ (rehearsal recording)",
       url: "https://432orchestra.bandcamp.com/album/432-chamber-orchestra-antonio-vivaldi-concerto-alla-ristica-in-g-rv-151-432-hz-yanakiev-recording-from-rehearsal",
       type: "album",
       year: "2017",
       description: "Legacy rehearsal recording."
     },
     {
-      title: "J. S. Bach - Air, Orchestral Suite No. 3",
+      title: "Johann Sebastian Bach — Orchestral Suite No. 3 in D major, BWV 1068: II. Air",
       url: "https://432orchestra.bandcamp.com/track/j-s-bach-2-air-orchestral-suite-no-3-432-hz",
       type: "track",
       year: "2016",

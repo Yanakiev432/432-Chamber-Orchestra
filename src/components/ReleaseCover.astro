@@ -14,4 +14,4 @@ const covers: Record<string, string> = {
 };
 const cover = url.startsWith("https://432orchestra.bandcamp.com/") ? covers[url.split("/").filter(Boolean).at(-1) ?? ""] : undefined;
 ---
-{cover && <a data-432-cover={cover} href={url} target="_blank" rel="noopener noreferrer" style="display:block;width:100%;max-width:24rem;margin:0 auto 1.25rem"><img src={`/orchestra/covers-v4-20261208/${cover}.webp`} width="1200" height="1200" loading="lazy" decoding="async" alt={`${title} — Bandcamp`} style="display:block;width:100%;height:auto" /></a>}
+{cover && <a data-432-cover={cover} href={url} target="_blank" rel="noopener noreferrer" style="display:block;width:100%;max-width:24rem;margin:0 auto 1.25rem"><img src={`/orchestra/covers-v5-20261209/${cover}.webp`} width="1200" height="1200" loading="lazy" decoding="async" alt={`${title} — Bandcamp`} style="display:block;width:100%;height:auto" /></a>}
