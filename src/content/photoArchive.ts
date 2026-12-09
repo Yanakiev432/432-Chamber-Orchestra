@@ -110,15 +110,13 @@ export const photoArchivePageCopy = {
   en: {
     title: "Photo archive",
     intro: [
-      "Selected photographs from the 432 Chamber Orchestra archive: conductor, quartet and orchestra concert.",
-      "Concert photographs from the orchestra's archive document its musical activity."
+      "Photographs from the orchestra’s concert activity."
     ]
   },
   bg: {
     title: "Фотоархив",
     intro: [
-      "Подбрани фотографии от архива на 432 Chamber Orchestra: диригент, квартет и концерт на оркестъра.",
-      "Концертните фотографии са част от архива на оркестъра и свидетелстват за неговата дейност."
+      "Фотографии от концертната дейност на оркестъра."
     ]
   }
 } as const;
