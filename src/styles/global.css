@@ -53,3 +53,11 @@ a {
 .bg-brand-primary.text-white { color: #091F19 !important; }
 .hover\:bg-brand-primaryHover:hover {color: #091F19; }
 ::selection {background: #723A42;color: #F0E8D9;}
+
+/* Keep the shared header and the open mobile menu inside 320px screens. */
+@media (max-width: 359px) {
+  header > .container { gap: 8px; }
+  header > .container > a > img { width: 128px; }
+  header > .container > div { gap: 8px; }
+  header > .container > div > details > nav { right: -56px; }
+}
