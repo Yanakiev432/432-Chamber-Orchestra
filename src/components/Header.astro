@@ -20,7 +20,7 @@ const navHref = (href: string) => href.startsWith("#") && !isHome ? `/${lang}/${
     <a class="block shrink-0" href={lang === "bg" ? "/bg/" : "/en/"} aria-label="432 Chamber Orchestra home">
       <img class="block h-auto w-[154px] sm:w-[190px] lg:w-[210px]" src={brandAssets.headerLogo} width="210" height="37" alt="432 Chamber Orchestra" decoding="async" />
     </a>
-    <nav class="hidden items-center gap-3 2xl:flex" aria-label={lang === "bg" ? "Основна навигация" : "Main navigation"}>
+    <nav class="hidden items-center gap-3 lg:flex" aria-label={lang === "bg" ? "Основна навигация" : "Main navigation"}>
       {nav.map((item) => (
         <a class="text-xs font-semibold uppercase tracking-[0.06em] text-brand-muted transition hover:text-brand-accent focus-visible:text-brand-accent" href={navHref(item.href)}>
           {item.label}
@@ -28,7 +28,7 @@ const navHref = (href: string) => href.startsWith("#") && !isHome ? `/${lang}/${
       ))}
     </nav>
     <div class="flex items-center gap-3">
-      <details class="relative z-[60] 2xl:hidden">
+      <details class="relative z-[60] lg:hidden">
         <summary class="flex min-h-10 cursor-pointer list-none items-center border border-brand-accent bg-[#122B22] px-3 text-sm font-semibold uppercase tracking-[0.06em] text-brand-primary transition hover:bg-brand-bg">
           {lang === "bg" ? "Меню" : "Menu"}
         </summary>
