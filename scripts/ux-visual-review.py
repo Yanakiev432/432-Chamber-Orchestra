@@ -1,20 +1,25 @@
-import asyncio,json,re,hashlib,time
+"""Bounded UX04–09 review: public-only, no real submissions or tracking."""
+import asyncio, json, re, time, hashlib
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
-from PIL import Image,ImageDraw
-SITES={
- "research":("https://432project.432hz-orchestra.com",{"bg":"/bg/","en":"/en/"}),
- "maestro":("https://maestroyanakiev.com",{"bg":"/bg/\u0438\u0432\u0430\u043d-\u044f\u043d\u0430\u043a\u0438\u0435\u0432/","en":"/"})
-}
-HOSTS={urlparse(o).hostname for o,_ in SITES.values()}
 OUT=Path("ux-evidence");OUT.mkdir(exist_ok=True)
-DEV={320:640,390:844,768:1024,1920:1080}
+O="https://432hz-orchestra.com";F="https://432hz-foundation.com";R="https://432project.432hz-orchestra.com";M="https://maestroyanakiev.com"
+HOSTS={urlparse(s).hostname for s in (O,F,R,M)}
+ROUTES={
+"recordings":(O,"/bg/recordings/","/en/recordings/"),
+"support":(F,"/bg/support/","/en/support/"),
+"partnerships":(F,"/bg/partnerships/","/en/partnerships/"),
+"contact":(F,"/bg/contact/","/en/contact/"),
+"comparison":(R,"/bg/sravnitelni-zapisi/","/en/comparative-recordings/"),
+"survey":(R,"/bg/survey/","/en/survey/"),
+"evidence":(R,"/bg/dokazatelstva-i-status/","/en/evidence-and-status/")
+}
+VIEW={320:640,390:844,768:1024}
 rows=[]
-async def inspect(browser,site,lang,width):
- origin,homes=SITES[site];height=DEV[width];key=f"{site}-{lang}-{width}"
- ctx=await browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,is_mobile=width<800,has_touch=width<800,service_workers="block")
- blocked=[]
+async def inspect(browser,key,lang,w):
+ origin,bg,en=ROUTES[key];url=origin+(bg if lang=="bg" else en);h=VIEW[w]
+ label=f"{key}-{lang}-{w}";blocked=[];ctx=await browser.new_context(viewport={"width":w,"height":h},device_scale_factor=1,is_mobile=True,has_touch=True,service_workers="block")
  async def route(req):
   r=req.request
   if r.method not in ("GET","HEAD"):
@@ -23,61 +28,74 @@ async def inspect(browser,site,lang,width):
    await req.abort();return
   await req.continue_()
  await ctx.route("**/*",route)
+ await ctx.add_init_script("""()=>{window.__ux={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ux.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{};try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__ux.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}}""")
  p=await ctx.new_page()
  try:
-  start=time.monotonic();res=await p.goto(origin+homes[lang],wait_until="domcontentloaded",timeout=30000)
+  res=await p.goto(url,wait_until="domcontentloaded",timeout=30000)
   await p.locator("main").first.wait_for(state="visible",timeout=10000)
   await p.evaluate("document.fonts.ready")
-  # Explicitly decline optional tracking only if a banner actually appears.
   try:
-   decline=p.get_by_role("button",name=re.compile(r"^(Decline|\u041e\u0442\u043a\u0430\u0437\u0432\u0430\u043c)$"))
+   decline=p.get_by_role("button",name=re.compile(r"^(Decline|Отказвам)$"))
    await decline.first.wait_for(state="visible",timeout=1200)
    await decline.first.click(timeout=3000)
   except Exception:pass
   await p.evaluate("window.scrollTo(0,0)")
-  d=await p.evaluate("""()=>{
-    const w=innerWidth,h=innerHeight;const bounds=e=>{let r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
-    const visible=e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'};
-    const nav=[...document.querySelectorAll('header nav a')].filter(visible).map(e=>({label:e.textContent.trim(),...bounds(e)}));
-    const a=[...document.querySelectorAll('main a[href^="mailto:"]')].filter(visible);
-    const photo=document.querySelector('main img[src*="cropped-DSC_3832"]');
-    const rgb=s=>s.match(/[\\d.]+/g)?.slice(0,3).map(Number);
-    const lum=c=>c.map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)).reduce((r,x,i)=>r+x*[.2126,.7152,.0722][i],0);
-    const contrast=e=>{const fg=rgb(getComputedStyle(e).color);let k=e,bg;while(k){let s=getComputedStyle(k).backgroundColor;if(!s.endsWith(', 0)')&&s!=='transparent'){bg=rgb(s);break}k=k.parentElement}if(!fg||!bg)return null;let x=lum(fg),y=lum(bg);return Math.round((Math.max(x,y)+.05)/(Math.min(x,y)+.05)*100)/100};
-    return {width:w,height:h,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,nav,navFits:nav.every(e=>e.x>=-1&&e.right<=w+1),navMinH:Math.min(...nav.map(e=>e.h)),contact:a.map(e=>({label:e.textContent.trim(),...bounds(e)})),photo:photo?{loaded:photo.complete&&photo.naturalWidth>0,alt:photo.alt,...bounds(photo)}:null,contrast:{h1:contrast(document.querySelector('main h1')),nav:nav.length?contrast(document.querySelector('header nav a')):null},dcl_ms:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null};
-  }""")
-  # Resolve the already requested image in the actual rendered document.
-  if site=="maestro":
-   await p.locator('main img[src*="cropped-DSC_3832"]').evaluate("(i)=>i.decode()")
-   d["photo"]["loaded"]=True
-  path=OUT/(key+".jpg");await p.screenshot(path=str(path),type="jpeg",quality=82,animations="disabled",scale="css")
+  await p.wait_for_timeout(1200)
+  d=await p.evaluate("""()=>{const vis=e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&!e.closest('[hidden]')};const box=e=>{let r=e.getBoundingClientRect(),s=getComputedStyle(e);return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,font:s.fontSize,line:s.lineHeight,label:(e.innerText||e.getAttribute('aria-label')||e.getAttribute('title')||'').trim().slice(0,120)}};let controls=[...document.querySelectorAll('main a[href],main button:not([disabled]),main input:not([type=hidden]):not([disabled]),main select:not([disabled]),main textarea:not([disabled])')].filter(vis);return {viewport:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,locale:document.documentElement.lang,h1:[...document.querySelectorAll('main h1')].filter(vis).map(box),controls:controls.slice(0,30).map(box),audio:[...document.querySelectorAll('main audio')].map(e=>({controls:e.controls,autoplay:e.autoplay,preload:e.preload,name:e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||''})),required:[...document.querySelectorAll('main form [required]')].map(e=>({name:e.name,labels:e.labels?.length||0,aria:e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||''})),forms:document.querySelectorAll('main form').length,dcl:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null,lab:window.__ux}}""")
+  shot=OUT/(label+".jpg");await p.screenshot(path=str(shot),type="jpeg",quality=75,animations="disabled",scale="css")
+  checks={"http":bool(res and res.status==200),"actual_viewport":d["viewport"]==w and d["height"]==h,"locale":d["locale"].lower().startswith(lang),"no_overflow":d["scrollWidth"]<=w+1,"heading":len(d["h1"])==1,"no_autoplay":all(not x["autoplay"] for x in d["audio"])}
+  extra={}
+  if key=="contact":
+   checks["required_accessible"]=len(d["required"])==4 and all(x["labels"] or x["aria"] for x in d["required"])
+   checks["empty_form_invalid"]=not await p.locator("main form").first.evaluate("(f)=>f.checkValidity()")
+   checks["heading_clear"]=d["h1"][0]["label"]==("Свържете се с фондацията" if lang=="bg" else "Contact the Foundation")
+  if key=="support":
+   a=p.locator('main a[href="#bank-transfer"]').first
+   checks["bank_route"]=await a.count()==1 and await p.locator("#bank-transfer").count()==1
+   checks["partner_route"]=await p.locator(f'main a[href="/{lang}/partnerships/"]').count()>0
+   checks["expertise_route"]=await p.locator(f'main a[href="/{lang}/contact/"]').count()>0
+   if w==390 and checks["bank_route"]:
+    await a.click();checks["bank_anchor_navigation"]=await p.locator("#bank-transfer").is_visible() and urlparse(p.url).fragment=="bank-transfer"
+  if key=="partnerships":
+   checks["contact_route"]=await p.locator(f'main a[href="/{lang}/contact/"]').count()>0
+  if key=="recordings":
+   extra["bandcamp_links"]=await p.locator('main a[href^="https://432orchestra.bandcamp.com/"]').count()
+   checks["distinct_listening_and_purchase"]=await p.get_by_role("link",name=re.compile(r"^(Listen|Слушайте)$")).count()>=2 and await p.get_by_role("link",name=re.compile(r"^(Listen & buy|Слушайте и купете)$")).count()>=1
+  if key in ("comparison","survey"):
+   checks["audio_present"]=len(d["audio"])>0 and all(x["controls"] and x["name"] for x in d["audio"])
+   if key=="survey":checks["archival_no_form"]=d["forms"]==0 and await p.locator("main input:not([disabled])").count()==0
+   if w==390:
+    audio=p.locator("main audio").first
+    await audio.scroll_into_view_if_needed();rect=await audio.bounding_box()
+    if rect:
+     await p.mouse.click(rect["x"]+min(21,rect["width"]/5),rect["y"]+rect["height"]/2)
+     try:await p.wait_for_function("document.querySelector('main audio').currentTime > 0.1 && !document.querySelector('main audio').paused",timeout=8000)
+     except Exception:pass
+     extra["playback"]=await audio.evaluate("(a)=>({currentTime:a.currentTime,paused:a.paused,error:a.error?.code||null})")
+     checks["native_playback"]=extra["playback"]["currentTime"]>0.1 and not extra["playback"]["paused"]
+     await audio.evaluate("(a)=>a.pause()")
+  await p.evaluate("window.scrollTo(0,0);document.activeElement?.blur()")
   focus=[]
-  for i in range(8):
+  for _ in range(12):
    await p.keyboard.press("Tab")
    focus.append(await p.evaluate("""()=>{let e=document.activeElement,s=getComputedStyle(e),r=e.getBoundingClientRect();return {tag:e.tagName,visible:e.matches(':focus-visible'),outline:parseFloat(s.outlineWidth)>0&&s.outlineStyle!=='none',underline:s.textDecorationLine.includes('underline'),inView:r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}}"""))
-  checks={"http":bool(res and res.status==200),"viewport":d["width"]==width and d["height"]==height,"locale":d["lang"].lower().startswith(lang),"no_overflow":d["scrollWidth"]<=width+1,"nav_fit":d["navFits"],"nav_count":len(d["nav"])==(8 if site=="research" else 4),"no_write":not blocked,"keyboard_sample":any(x["visible"] and x["inView"] and (x["outline"] or x["underline"]) for x in focus)}
-  if site=="maestro":checks.update({"photo":bool(d["photo"] and d["photo"]["loaded"] and d["photo"]["alt"]),"direct_contact":len(d["contact"])==1})
-  if site=="research" and width<800:checks["mobile_nav_target_min24"]=d["navMinH"]>=24
-  row={"case":key,"status":"PASS" if all(checks.values()) else "FAIL","checks":checks,"screenshot_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"elapsed_s":round(time.monotonic()-start,2),**d,"focus":focus}
- except Exception as e:row={"case":key,"status":"FAIL","reason":type(e).__name__}
+  checks["keyboard_sample"]=any(x["visible"] and x["inView"] and (x["outline"] or x["underline"]) for x in focus)
+  if w==768 and key in ("contact","comparison","survey","evidence"):
+   # Text-only stress probe, not a claim of full WCAG conformance.
+   extra["text_resize"]=await p.evaluate("""()=>{let es=[...document.querySelectorAll('main h1,main h2,main h3,main p,main label,main button,main a')].filter(e=>e.getBoundingClientRect().width>0);let sizes=es.map(e=>parseFloat(getComputedStyle(e).fontSize));es.forEach((e,i)=>e.style.fontSize=sizes[i]*2+'px');return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,checked:es.length}}""")
+   checks["text_resize_no_overflow"]=extra["text_resize"]["scrollWidth"]<=w+1
+  checks["no_write"]=not blocked
+  row={"case":label,"url":url,"status":"PASS" if all(checks.values()) else "FAIL","checks":checks,"metrics":d,"extra":extra,"screenshot_sha256":hashlib.sha256(shot.read_bytes()).hexdigest()}
+ except Exception as e:row={"case":label,"status":"FAIL","reason":type(e).__name__,"detail":str(e)[:250]}
  finally:await ctx.close()
- print(json.dumps(row,ensure_ascii=True),flush=True);rows.append(row)
+ rows.append(row);print(json.dumps({k:v for k,v in row.items() if k!="metrics"},ensure_ascii=True),flush=True)
 async def main():
- async with async_playwright() as p:
-  b=await p.chromium.launch(headless=True)
+ async with async_playwright() as pw:
+  browser=await pw.chromium.launch(headless=True)
   try:
-   for site in SITES:
-    for w in DEV:await asyncio.gather(*(inspect(b,site,l,w) for l in ("bg","en")))
-  finally:await b.close()
+   for key in ROUTES:
+    await asyncio.gather(*(inspect(browser,key,l,w) for l in ("bg","en") for w in VIEW))
+  finally:await browser.close()
  (OUT/"metrics.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
- for site in SITES:
-  for w in DEV:
-   paths=[OUT/(f"{site}-{lang}-{w}.jpg") for lang in ("bg","en")]
-   if not all(p.exists() for p in paths):continue
-   dims=(880,495) if w==1920 else (w,DEV[w])
-   canvas=Image.new("RGB",(dims[0]*2+12,dims[1]+36),"#eeeeee");dr=ImageDraw.Draw(canvas)
-   for i,p in enumerate(paths):
-    im=Image.open(p).convert("RGB");im.thumbnail(dims);x=i*(dims[0]+12);canvas.paste(im,(x,30));dr.text((x+8,8),site+" / "+("BG" if i==0 else "EN")+" / "+str(w),fill="black")
-   canvas.save(OUT/(f"{site}-{w}-compare.jpg"),quality=78,optimize=True)
- print("UX_AFTER_SUMMARY "+json.dumps({"expected":16,"executed":len(rows),"pass":sum(x["status"]=="PASS" for x in rows)}))
+ print("UX_KEY_ROUTE_SUMMARY "+json.dumps({"expected":len(ROUTES)*2*len(VIEW),"executed":len(rows),"pass":sum(x["status"]=="PASS" for x in rows)}))
 if __name__=="__main__":asyncio.run(main())
