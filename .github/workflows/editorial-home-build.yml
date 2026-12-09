@@ -18,14 +18,22 @@ jobs:
           corepack prepare pnpm@10.34.5 --activate
           pnpm install --frozen-lockfile
       - run: pnpm build
+        id: build
         env:
           PUBLIC_SITE_URL: https://432hz-orchestra.com
           PUBLIC_PREVIEW_MODE: 'false'
-      - run: pnpm links:validate && pnpm seo:validate
+      - run: pnpm links:validate
+        if: always() && steps.build.outcome == 'success'
+        env:
+          PUBLIC_SITE_URL: https://432hz-orchestra.com
+          PUBLIC_PREVIEW_MODE: 'false'
+      - run: pnpm seo:validate
+        if: always() && steps.build.outcome == 'success'
         env:
           PUBLIC_SITE_URL: https://432hz-orchestra.com
           PUBLIC_PREVIEW_MODE: 'false'
       - name: Validate editorial scope
+        if: always() && steps.build.outcome == 'success'
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -45,6 +53,7 @@ jobs:
               assert phrase not in s
           PY
       - name: Render editorial build on local Chromium
+        if: always() && steps.build.outcome == 'success'
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
