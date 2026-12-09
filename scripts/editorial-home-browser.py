@@ -36,11 +36,52 @@ async def case(browser,lang,width):
     print("EDITORIAL_BROWSER "+json.dumps(row,ensure_ascii=True),flush=True)
     await ctx.close()
     return row
+
+async def interior(browser,lang,slug,width):
+    height=844 if width==390 else 900
+    ctx=await browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1,service_workers="block")
+    attempted=[]
+    async def guard(r):
+        if r.request.method not in ("GET","HEAD"):
+            attempted.append(r.request.method)
+            await r.abort()
+        elif not r.request.url.startswith(HOST+"/"):
+            await r.abort()
+        else: await r.continue_()
+    await ctx.route("**/*",guard)
+    p=await ctx.new_page()
+    res=await p.goto(f"{HOST}/{lang}/{slug}/",wait_until="domcontentloaded")
+    await p.evaluate("document.fonts.ready")
+    data=await p.evaluate("""()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,h1:[...document.querySelectorAll('main h1')].map(e=>e.innerText),h2:[...document.querySelectorAll('main h2')].map(e=>e.innerText),words:document.querySelector('main').innerText.trim().split(/\s+/).length})""")
+    checks={"http":res.status==200,"no_overflow":data["scrollWidth"]<=width+1,"one_h1":len(data["h1"])==1,"no_write":not attempted}
+    if slug=="first-sound":
+        checks["no_inactive_fields"]=await p.locator("main input, main select, main textarea").count()==0
+        checks["email_present"]=await p.locator("main #join a[href^='mailto:info@432hz-foundation.com']").count()==1
+        await p.locator("main a[href='#join']").first.click()
+        checks["join_route"]=await p.evaluate("location.hash==='#join'")
+        checks["no_false_signup"]=not ("Thank you. You are now" in await p.locator("main").inner_text() or "Вече сте част" in await p.locator("main").inner_text())
+    elif slug=="sponsor-brief":
+        await p.emulate_media(media="print")
+        checks["print_document_heading"]=await p.locator("main article header h1").is_visible()
+        checks["print_logo"]=await p.locator("main article header img").is_visible()
+        checks["print_navigation_hidden"]=not await p.locator("body > header").is_visible()
+        await p.emulate_media(media="screen")
+    elif slug=="recordings":
+        checks["album_links"]=await p.locator("main article a[href*='bandcamp.com']").count()>=12
+        checks["previous_purchases"]=await p.locator("main a[href='/past-purchases/']").count()>0
+    await p.evaluate("scrollTo({top:0,behavior:'instant'})")
+    await p.screenshot(path=str(ROOT/f"{lang}-{slug}-{width}-first.png"))
+    row={"case":f"{lang}-{slug}-{width}","checks":checks,"metrics":data,"pass":all(checks.values())}
+    print("EDITORIAL_INTERIOR "+json.dumps(row,ensure_ascii=True),flush=True)
+    await ctx.close()
+    return row
+
 async def main():
     async with async_playwright() as pw:
         browser=await pw.chromium.launch()
         try:
             rows=await asyncio.gather(*(case(browser,l,w) for l in ("bg","en") for w in (320,390,768,1024,1440)))
+            rows+=await asyncio.gather(*(interior(browser,l,s,w) for l in ("bg","en") for s in ("first-sound","sponsor-brief","recordings","archive") for w in (390,1440)))
         finally:await browser.close()
     (ROOT/"metrics.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
     print("EDITORIAL_BROWSER_SUMMARY",sum(x["pass"] for x in rows),len(rows))
