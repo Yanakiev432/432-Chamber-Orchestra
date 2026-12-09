@@ -255,26 +255,22 @@ export const siteContent: Record<Language, SiteCopy> = {
     alternateLang: "en",
     alternateHref: "/en/",
     meta: {
-      title: "Камерен оркестър 432 | Струнна музика и записи в Bandcamp",
+      title: "Камерен оркестър 432",
       description:
         "Камерен оркестър 432 — история, репертоар, концертни записи и изследвания върху музикалния строй. Независим струнен състав от София."
     },
     nav: [
       { label: "Оркестър", href: sharedAnchors.orchestra },
-      { label: "История", href: "/bg/относно/камерен-оркестър-432/" },
-      { label: "Снимки", href: "/bg/archive/" },
-      { label: "Артистична идентичност", href: sharedAnchors.identity },
-      { label: "Програми", href: sharedAnchors.programs },
+      { label: "Концерти", href: sharedAnchors.archive },
       { label: "Записи", href: "/bg/recordings/" },
-      { label: "Концерти / Архив", href: sharedAnchors.archive },
-      { label: "Подкрепа", href: sharedAnchors.support },
+      { label: "Фотографии", href: "/bg/archive/" },
       { label: "Контакт", href: sharedAnchors.contact }
     ],
     hero: {
       eyebrow: "Независим струнен оркестър · София",
       title: "432 Chamber Orchestra",
       text:
-        "Камерен оркестър 432 изпълнява репертоара си в концертен строй a¹ = 432 Hz. Със звученето си той представя акустичните особености на този строй и дава възможност на слушателите сами да открият как възприемат и преживяват музиката при него. Елате и чуйте сами.",
+        "Камерен оркестър 432 изпълнява репертоара си в концертен строй a¹ = 432 Hz.",
       positioning: ["Камерна прецизност", "Историческа осведоменост", "Внимание към звученето"],
       finalLine:
         "Концерти, звукозаписи и архивни свидетелства за последователно музикално търсене.",
@@ -699,7 +695,7 @@ export const siteContent: Record<Language, SiteCopy> = {
         { label: "Преса / Медии", href: "/bg/press/" },
         { label: "Спонсорско резюме", href: "/bg/sponsor-brief/" }
       ],
-      motto: "Независим · Изискан · Разпознаваем"
+      motto: ""
     }
   },
   en: {
@@ -708,26 +704,22 @@ export const siteContent: Record<Language, SiteCopy> = {
     alternateLang: "bg",
     alternateHref: "/bg/",
     meta: {
-      title: "432 Chamber Orchestra | String Music & Bandcamp Recordings",
+      title: "432 Chamber Orchestra",
       description:
         "432 Chamber Orchestra, Sofia: its history, repertoire, concert recordings and research into musical pitch and tuning."
     },
     nav: [
       { label: "Orchestra", href: sharedAnchors.orchestra },
-      { label: "History", href: "/en/about/432-chamber-orchestra/" },
-      { label: "Photos", href: "/en/archive/" },
-      { label: "Artistic Identity", href: sharedAnchors.identity },
-      { label: "Programs", href: sharedAnchors.programs },
+      { label: "Concerts", href: sharedAnchors.archive },
       { label: "Recordings", href: "/en/recordings/" },
-      { label: "Concerts / Archive", href: sharedAnchors.archive },
-      { label: "Support", href: sharedAnchors.support },
+      { label: "Photographs", href: "/en/archive/" },
       { label: "Contact", href: sharedAnchors.contact }
     ],
     hero: {
       eyebrow: "Independent String Orchestra · Sofia",
       title: "432 Chamber Orchestra",
       text:
-        "432 Chamber Orchestra performs its repertoire at concert pitch a¹ = 432 Hz. Through its sound, the orchestra presents the acoustic characteristics of this pitch and invites listeners to discover how they hear and experience the music. Come and listen for yourself.",
+        "432 Chamber Orchestra performs its repertoire at concert pitch a¹ = 432 Hz.",
       positioning: ["Chamber precision", "Historical perspective", "Attentive musicianship"],
       finalLine:
         "Concerts, recordings and archival testimony to a sustained musical enquiry.",
@@ -1147,7 +1139,7 @@ export const siteContent: Record<Language, SiteCopy> = {
         { label: "Press / Media", href: "/en/press/" },
         { label: "Sponsor brief", href: "/en/sponsor-brief/" }
       ],
-      motto: "Independent · Refined · Remarkable"
+      motto: ""
     }
   }
 };
