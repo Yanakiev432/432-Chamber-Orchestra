@@ -243,11 +243,37 @@ for (const [lang, path, label] of [
   ["en", "/en/about/432-chamber-orchestra/", "History"]
 ]) {
   assert.ok(existsSync(join(root, path.slice(1), "index.html")), "History destination missing: " + path);
-  for (const page of [join(root, lang, "index.html"), join(root, path.slice(1), "index.html")]) {
+  const homePage = join(root, lang, "index.html");
+  for (const page of [homePage, join(root, path.slice(1), "index.html")]) {
     const html = readFileSync(page, "utf8");
-    const navLinks = [...html.matchAll(new RegExp('<a\\b[^>]*href="' + path + '"[^>]*>\\s*' + label + '\\s*</a>', "g"))];
-    assert.equal(navLinks.length, 2, "History must be linked in desktop and mobile menus: " + page);
-    assert.ok(html.includes('max-h-[calc(100dvh-7rem)]'), "Mobile menu scroll safety missing: " + page);
+    const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/);
+    assert.ok(header, "Common header missing: " + page);
+    const menus = [...header[0].matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/g)];
+    assert.equal(menus.length, 2, "Desktop/mobile menus required: " + page);
+    const prefix = page === homePage ? "" : "/" + lang + "/";
+    const expected = [
+      prefix + "#orchestra",
+      prefix + "#archive",
+      "/" + lang + "/recordings/",
+      "/" + lang + "/archive/",
+      prefix + "#contact"
+    ];
+    for (const menu of menus) {
+      const hrefs = [...menu[0].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+      assert.deepEqual(hrefs, expected, "Exact compact navigation contract: " + page);
+    }
+    assert.ok(header[0].includes('max-h-[calc(100dvh-7rem)]'), "Mobile menu scroll safety missing: " + page);
+    if (page === homePage) {
+      const section = html.match(/<section\b[^>]*\bid="orchestra"[^>]*>[\s\S]*?<\/section>/);
+      assert.ok(section, "Orchestra section missing: " + page);
+      const links = [...section[0].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>\s*([^<]+?)\s*<\/a>/g)];
+      assert.equal(links.filter(m => m[1] === path && m[2].trim() === label).length, 1,
+        "History destination must be reachable directly from the orchestra section: " + page);
+      for (const id of ["orchestra", "archive", "contact"]) {
+        assert.equal([...html.matchAll(new RegExp('\\bid="' + id + '"', "g"))].length, 1,
+          "Navigation target missing or duplicated: " + id + " " + page);
+      }
+    }
   }
 }
 
