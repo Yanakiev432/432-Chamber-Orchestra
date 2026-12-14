@@ -19,6 +19,10 @@ def init(c,rows):
                 c.execute("INSERT INTO itbs_festival_genre VALUES(?,?,?) ON CONFLICT(festival_id,genre) DO UPDATE SET source_id=excluded.source_id",(r["id"],r["genre"],sid))
             if r.get("artistic_director") or r.get("booking_channel"):
                 c.execute("UPDATE itbs_festival SET artistic_director=coalesce(?,artistic_director),booking_channel=coalesce(?,booking_channel) WHERE id=?",(r.get("artistic_director"),r.get("booking_channel"),r["id"]))
+            if r.get("approach"):
+                c.execute("""INSERT INTO itbs_festival_approach(festival_id,research_hypothesis,source_id) VALUES(?,?,?)
+                ON CONFLICT(festival_id) DO UPDATE SET research_hypothesis=excluded.research_hypothesis,source_id=excluded.source_id
+                WHERE itbs_festival_approach.state='draft'""",(r["id"],r["approach"],sid))
             if r["year"]:
                 eid=str(r["year"])
                 c.execute("""INSERT INTO itbs_festival_edition(festival_id,edition_key,year,starts,ends,programme_url,source_id) VALUES(?,?,?,?,?,?,?)
