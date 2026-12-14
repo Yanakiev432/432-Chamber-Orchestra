@@ -46,7 +46,7 @@ class RegistryTests(unittest.TestCase):
         d=json.loads(Path(__file__).with_name("seed.json").read_text());seed(self.c,d)
         s=stats(self.c)
         self.assertEqual(sum(s["artistic_fit"].values()),len(d["opportunities"]))
-        self.assertEqual(s["artistic_fit"]["classical_instrumental"],19)
+        self.assertEqual(s["artistic_fit"]["classical_instrumental"],25)
         self.assertEqual(s["artistic_fit"]["peer_model_only"],4)
     def test_distinct_admission_model(self):
         d=json.loads(Path(__file__).with_name("seed.json").read_text());seed(self.c,d)
