@@ -1,0 +1,283 @@
+{
+  "schema": "432-touring-seed/1",
+  "organizations": [
+    {
+      "id": "muhsik",
+      "name": "Muhsik Agentur / TCM Entertainment",
+      "role": "tour_promoter",
+      "country": "DE",
+      "locality": "Stegen",
+      "official_url": "https://muhsik.com/"
+    },
+    {
+      "id": "miro",
+      "name": "MIRO LIVE",
+      "role": "tour_promoter",
+      "country": "DE",
+      "locality": "Köln",
+      "official_url": "https://www.magicgregoriannight.de/kuenstlerseite-ueber-uns/"
+    },
+    {
+      "id": "coen",
+      "name": "Kölnkonzert Otto Coen Musik- und Media GmbH",
+      "role": "agency_unverified_current",
+      "country": "DE",
+      "locality": "Köln",
+      "official_url": "https://www.dasoertliche.de/Themen/K%C3%B6lnkonzert-Otto-Coen-Musik-u-Media-GmbH-K%C3%B6ln-Altstadt-Nord-Hohe-Str"
+    },
+    {
+      "id": "bentz",
+      "name": "Konzert- und Gastspieldirektion Bentz & Partner",
+      "role": "agency",
+      "country": "DE",
+      "locality": null,
+      "official_url": "https://www.konzertdirektion-bentz.de/"
+    },
+    {
+      "id": "muenchenmusik",
+      "name": "MünchenMusik",
+      "role": "agency",
+      "country": "DE",
+      "locality": "München",
+      "official_url": "https://www.muenchenmusik.de/"
+    },
+    {
+      "id": "goette",
+      "name": "Konzertdirektion Dr. Rudolf Goette",
+      "role": "agency",
+      "country": "DE",
+      "locality": "Hamburg",
+      "official_url": "https://miz.org/de/institutionen/goette-i3169"
+    },
+    {
+      "id": "lippoldsberg",
+      "name": "Klosterkirche Lippoldsberg / Förderverein",
+      "role": "local_promoter",
+      "country": "DE",
+      "locality": "Lippoldsberg",
+      "official_url": "https://www.klosterkirche.de/"
+    },
+    {
+      "id": "immenstadt",
+      "name": "Kirchenmusik Immenstadt",
+      "role": "local_promoter",
+      "country": "DE",
+      "locality": "Immenstadt",
+      "official_url": "https://www.kirchenmusik-immenstadt.com/"
+    },
+    {
+      "id": "schutter",
+      "name": "Katholische Kirchengemeinde Schutter",
+      "role": "venue_operator",
+      "country": "DE",
+      "locality": null,
+      "official_url": "https://kath-so.de/wir-ueber-uns/kirchenmusik/konzerte-in-kirchen-haeufige-fragen/"
+    },
+    {
+      "id": "luebeck",
+      "name": "Kirchenmusik Lübeck",
+      "role": "venue_operator",
+      "country": "DE",
+      "locality": "Lübeck",
+      "official_url": "https://www.luebeck-kirchenmusik.de/"
+    },
+    {
+      "id": "kght",
+      "name": "Kirchengemeinde vor dem Halleschen Tor",
+      "role": "local_promoter",
+      "country": "DE",
+      "locality": "Berlin",
+      "official_url": "https://www.kght.de/angebote/konzerte--kulturelle-veranstaltungen"
+    },
+    {
+      "id": "donkosaken",
+      "name": "Don Kosaken Chor Wanja Hlibka Konzert GmbH",
+      "role": "peer_booking_company",
+      "country": "DE",
+      "locality": "Petershausen",
+      "official_url": "https://www.don-kosaken-chor.de/konzertbuchungen/"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "muhsik-research",
+      "organization_id": "muhsik",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Stegen",
+      "application_url": null,
+      "evidence_url": "https://muhsik.com/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_agency",
+      "qualification": "Established church tour operator; orchestra roster acceptance not established.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Official contact"
+    },
+    {
+      "id": "miro-research",
+      "organization_id": "miro",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Köln",
+      "application_url": null,
+      "evidence_url": "https://www.magicgregoriannight.de/kuenstlerseite-ueber-uns/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_concert_activity",
+      "qualification": "Former Gregorian ensemble switched agency in 2020; verify agency's current instrumental roster.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Research current booking channel"
+    },
+    {
+      "id": "coen-research",
+      "organization_id": "coen",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Köln",
+      "application_url": null,
+      "evidence_url": "https://www.dasoertliche.de/Themen/K%C3%B6lnkonzert-Otto-Coen-Musik-u-Media-GmbH-K%C3%B6ln-Altstadt-Nord-Hohe-Str",
+      "observed_date": "2026-12-14",
+      "evidence_level": "directory_only",
+      "qualification": "Historical lead; legal status and current activity unverified.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Verify company registry first"
+    },
+    {
+      "id": "bentz-research",
+      "organization_id": "bentz",
+      "venue_label": null,
+      "country": "DE",
+      "locality": null,
+      "application_url": null,
+      "evidence_url": "https://www.konzertdirektion-bentz.de/spielplan/chor.html",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_agency",
+      "qualification": "Tour and event services; choral catalog; research orchestral roster.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Published agency inquiry"
+    },
+    {
+      "id": "muenchenmusik-research",
+      "organization_id": "muenchenmusik",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "München",
+      "application_url": null,
+      "evidence_url": "https://www.muenchenmusik.de/mm/agentur/klassik-und-oper/muenchener-kammerorchester-und-giorgi-gigashvili",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_agency",
+      "qualification": "Has a chamber-orchestra touring offer; artist acceptance unverified.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Official tour inquiry"
+    },
+    {
+      "id": "goette-research",
+      "organization_id": "goette",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Hamburg",
+      "application_url": null,
+      "evidence_url": "https://miz.org/de/institutionen/goette-i3169",
+      "observed_date": "2026-12-14",
+      "evidence_level": "directory_only",
+      "qualification": "MIZ records classical instrumental artist management and concert series.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Verify direct agency channel"
+    },
+    {
+      "id": "lippoldsberg-research",
+      "organization_id": "lippoldsberg",
+      "venue_label": "Klosterkirche Lippoldsberg",
+      "country": "DE",
+      "locality": "Lippoldsberg",
+      "application_url": "https://www.klosterkirche.de/kulturelles-zentrum/kulturtermine/information-fuer-musiker.php",
+      "evidence_url": "https://www.klosterkirche.de/kulturelles-zentrum/kulturtermine/information-fuer-musiker.php",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_application",
+      "qualification": "Orchestras eligible; published artist application procedure; usual seasonal venue cost stated, not a guaranteed fee.",
+      "fee_eur": "200.00",
+      "fee_direction": "payable_by_artist",
+      "contact_channel": "Published artist application procedure"
+    },
+    {
+      "id": "immenstadt-research",
+      "organization_id": "immenstadt",
+      "venue_label": "Church concert series",
+      "country": "DE",
+      "locality": "Immenstadt",
+      "application_url": "https://www.kirchenmusik-immenstadt.com/anfrage",
+      "evidence_url": "https://www.kirchenmusik-immenstadt.com/anfrage",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_application",
+      "qualification": "Explicit concert inquiry form; sacred character preferred; annual planning cycle.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Official concert application form"
+    },
+    {
+      "id": "schutter-research",
+      "organization_id": "schutter",
+      "venue_label": "Parish churches",
+      "country": "DE",
+      "locality": null,
+      "application_url": null,
+      "evidence_url": "https://kath-so.de/wir-ueber-uns/kirchenmusik/konzerte-in-kirchen-haeufige-fragen/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_policy",
+      "qualification": "Written reservation, program and financial approval required; local rules apply.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Official reservation instructions"
+    },
+    {
+      "id": "luebeck-research",
+      "organization_id": "luebeck",
+      "venue_label": "Lübeck churches",
+      "country": "DE",
+      "locality": "Lübeck",
+      "application_url": null,
+      "evidence_url": "https://www.luebeck-kirchenmusik.de/kontakt",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_policy",
+      "qualification": "Churches do not organize third-party concerts; possible guest performances if capacity permits.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Church music office"
+    },
+    {
+      "id": "kght-research",
+      "organization_id": "kght",
+      "venue_label": "Passionskirche / Heilig-Kreuz-Kirche",
+      "country": "DE",
+      "locality": "Berlin",
+      "application_url": null,
+      "evidence_url": "https://www.kght.de/angebote/konzerte--kulturelle-veranstaltungen",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_concert_activity",
+      "qualification": "Own series and separate venue rental management; distinguish promoter from rental.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Published music or rental inquiry"
+    },
+    {
+      "id": "donkosaken-research",
+      "organization_id": "donkosaken",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Petershausen",
+      "application_url": null,
+      "evidence_url": "https://www.don-kosaken-chor.de/konzertbuchungen/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_concert_activity",
+      "qualification": "Peer benchmark: own concert booking company, not established orchestra agency.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Published booking form; benchmark only"
+    }
+  ]
+}
