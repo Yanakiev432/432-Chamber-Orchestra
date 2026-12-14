@@ -1,0 +1,22 @@
+/* Shared Patreon invitation: scoped, no global typography or layout changes. */
+.patreon-invite{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;align-items:center;gap:14px;width:100%;max-width:34rem;min-height:64px;padding:14px 0;box-sizing:border-box;text-decoration:none!important;color:#f0e8d9;border-top:1px solid rgba(199,167,109,.42);scroll-margin-top:100px;transition:color .18s ease;}
+.patreon-invite--hero{margin-top:20px;}
+.patreon-invite--body{margin-top:24px;}
+.patreon-invite--footer{margin-top:16px;max-width:100%;grid-template-columns:24px minmax(0,1fr) 16px;gap:10px;padding:12px 0;}
+.patreon-invite__mark{display:block;width:36px;height:40px;object-fit:contain;flex-shrink:0;}
+.patreon-invite--footer .patreon-invite__mark{width:24px;height:27px;}
+.patreon-invite__copy{display:grid;min-width:0;gap:4px;}
+.patreon-invite__title{font-size:clamp(.95rem,2.4vw,1.05rem);font-weight:600;line-height:1.35;overflow-wrap:normal;}
+.patreon-invite__detail{font-size:.8125rem;font-weight:400;line-height:1.45;color:#d4bd91;}
+.patreon-invite__arrow{width:20px;height:20px;justify-self:end;}
+.patreon-invite--footer .patreon-invite__arrow{width:16px;height:16px;}
+.patreon-invite--footer .patreon-invite__title{font-size:.875rem;}
+.patreon-invite--footer .patreon-invite__detail{font-size:.75rem;}
+.patreon-invite--light{color:#123c3c;border:0;margin-top:0;padding:4px 0 8px;}
+.patreon-invite--light .patreon-invite__detail{color:#405a56;}
+.patreon-invite:hover,.patreon-invite:focus-visible{color:#e4c58d;}
+.patreon-invite--light:hover,.patreon-invite--light:focus-visible{color:#123c3c;text-decoration:underline!important;}
+.patreon-invite:focus-visible{outline:2px solid #c7a76d;outline-offset:4px;}
+.patreon-invite--light:focus-visible{outline-color:#123c3c;}
+@media(max-width:359px){.patreon-invite{grid-template-columns:30px minmax(0,1fr) 16px;gap:10px;}.patreon-invite__mark{width:30px;height:33px;}.patreon-invite__arrow{width:16px;height:16px;}.patreon-invite__detail{font-size:.75rem;}}
+@media(prefers-reduced-motion:reduce){.patreon-invite{transition:none;}}

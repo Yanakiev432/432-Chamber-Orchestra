@@ -1,14 +1,16 @@
 ---
 import type { siteContent } from "../content/siteContent";
 import { brandAssets } from "../content/brandAssets";
+import { patreonInvitation, type PatreonLang } from "../content/patreonInvitation";
 
 type FooterCopy = typeof siteContent.bg.footer;
 
 type Props = {
   footer: FooterCopy;
+  lang: PatreonLang;
 };
 
-const { footer } = Astro.props;
+const { footer, lang } = Astro.props;
 ---
 
 <footer class="border-t border-brand-borderWarm/30 bg-[#061510] py-12 text-brand-text">
@@ -33,9 +35,10 @@ const { footer } = Astro.props;
               <a class="underline-offset-4 transition hover:text-brand-accent hover:underline" href={link.href}>{link.label}</a>
             </li>
           ))}
-          <li><a class="underline-offset-4 transition hover:text-brand-accent hover:underline" href="https://www.patreon.com/432chamberorchestra">Patreon</a></li>
+
         </ul>
       </nav>
+      <Fragment set:html={patreonInvitation(lang, "footer")} />
       {footer.motto && <p class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">{footer.motto}</p>}
     </div>
   </div>
