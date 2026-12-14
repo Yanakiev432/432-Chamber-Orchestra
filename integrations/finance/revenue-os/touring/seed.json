@@ -96,6 +96,62 @@
       "country": "DE",
       "locality": "Petershausen",
       "official_url": "https://www.don-kosaken-chor.de/konzertbuchungen/"
+    },
+    {
+      "id": "buerklin",
+      "name": "Catharina Bürklin – Künstler- und Konzertmanagement",
+      "role": "agency",
+      "country": "DE",
+      "locality": "Frankfurt am Main",
+      "official_url": "https://www.buerklinkonzerte.de/"
+    },
+    {
+      "id": "hampl",
+      "name": "Konzertdirektion Andrea Hampl",
+      "role": "agency",
+      "country": "DE",
+      "locality": "Berlin",
+      "official_url": "https://konzertdirektion.de/"
+    },
+    {
+      "id": "russ",
+      "name": "Russ Artists",
+      "role": "agency",
+      "country": "DE",
+      "locality": "Stuttgart",
+      "official_url": "https://russ-artists.de/"
+    },
+    {
+      "id": "hahnenklee",
+      "name": "Stabkirche Hahnenklee – Kirchenmusikbüro",
+      "role": "local_promoter",
+      "country": "DE",
+      "locality": "Goslar",
+      "official_url": "https://stabkirche.de/"
+    },
+    {
+      "id": "dill",
+      "name": "Freundeskreis Kirchenmusik – Zum Guten Hirten an der Dill",
+      "role": "local_promoter",
+      "country": "DE",
+      "locality": null,
+      "official_url": "https://katholischanderdill.de/"
+    },
+    {
+      "id": "wehrheim",
+      "name": "Freunde und Förderer der Wehrheimer Kirchenkonzerte",
+      "role": "local_promoter",
+      "country": "DE",
+      "locality": "Wehrheim",
+      "official_url": "https://www.konzerte-wehrheim.de/"
+    },
+    {
+      "id": "memo",
+      "name": "MEMO Konzerte",
+      "role": "local_promoter",
+      "country": "DE",
+      "locality": "Pfaffenhofen an der Ilm",
+      "official_url": "https://memokonzerte.de/"
     }
   ],
   "opportunities": [
@@ -112,7 +168,9 @@
       "qualification": "Established church tour operator; orchestra roster acceptance not established.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Official contact"
+      "contact_channel": "Official contact",
+      "artistic_fit": "peer_model_only",
+      "admission_model": "unknown"
     },
     {
       "id": "miro-research",
@@ -127,7 +185,9 @@
       "qualification": "Former Gregorian ensemble switched agency in 2020; verify agency's current instrumental roster.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Research current booking channel"
+      "contact_channel": "Research current booking channel",
+      "artistic_fit": "peer_model_only",
+      "admission_model": "unknown"
     },
     {
       "id": "coen-research",
@@ -142,7 +202,9 @@
       "qualification": "Historical lead; legal status and current activity unverified.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Verify company registry first"
+      "contact_channel": "Verify company registry first",
+      "artistic_fit": "unverified",
+      "admission_model": "unknown"
     },
     {
       "id": "bentz-research",
@@ -157,7 +219,9 @@
       "qualification": "Tour and event services; choral catalog; research orchestral roster.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Published agency inquiry"
+      "contact_channel": "Published agency inquiry",
+      "artistic_fit": "peer_model_only",
+      "admission_model": "unknown"
     },
     {
       "id": "muenchenmusik-research",
@@ -172,7 +236,9 @@
       "qualification": "Has a chamber-orchestra touring offer; artist acceptance unverified.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Official tour inquiry"
+      "contact_channel": "Official tour inquiry",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "unknown"
     },
     {
       "id": "goette-research",
@@ -187,7 +253,9 @@
       "qualification": "MIZ records classical instrumental artist management and concert series.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Verify direct agency channel"
+      "contact_channel": "Verify direct agency channel",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "unknown"
     },
     {
       "id": "lippoldsberg-research",
@@ -202,7 +270,9 @@
       "qualification": "Orchestras eligible; published artist application procedure; usual seasonal venue cost stated, not a guaranteed fee.",
       "fee_eur": "200.00",
       "fee_direction": "payable_by_artist",
-      "contact_channel": "Published artist application procedure"
+      "contact_channel": "Published artist application procedure",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "ticket_receipts"
     },
     {
       "id": "immenstadt-research",
@@ -217,7 +287,9 @@
       "qualification": "Explicit concert inquiry form; sacred character preferred; annual planning cycle.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Official concert application form"
+      "contact_channel": "Official concert application form",
+      "artistic_fit": "sacred_program_review",
+      "admission_model": "voluntary_collection"
     },
     {
       "id": "schutter-research",
@@ -232,7 +304,9 @@
       "qualification": "Written reservation, program and financial approval required; local rules apply.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Official reservation instructions"
+      "contact_channel": "Official reservation instructions",
+      "artistic_fit": "sacred_program_review",
+      "admission_model": "unknown"
     },
     {
       "id": "luebeck-research",
@@ -247,7 +321,9 @@
       "qualification": "Churches do not organize third-party concerts; possible guest performances if capacity permits.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Church music office"
+      "contact_channel": "Church music office",
+      "artistic_fit": "unverified",
+      "admission_model": "unknown"
     },
     {
       "id": "kght-research",
@@ -262,7 +338,9 @@
       "qualification": "Own series and separate venue rental management; distinguish promoter from rental.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Published music or rental inquiry"
+      "contact_channel": "Published music or rental inquiry",
+      "artistic_fit": "unverified",
+      "admission_model": "unknown"
     },
     {
       "id": "donkosaken-research",
@@ -277,7 +355,128 @@
       "qualification": "Peer benchmark: own concert booking company, not established orchestra agency.",
       "fee_eur": null,
       "fee_direction": "unknown",
-      "contact_channel": "Published booking form; benchmark only"
+      "contact_channel": "Published booking form; benchmark only",
+      "artistic_fit": "peer_model_only",
+      "admission_model": "unknown"
+    },
+    {
+      "id": "buerklin-research",
+      "organization_id": "buerklin",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Frankfurt am Main",
+      "application_url": null,
+      "evidence_url": "https://www.buerklinkonzerte.de/agentur/ueber-uns/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_agency",
+      "qualification": "Classical ensemble representation and concert programming; current acceptance unconfirmed.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Research artist inquiry",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "unknown"
+    },
+    {
+      "id": "hampl-research",
+      "organization_id": "hampl",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Berlin",
+      "application_url": null,
+      "evidence_url": "https://konzertdirektion.de/kontakt/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_agency",
+      "qualification": "Orchestral touring and classical artists; selective roster, no acceptance implied.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Official agency contact",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "unknown"
+    },
+    {
+      "id": "russ-research",
+      "organization_id": "russ",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Stuttgart",
+      "application_url": null,
+      "evidence_url": "https://miz.org/de/institutionen/russ-artists-i3269",
+      "observed_date": "2026-12-14",
+      "evidence_level": "directory_only",
+      "qualification": "MIZ lists representation of orchestras and chamber ensembles; independently verify current roster and application route.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Official agency website",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "unknown"
+    },
+    {
+      "id": "hahnenklee-research",
+      "organization_id": "hahnenklee",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Goslar",
+      "application_url": null,
+      "evidence_url": "https://stabkirche.de/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_concert_activity",
+      "qualification": "Regular organ and chamber music series; free admission with voluntary collection. No guest fee confirmed.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Published church music office",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "voluntary_collection"
+    },
+    {
+      "id": "dill-research",
+      "organization_id": "dill",
+      "venue_label": null,
+      "country": "DE",
+      "locality": null,
+      "application_url": null,
+      "evidence_url": "https://katholischanderdill.de/kirchenmusik/freundeskreis-kirchenmusik/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_concert_activity",
+      "qualification": "Church concert series includes orchestral concerts; supporter group assists financing. No guest fee confirmed.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Published parish music channel",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "unknown"
+    },
+    {
+      "id": "wehrheim-research",
+      "organization_id": "wehrheim",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Wehrheim",
+      "application_url": null,
+      "evidence_url": "https://www.konzerte-wehrheim.de/foerderverein.html",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_concert_activity",
+      "qualification": "Dedicated support association finances church concert series; guest fee and booking availability unknown.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Published concert series channel",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "unknown"
+    },
+    {
+      "id": "memo-research",
+      "organization_id": "memo",
+      "venue_label": null,
+      "country": "DE",
+      "locality": "Pfaffenhofen an der Ilm",
+      "application_url": null,
+      "evidence_url": "https://memokonzerte.de/",
+      "observed_date": "2026-12-14",
+      "evidence_level": "official_concert_activity",
+      "qualification": "Classical instrumental and chamber concerts; short free-admission concert format. Full orchestra fit and guest fee unknown.",
+      "fee_eur": null,
+      "fee_direction": "unknown",
+      "contact_channel": "Published organizer channel",
+      "artistic_fit": "classical_instrumental",
+      "admission_model": "free_admission_unknown_funding"
     }
   ]
 }
