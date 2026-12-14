@@ -16,6 +16,7 @@ class GatewayTests(unittest.TestCase):
         self.g=Gateway(self.root/"state",self.cfg,self.fake)
         self.flag=self.g.state/"free-tier-confirmed"
         self.flag.write_text("owner-confirmed\n")
+        self.flag.chmod(0o600)
     def tearDown(self): self.tmp.cleanup()
     def fake(self,key,payload):
         self.calls.append(payload)
@@ -25,6 +26,7 @@ class GatewayTests(unittest.TestCase):
         r=self.g.run("Тестов въпрос",[model],"high")
         self.assertEqual(self.calls[0]["model"],model)
         self.assertEqual(self.calls[0]["reasoning_effort"],"high")
+        self.assertEqual(self.calls[0]["max_completion_tokens"],6144)
         self.assertEqual(r["results"][0]["model"],model)
         self.assertIn("аргументиран",r["results"][0]["answer"])
     def test_compare_three(self):
@@ -73,6 +75,23 @@ class GatewayTests(unittest.TestCase):
             d=self.fake(k,p);d["choices"][0]["finish_reason"]="length";return d
         self.g.transport=fake
         self.assertFalse(self.g.run("test",[DEFAULT_MODEL])["results"][0]["complete"])
+    def test_qwen_low_uses_instruct(self):
+        self.g.run("test",["qwen/qwen3.8-27b"],"low")
+        self.assertEqual(self.calls[0]["reasoning_effort"],"none")
+    def test_qwen_medium_budget(self):
+        self.g.run("test",["qwen/qwen3.8-27b"],"medium")
+        self.assertEqual(self.calls[0]["max_completion_tokens"],4096)
+    def test_empty_reasoning_budget(self):
+        def fake(k,p):
+            d=self.fake(k,p)
+            d["choices"][0]["message"]["content"]=""
+            d["choices"][0]["finish_reason"]="length"
+            return d
+        self.g.transport=fake
+        self.assertEqual(self.g.run("test",[DEFAULT_MODEL])["results"][0]["error"],"REASONING_BUDGET_EXHAUSTED")
+    def test_invalid_free_marker(self):
+        self.flag.write_text("not confirmed")
+        self.assertFalse(self.g.ready())
     def test_no_prompt_or_key_in_quota(self):
         self.g.run("private-marker",[DEFAULT_MODEL])
         self.assertNotIn(b"private-marker",self.g.db.read_bytes())
@@ -90,12 +109,12 @@ class GatewayTests(unittest.TestCase):
                 def post(origin,token):
                     return request.urlopen(request.Request(base+"/api/ask",data=payload,headers={"Content-Type":"application/json","Origin":origin,"X-Revenue-CSRF":token}))
                 with self.assertRaises(error.HTTPError) as cm:post("https://evil.example",status["csrf"])
-                self.assertEqual(cm.exception.code,403)
+                self.assertEqual(cm.exception.code,403);cm.exception.close()
                 with self.assertRaises(error.HTTPError) as cm:post(base,"wrong")
-                self.assertEqual(cm.exception.code,403)
+                self.assertEqual(cm.exception.code,403);cm.exception.close()
                 with self.assertRaises(error.HTTPError) as cm:
                     request.urlopen(request.Request(base+"/api/status",headers={"Host":"evil.example"}))
-                self.assertEqual(cm.exception.code,403)
+                self.assertEqual(cm.exception.code,403);cm.exception.close()
                 body=json.load(post(base,status["csrf"]))
                 self.assertIn("Примерен",body["results"][0]["answer"])
                 self.assertEqual(len(self.calls),1)
