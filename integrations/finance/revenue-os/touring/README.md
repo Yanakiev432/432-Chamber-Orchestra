@@ -28,3 +28,30 @@ The public Overpass pilot is a single bounded request, no retries or mirror rota
 
 ## Baden-Württemberg research batch (2026-12-14)
 18 additional source-linked research entries: six municipal culture offices (referral only) and twelve local concert-programming leads. Historical 2016 correspondence informed the city selection, not current contact validity. Fresh official pages were used. Neither venue suitability, guest-artist acceptance, availability, nor fee is confirmed. No outreach sent. Contact channels are organizational pages or role addresses; no historical personal addresses copied. Haigstkirche documents a donations-funded series of roughly one hour; CONTINUO and Kammermusik Mannheim often use smaller ensembles, so full orchestra fit needs verification. Historical performance practice does not imply acceptance of the orchestra's specific tuning. Regional scope is the six named cities, not the entire Land. Next qualification step: stage size, ensemble size, artistic decision maker, season cycle, contracting partner and economics, with official evidence; distinguish referral from buyer. No grants requested.
+
+
+## International Touring & Booking System (ITBS) — 2026-12-14
+
+The existing Touring & Booking module is the only implementation; ETBS is its European subset. Internal etbs_* table names remain for backward compatibility. This additive expansion does not touch Ivan OS or the websites.
+
+Scope: 134 market profiles, not a sovereign-state count. Europe/Balkans 46, Russia 1 (entire internationally recognized territory), Caucasus 3, Central Asia 5, East Asia first wave 4, North Africa first wave 5, other East Asia 4, Southeast Asia 11, South Asia 8, West Asia 14, coastal Africa 33. Geographic profiles are research scope, not market qualification or travel authorization. Singapore and Vatican City have no ADM1/ADM2 rows in the selected GeoNames snapshot; retain profiles without inventing subdivisions. Country assignments are source discovery labels, not adjudications of sovereignty or legal boundaries.
+
+The model separates native administrative geography from statistical and gazetteer schemes, venues from organizers, and historic Access records from current evidence. Tour budgets retain currencies and evidence states; no cross-currency totals without verified conversion. Every overseas departure requires dated evidence for signed contracts, guaranteed financing, accommodation, transport/return, insurance, work/entry permission, legal/payment review, travel advisory and emergency funds. Even complete evidence does not authorize travel automatically. Russia is research_hold across the whole country while the Bulgarian MFA level-4 advisory applies; recheck current official advice, law and actual insurance coverage before any change. North Korea is also research_hold pending independent review. No automatic payments, bookings, travel or marketing.
+
+Sources:
+- ISO 3166 country code reference: https://www.iso.org/iso-3166-country-codes.html
+- GeoNames: https://www.geonames.org/export/ — CC BY 4.0; source attribution stored in DB, no guarantee of completeness.
+- Eurostat GISCO NUTS/LAU: https://gisco-services.ec.europa.eu/distribution/v2/ — verify dataset-specific terms before import.
+- OSM regional venue extracts: https://download.geofabrik.de/ — separate ODbL provenance and licensing; no automatic equivalence between a map object and a qualified venue.
+- Russia MFA advisory: https://www.mfa.bg/bg/embassyinfo/russia (observed 2026-12-14, updated 2026-11-12). Do not use this snapshot as current advice on a later date.
+
+Reproducible checkpoint:
+- Fujitsu directory ~/.local/share/432-revenue-os/touring-v1
+- Existing working database state/touring.sqlite3, additive migration executed after verified SQLite backup state/touring-before-international-20261214.sqlite3.
+- 134 market profiles; 37 existing research organizations preserved; 0 confirmed bookings.
+- GeoNames admin1CodesASCII.txt and admin2Codes.txt downloaded once via HTTPS; raw files retained privately in international-qa.YsKdMq/geonames.
+- Pair SHA256 edb10049f9e5f169a358c60e43118825a751853f3da3883303d783cdf8ef41b8; individual source hashes in etbs_source.
+- 2,632 ADM1 plus 25,929 ADM2 = 28,561 discovery records across 132 markets; 0 ADM2 without source parent. This is not a full administrative hierarchy or verified city/municipality directory (Germany has only 19 ADM2 source rows). Further country-specific reconciliation and populated-place ingestion required. No venue records from this import.
+- 20/20 new European/international/GeoNames tests on Python 3.14; integrity_check ok, foreign_key_check 0 on QA and working databases.
+- Access original remains on IVAN-PC; original 83 venues, 100 agencies, 13 tour records not yet migrated. Do not copy private contacts into GitHub.
+- PostgreSQL/PostGIS not installed; native admin capability is restricted to package index refresh and specific NVMe operations, not general package installation. Current stage uses Python stdlib and SQLite, no paid dependency or new public port. Production database and authenticated UI remain separate gates.
