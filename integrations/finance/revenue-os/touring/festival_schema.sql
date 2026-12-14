@@ -33,3 +33,10 @@ CREATE TABLE IF NOT EXISTS itbs_festival_venue (
  FOREIGN KEY(festival_id,edition_key) REFERENCES itbs_festival_edition(festival_id,edition_key)
 );
 CREATE INDEX IF NOT EXISTS itbs_festival_country ON itbs_festival(country_code,artistic_fit);
+
+CREATE TABLE IF NOT EXISTS itbs_festival_genre (
+ festival_id TEXT NOT NULL REFERENCES itbs_festival(id),
+ genre TEXT NOT NULL,
+ source_id TEXT NOT NULL REFERENCES etbs_source(id),
+ PRIMARY KEY(festival_id,genre)
+);
