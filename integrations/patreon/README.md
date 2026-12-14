@@ -8,6 +8,7 @@ one per line, named PATREON_CLIENT_ID, PATREON_CLIENT_SECRET,
 PATREON_ACCESS_TOKEN and PATREON_REFRESH_TOKEN. Never print the file.
 Run `python3 worker.py --config /private/path/orchestra.env --state /private/path/state`.
 The state directory must be owner-only (0700).
+Read-only mode accepts just PATREON_CLIENT_ID and PATREON_ACCESS_TOKEN. It will fail closed on token expiration, leaving the last good snapshot. Do not enable refresh with this minimal configuration.
 `--allow-refresh` enables an OAuth refresh only on HTTP 401; enable on exactly
 one active machine only, after secure transfer and deactivating other refresh consumers.
 Worker atomically saves both rotated tokens. A failed token POST is not retried.
