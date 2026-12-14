@@ -1,0 +1,1208 @@
+[
+  {
+    "code": "DE",
+    "name": "Germany",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "XK",
+    "name": "Kosovo",
+    "scope_note": "Operational code XK; not an ISO 3166-1 assignment",
+    "code_scheme": "project-code",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "TR",
+    "name": "Türkiye",
+    "scope_note": "European territory first; transcontinental",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "scope_note": "Included for cultural and touring scope",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "VA",
+    "name": "Vatican City",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "europe_balkans",
+    "priority": 0,
+    "policy": "standard"
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "scope_note": "Whole Russian Federation within internationally recognized borders; research only until current travel and legal gates pass.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "russia",
+    "priority": 1,
+    "policy": "research_hold"
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "scope_note": "Optional adjacent cultural market; not initial geographic rollout",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "caucasus",
+    "priority": 1,
+    "policy": "standard"
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "scope_note": "Optional adjacent cultural market; not initial geographic rollout",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "caucasus",
+    "priority": 1,
+    "policy": "standard"
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "scope_note": "Optional adjacent cultural market; not initial geographic rollout",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "caucasus",
+    "priority": 1,
+    "policy": "standard"
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "central_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "central_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "central_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "central_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "central_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "MN",
+    "name": "Mongolia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "KP",
+    "name": "North Korea",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia_later",
+    "priority": 3,
+    "policy": "research_hold"
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia_later",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "HK",
+    "name": "Hong Kong",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia_later",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MO",
+    "name": "Macao",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "east_asia_later",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "EG",
+    "name": "Egypt",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "north_africa",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "MA",
+    "name": "Morocco",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "north_africa",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "TN",
+    "name": "Tunisia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "north_africa",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "DZ",
+    "name": "Algeria",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "north_africa",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "north_africa",
+    "priority": 1,
+    "policy": "presecured"
+  },
+  {
+    "code": "BN",
+    "name": "Brunei",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "LA",
+    "name": "Laos",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "TL",
+    "name": "Timor-Leste",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_east_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "south_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "LB",
+    "name": "Lebanon",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "PS",
+    "name": "Palestine",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SY",
+    "name": "Syria",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "YE",
+    "name": "Yemen",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "west_asia",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "BJ",
+    "name": "Benin",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "CM",
+    "name": "Cameroon",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "CV",
+    "name": "Cabo Verde",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "KM",
+    "name": "Comoros",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "CG",
+    "name": "Republic of the Congo",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "CD",
+    "name": "Democratic Republic of the Congo",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "CI",
+    "name": "Côte d’Ivoire",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "GQ",
+    "name": "Equatorial Guinea",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "ER",
+    "name": "Eritrea",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "GA",
+    "name": "Gabon",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "GM",
+    "name": "Gambia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "GN",
+    "name": "Guinea",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "GW",
+    "name": "Guinea-Bissau",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MG",
+    "name": "Madagascar",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MR",
+    "name": "Mauritania",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "MZ",
+    "name": "Mozambique",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "ST",
+    "name": "Sao Tome and Principe",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "TZ",
+    "name": "Tanzania",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  },
+  {
+    "code": "TG",
+    "name": "Togo",
+    "scope_note": "Research profile; not a booking or travel approval.",
+    "code_scheme": "ISO3166-1-alpha2",
+    "region": "african_coast",
+    "priority": 3,
+    "policy": "presecured"
+  }
+]
