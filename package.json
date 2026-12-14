@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/curate-public-gallery.mjs && node scripts/render-concert-pitch-superscript.mjs && node scripts/validate-public-audio-excerpts.mjs && node scripts/validate-footer-editorial.mjs && node scripts/validate-orchestra-tuning-editorial.mjs && node scripts/validate-third-person-voice.mjs && node scripts/validate-public-demo-attachment-routes.mjs && node scripts/validate-public-photo-attachment-routes.mjs && node scripts/validate-remaining-attachment-quarantine.mjs && node scripts/validate-woocommerce-commerce-surface.mjs --mode=report && node scripts/validate-wordpress-retirement-static.mjs --mode=report",
+    "build": "astro build && node scripts/curate-public-gallery.mjs && node scripts/render-concert-pitch-superscript.mjs && node scripts/validate-public-audio-excerpts.mjs && node scripts/validate-bandcamp-cookie-safe.mjs && node scripts/validate-footer-editorial.mjs && node scripts/validate-orchestra-tuning-editorial.mjs && node scripts/validate-third-person-voice.mjs && node scripts/validate-public-demo-attachment-routes.mjs && node scripts/validate-public-photo-attachment-routes.mjs && node scripts/validate-remaining-attachment-quarantine.mjs && node scripts/validate-woocommerce-commerce-surface.mjs --mode=report && node scripts/validate-wordpress-retirement-static.mjs --mode=report",
     "pitch:validate": "node scripts/validate-concert-pitch.mjs",
     "audio:validate": "node scripts/validate-public-audio-excerpts.mjs",
     "footer:validate": "node scripts/validate-footer-editorial.mjs",

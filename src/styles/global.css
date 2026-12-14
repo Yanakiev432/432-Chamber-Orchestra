@@ -62,7 +62,7 @@ a {
   header > .container > div > details > nav { right: -56px; }
 }
 
-/* Homepage recording catalogue: preserve all five native, permanently open playlists. */
+/* Homepage recording catalogue: direct Bandcamp release links and native SoundCloud playlist. */
 .recording-grid {
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -110,7 +110,7 @@ a {
   background:#f0e8d9;
   color-scheme:light;
 }
-/* Bandcamp supplies the exact ivory background. SoundCloud has no background
+/* SoundCloud has no background
    parameter; only a mild warm correction is applied to its native light UI. */
 #recording-player-5 {filter:sepia(.13) brightness(.94);}
 .recording-actions {display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;}
