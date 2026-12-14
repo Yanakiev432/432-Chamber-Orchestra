@@ -65,4 +65,11 @@ class WorkerTests(unittest.TestCase):
         with self.assertRaisesRegex(w.Fault,"REFRESH_RESPONSE"):
             w.refresh(self.cfg,w.load(self.cfg),lambda *a,**k:{"access_token":"new"})
         self.assertEqual(old,self.cfg.read_bytes())
+    def test_access_only_config(self):
+        w.atomic(self.cfg,"PATREON_CLIENT_ID=fixture-id\nPATREON_ACCESS_TOKEN=fixture-token\n")
+        self.assertEqual(w.run(self.cfg,self.state,call=lambda *a,**k:response())["patron_count"],51)
+    def test_access_only_refresh_rejected(self):
+        w.atomic(self.cfg,"PATREON_CLIENT_ID=fixture-id\nPATREON_ACCESS_TOKEN=fixture-token\n")
+        with self.assertRaisesRegex(w.Fault,"CONFIG_INCOMPLETE"):
+            w.run(self.cfg,self.state,True,call=lambda *a,**k:self.fail("network call before full config"))
 if __name__=="__main__": unittest.main()
