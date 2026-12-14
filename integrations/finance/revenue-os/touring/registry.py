@@ -70,6 +70,10 @@ def seed(c,doc):
             c.execute("""INSERT INTO organization(id,name,role,country,locality,official_url) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,role=excluded.role,country=excluded.country,locality=excluded.locality,official_url=excluded.official_url""",tuple(x[k] for k in ("id","name","role","country","locality","official_url")))
         for x in doc["opportunities"]:
             c.execute("""INSERT INTO opportunity(id,organization_id,venue_label,country,locality,application_url,evidence_url,observed_date,evidence_level,qualification,fee_eur,fee_direction,contact_channel) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET evidence_url=excluded.evidence_url,observed_date=excluded.observed_date,evidence_level=excluded.evidence_level,qualification=excluded.qualification,fee_eur=excluded.fee_eur,fee_direction=excluded.fee_direction,contact_channel=excluded.contact_channel,application_url=excluded.application_url""",tuple(x.get(k) for k in ("id","organization_id","venue_label","country","locality","application_url","evidence_url","observed_date","evidence_level","qualification","fee_eur","fee_direction","contact_channel")))
+        for x in doc["opportunities"]:
+            c.execute("""INSERT INTO artistic_profile(opportunity_id,artistic_fit,admission_model,evidence_url,observed_date)
+                VALUES(?,?,?,?,?) ON CONFLICT(opportunity_id) DO UPDATE SET artistic_fit=excluded.artistic_fit,admission_model=excluded.admission_model,evidence_url=excluded.evidence_url,observed_date=excluded.observed_date""",
+                (x["id"],x.get("artistic_fit","unverified"),x.get("admission_model","unknown"),x["evidence_url"],x["observed_date"]))
 def stats(c):
     return {"osm_objects_not_unique_venues":c.execute("SELECT count(*) FROM venue_candidate").fetchone()[0],
         "by_category":dict(c.execute("SELECT category,count(*) FROM venue_candidate GROUP BY category")),
@@ -78,6 +82,8 @@ def stats(c):
         "organizations":c.execute("SELECT count(*) FROM organization").fetchone()[0],
         "researched_opportunities":c.execute("SELECT count(*) FROM opportunity").fetchone()[0],
         "opportunity_evidence":dict(c.execute("SELECT evidence_level,count(*) FROM opportunity GROUP BY evidence_level")),
+        "artistic_fit":dict(c.execute("SELECT artistic_fit,count(*) FROM artistic_profile GROUP BY artistic_fit")),
+        "admission_model":dict(c.execute("SELECT admission_model,count(*) FROM artistic_profile GROUP BY admission_model")),
         "confirmed_bookings":c.execute("SELECT count(*) FROM opportunity WHERE booking_status='confirmed'").fetchone()[0],
         "municipality_ags_unresolved":c.execute("SELECT count(*) FROM venue_candidate WHERE municipality_ags IS NULL").fetchone()[0],
         "attribution":ATTR,"scope":SCOPE}
