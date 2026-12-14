@@ -33,7 +33,7 @@ const { footer } = Astro.props;
               <a class="underline-offset-4 transition hover:text-brand-accent hover:underline" href={link.href}>{link.label}</a>
             </li>
           ))}
-          <li><a class="underline-offset-4 transition hover:text-brand-accent hover:underline" href="https://www.patreon.com/432chamberorchestra">Patreon</a></li>
+          <li><a class="inline-flex min-h-11 items-center gap-2 underline-offset-4 transition hover:text-brand-accent hover:underline" href="https://www.patreon.com/432chamberorchestra"><img src="/brand/patreon-mark-white.svg" width="16" height="18" alt="" aria-hidden="true" class="shrink-0" decoding="async" /><span>Patreon</span></a></li>
         </ul>
       </nav>
       {footer.motto && <p class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-brand-accent">{footer.motto}</p>}
