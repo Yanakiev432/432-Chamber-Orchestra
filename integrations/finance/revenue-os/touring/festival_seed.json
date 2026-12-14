@@ -14,7 +14,8 @@
     "ends": null,
     "programme_url": "https://moselmusikfestival.de/?lang=de&s=2027",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Explore regional concert clusters and venues matched to string ensemble capacity; investigate local co-promoters and fee arrangements."
   },
   {
     "id": "bregenz",
@@ -31,7 +32,8 @@
     "ends": null,
     "programme_url": "https://bregenzerfestspiele.com/de/festspielprogramm-2027",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Distinguish official curated festival from independent village concerts; research separate local promoters and touring opportunities."
   },
   {
     "id": "schubertiade",
@@ -48,7 +50,8 @@
     "ends": null,
     "programme_url": "https://www.schubertiade.at/de/spielplan/konzertkalender.html",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Examine actual chamber instrumentation and programme focus; pitch only a compatible chamber formation."
   },
   {
     "id": "lech",
@@ -65,7 +68,8 @@
     "ends": null,
     "programme_url": "https://www.lechclassicfestival.com/donnerstag-5-august-2027/",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Identify whether guest ensembles complement the festival's own orchestra and programming."
   },
   {
     "id": "shmf",
@@ -82,7 +86,8 @@
     "ends": "2027-08-29",
     "programme_url": "https://www.shmf.de/de/programm",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Explore rural concert network, programme themes, local sponsors and regional route compatibility."
   },
   {
     "id": "fmv",
@@ -99,7 +104,8 @@
     "ends": null,
     "programme_url": "https://festspiele-mv.de/alle-konzerte",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Identify chamber and orchestral programme tracks and venue capacity; tailor proposal to specific series."
   },
   {
     "id": "bachfest",
@@ -116,7 +122,8 @@
     "ends": "2027-06-20",
     "programme_url": "https://www.bachfestleipzig.de/en/bach-festival/your-visit-bachfest",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Offer Bach-centered repertoire supported by performance-practice evidence; verify artistic remit."
   },
   {
     "id": "varna",
@@ -133,7 +140,8 @@
     "ends": null,
     "programme_url": "https://varnasummerfest.org/en/program",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Identify programme curator and guest orchestral slot; verify budget and booking cycle."
   },
   {
     "id": "ohrid",
@@ -150,7 +158,8 @@
     "ends": null,
     "programme_url": "https://ohridskoleto.com.mk/en/homepage/",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Investigate sacred venue acoustic, stage dimensions and repertoire fit; coordinate regional routing."
   },
   {
     "id": "ljubljana-winter",
@@ -167,7 +176,8 @@
     "ends": "2027-02-15",
     "programme_url": "https://www.ljubljanafestival.si/en/events/winter-festival/10th-winter-festival/",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Assess winter festival orchestral programming and viable dates, not summer-festival assumptions."
   },
   {
     "id": "tokyo-lfj",
@@ -184,7 +194,8 @@
     "ends": null,
     "programme_url": "https://www.gotokyo.org/en/spot/ev023/index.html",
     "organization_id": null,
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Investigate theme, short concert format, local production partner and fully secured financing before travel."
   },
   {
     "id": "haigst-series",
@@ -201,7 +212,8 @@
     "ends": null,
     "programme_url": null,
     "organization_id": "bw-haigst",
-    "observed_at": "2026-12-14"
+    "observed_at": "2026-12-14",
+    "approach": "Propose a roughly hour-long chamber concert only if instrumentation and venue capacity fit; ask about donation distribution."
   },
   {
     "id": "darmstadt-neue-musik",
@@ -221,7 +233,8 @@
     "observed_at": "2026-12-14",
     "artistic_director": "Thomas Schäfer",
     "booking_channel": "imd@darmstadt.de",
-    "genre": "contemporary_experimental"
+    "genre": "contemporary_experimental",
+    "approach": "Distinguish academy registration from commissioned ensemble appearances; develop an actual contemporary project with score, recording and rehearsal plan."
   },
   {
     "id": "donaueschingen-neue-musik",
@@ -241,6 +254,178 @@
     "observed_at": "2026-12-14",
     "artistic_director": "Lydia Rilling",
     "booking_channel": "musiktage@donaueschingen.de",
-    "genre": "contemporary_experimental"
+    "genre": "contemporary_experimental",
+    "approach": "Investigate commission and curator pathways; propose a specific new work or collaboration backed by technical and artistic evidence."
+  },
+  {
+    "id": "berlin-musikfest",
+    "name": "Musikfest Berlin",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "classical_instrumental",
+    "website": "https://www.berlinerfestspiele.de/en/musikfest-berlin",
+    "evidence": "https://www.berlinerfestspiele.de/en/musikfest-berlin",
+    "profile_note": "Major curated orchestral festival; internationally established ensembles. Programme for 2027 announced in stages.",
+    "year": 2027,
+    "starts": "2027-08-28",
+    "ends": "2027-09-22",
+    "programme_url": "https://www.berlinerfestspiele.de/en/musikfest-berlin",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "orchestral",
+    "approach": "Investigate artistic commissioning and institutional co-production; a differentiated orchestral programme and established performance evidence, not generic rental inquiry."
+  },
+  {
+    "id": "berlin-maerzmusik",
+    "name": "MaerzMusik",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "mixed_program_review",
+    "website": "https://www.berlinerfestspiele.de/en/bfs-de/maerzmusik",
+    "evidence": "https://www.berlinerfestspiele.de/en/bfs-de/maerzmusik",
+    "profile_note": "Contemporary music, listening practices and interdisciplinary sound art.",
+    "year": 2027,
+    "starts": "2027-03-10",
+    "ends": "2027-03-21",
+    "programme_url": "https://www.berlinerfestspiele.de/en/bfs-de/maerzmusik",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "contemporary_experimental",
+    "approach": "Develop a concrete artistic project with composers and listening-based research; substantiate technical requirements and repertoire."
+  },
+  {
+    "id": "berlin-ultraschall",
+    "name": "Ultraschall Berlin",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "classical_instrumental",
+    "website": "https://ultraschallberlin.de/",
+    "evidence": "https://ultraschallberlin.de/",
+    "profile_note": "New music, premieres and contemporary chamber/orchestral works; radio production context.",
+    "year": 2027,
+    "starts": "2027-01-20",
+    "ends": "2027-01-24",
+    "programme_url": "https://ultraschallberlin.de/",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "contemporary_experimental",
+    "approach": "Study broadcast programming and propose a future edition with a composer-led programme, recordings and production specifications."
+  },
+  {
+    "id": "berlin-intonations",
+    "name": "Intonations Chamber Music Festival",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "classical_instrumental",
+    "website": "https://www.intonations-jicmf.com/en/whats-on",
+    "evidence": "https://www.intonations-jicmf.com/en/whats-on",
+    "profile_note": "Curated chamber music festival; intimate venue and individual artists. Full orchestra fit unverified.",
+    "year": null,
+    "starts": null,
+    "ends": null,
+    "programme_url": "https://www.intonations-jicmf.com/en/whats-on",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "chamber",
+    "approach": "Check chamber formation sizes and artistic partnerships; offer compact instrumentation only if compatible with actual orchestra plans."
+  },
+  {
+    "id": "berlin-klangwerkstatt",
+    "name": "Klangwerkstatt Berlin",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "mixed_program_review",
+    "website": "https://klangwerkstatt-berlin.de/2026/",
+    "evidence": "https://klangwerkstatt-berlin.de/2026/",
+    "profile_note": "Contemporary repertoire, participation and performance; 2026 edition documented.",
+    "year": 2026,
+    "starts": null,
+    "ends": null,
+    "programme_url": "https://klangwerkstatt-berlin.de/2026/",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "contemporary_experimental",
+    "approach": "Identify specific contemporary works and participatory formats matching earlier programmes, verify next edition before proposal."
+  },
+  {
+    "id": "berlin-alte-musik",
+    "name": "Berliner Festival Alter Musik",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "classical_instrumental",
+    "website": "https://www.berlinerfestivalaltermusik.de/en/about-us/",
+    "evidence": "https://www.berlinerfestivalaltermusik.de/en/about-us/",
+    "profile_note": "Inaugural 2026 edition focuses on Renaissance repertoire; subsequent edition and string orchestra fit unknown.",
+    "year": 2026,
+    "starts": "2026-11-26",
+    "ends": "2026-11-29",
+    "programme_url": "https://www.berlinerfestivalaltermusik.de/en/about-us/",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "early_music",
+    "approach": "Research next thematic focus and historically grounded repertoire; do not present modern pitch choice as historical fact."
+  },
+  {
+    "id": "berlin-kontakte",
+    "name": "KONTAKTE",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "mixed_program_review",
+    "website": "https://adk.de/en/studio-for-electroacoustic-music/kontakte-festival",
+    "evidence": "https://adk.de/en/studio-for-electroacoustic-music/kontakte-festival",
+    "profile_note": "Electroacoustic music and sound art, biennial; acoustic orchestra alone is not established fit.",
+    "year": 2025,
+    "starts": null,
+    "ends": null,
+    "programme_url": "https://adk.de/en/studio-for-electroacoustic-music/kontakte-festival",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "electroacoustic",
+    "approach": "Only pursue if there is a concrete electroacoustic collaboration involving the orchestra; otherwise low priority."
+  },
+  {
+    "id": "berlin-festtage",
+    "name": "Festtage Staatsoper Berlin",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "mixed_program_review",
+    "website": "https://www.staatsoper-berlin.de/en/programme/festtage-2027/",
+    "evidence": "https://www.staatsoper-berlin.de/en/programme/festtage-2027/",
+    "profile_note": "Curated opera and concert festival with institutional forces.",
+    "year": 2027,
+    "starts": null,
+    "ends": null,
+    "programme_url": "https://www.staatsoper-berlin.de/en/programme/festtage-2027/",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "opera_orchestral",
+    "approach": "Investigate co-production or specialist programme, not an ordinary guest recital; high entry barrier."
+  },
+  {
+    "id": "berlin-young-euro",
+    "name": "Young Euro Classic",
+    "country_code": "DE",
+    "locality": "Berlin",
+    "kind": "festival",
+    "artistic_fit": "classical_instrumental",
+    "website": "https://young-euro-classic.de/en",
+    "evidence": "https://young-euro-classic.de/en",
+    "profile_note": "International youth orchestra festival; age and ensemble eligibility are critical.",
+    "year": 2027,
+    "starts": null,
+    "ends": null,
+    "programme_url": "https://young-euro-classic.de/en",
+    "organization_id": null,
+    "observed_at": "2026-12-14",
+    "genre": "youth_orchestral",
+    "approach": "Verify eligibility first; do not submit professional orchestra as youth ensemble."
   }
 ]
