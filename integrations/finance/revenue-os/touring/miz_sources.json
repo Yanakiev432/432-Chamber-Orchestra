@@ -1,0 +1,158 @@
+{
+  "schema": "432-touring-source-catalog/1",
+  "sources": [
+    {
+      "id": "miz-institutions",
+      "title": "MIZ institution directory",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen",
+      "note": "11309 entries at observed snapshot; includes non-booking institutions",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-promoters",
+      "title": "MIZ concert and tour promoters",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/konzertveranstalter-und-tourneeveranstalter",
+      "note": "Tour and concert producers, not exhaustive",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-local",
+      "title": "MIZ local promoters",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/oertliche-veranstalter-im-musikbereich",
+      "note": "Regional execution and local audience",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-agencies",
+      "title": "MIZ agencies and promoters",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/kuenstlervermittler-und-konzertveranstalter",
+      "note": "433 entries at observed snapshot; genre filtering needed",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-venues",
+      "title": "MIZ music venues",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/musikspielstaetten",
+      "note": "Professional venues; church coverage not comprehensive",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-chamber",
+      "title": "MIZ chamber music festivals",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/musikfestivals-musikfestspiele-und-festwochen/kammermusik",
+      "note": "Curated festival selection",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-church-festivals",
+      "title": "MIZ church music festivals",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/musikfestivals-musikfestspiele-und-festwochen/kirchenmusik",
+      "note": "Curated festival selection",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-catholic",
+      "title": "MIZ Catholic music offices",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/aemter-und-referate-in-der-katholischen-kirche",
+      "note": "Diocesan office referrals",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-protestant",
+      "title": "MIZ Protestant music offices",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/aemter-und-referate-in-der-evangelischen-kirche",
+      "note": "Regional church music office referrals",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-central",
+      "title": "MIZ central church institutions",
+      "kind": "directory",
+      "url": "https://miz.org/de/musikleben/institutionen/zentrale-einrichtungen",
+      "note": "National church-music bodies",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-finance",
+      "title": "Music financing",
+      "kind": "market_analysis",
+      "url": "https://miz.org/de/beitraege/musikfinanzierung",
+      "note": "2026 analysis distinguishes public private nonprofit sectors",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-live",
+      "title": "Live Entertainment",
+      "kind": "market_analysis",
+      "url": "https://miz.org/de/beitraege/live-entertainment",
+      "note": "Tour promoter and local promoter contract model, costs and risk",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-church",
+      "title": "Music in the church (2026)",
+      "kind": "market_analysis",
+      "url": "https://miz.org/de/beitraege/musik-in-der-kirche-2026",
+      "note": "Current church music structures",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-sacred",
+      "title": "Sacred music in concert",
+      "kind": "market_analysis",
+      "url": "https://miz.org/en/articles/geistliche-musik-im-konzert-0",
+      "note": "2024 Protestant church music events ~55700, visits ~5.4m; not demand forecast",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-inquiry",
+      "title": "MIZ inquiry service",
+      "kind": "access_inquiry",
+      "url": "https://miz.org/de/anfragenservice",
+      "note": "Ask about licensed data access, eligible categories and regional contacts",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-legal",
+      "title": "MIZ imprint",
+      "kind": "rights_review",
+      "url": "https://miz.org/de/impressum",
+      "note": "No blanket permission for bulk replication established",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    },
+    {
+      "id": "miz-history",
+      "title": "MIZ institutional history",
+      "kind": "market_analysis",
+      "url": "https://miz.org/de/ueber-das-miz",
+      "note": "Music Almanac 1986–2007; digital continuation",
+      "observed_date": "2026-12-14",
+      "access_status": "link_reference_only"
+    }
+  ]
+}
