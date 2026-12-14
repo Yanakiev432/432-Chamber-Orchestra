@@ -13,8 +13,8 @@ const bg = lang === "bg";
   {items.map((item) => (
     <div class="min-w-0 border border-[#C7A76D]/25 bg-[#122B22] p-3 md:p-4">
       <h3 class="mb-3 font-serif text-lg text-[#F0E8D9]">{item.label}</h3>
-      <iframe title={item.label} class={item.service === "soundcloud" ? "h-[320px] w-full border-0" : "h-[140px] w-full border-0"} src={item.embedUrl} loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      {item.targetUrl && <p class="mt-3 text-sm"><a href={item.targetUrl} class="text-[#C7A76D] underline underline-offset-4" target="_blank" rel="noopener noreferrer">{bg ? "Отворете записа в Bandcamp" : "Open the recording on Bandcamp"}</a></p>}
+      {item.service !== "bandcamp" && <iframe title={item.label} class="h-[320px] w-full border-0" src={item.embedUrl} loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>}
+      {item.targetUrl && <p class="mt-3 text-sm"><a href={item.targetUrl} class="text-[#C7A76D] underline underline-offset-4" target="_blank" rel="noopener noreferrer">{item.service === "bandcamp" ? (bg ? "Слушайте и купете в Bandcamp" : "Listen & buy on Bandcamp") : (bg ? "Слушайте в SoundCloud" : "Listen on SoundCloud")}</a></p>}
     </div>
   ))}
 </div>
