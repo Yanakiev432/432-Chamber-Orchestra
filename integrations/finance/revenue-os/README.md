@@ -13,17 +13,19 @@ Stage 2: PostgreSQL 18 supported minor release (prefer existing host distro pack
 Stage 3: signed/validated ingestion and read-only interface; stale status visible; no automatic public financial numbers. Existing contact form retention rules untouched.
 ## AI policy
 CPU-only 4-core Fujitsu, 37 GiB RAM. Benchmark Qwen3.5:4b then 9b (Q4, small context, one request at a time); do not install giant models or require GPU. AI produces draft recommendations from structured aggregate evidence, never makes arithmetic authoritative, handles secrets, publishes offers, sends email or changes Patreon plan. Keep external documents untrusted; no tool calls from their content. Brevo free tier is sufficient initially; no extra paid tools.
-## Implementation gates
-F01 source inventory and public API campaign 332838 PASS; current count 51 last confirmed, not a permanent value.
-F02 worker 14/14 synthetic tests; config on Lenovo, Fujitsu live sync not yet activated. Prior credential-transfer block must be respected; use a user-authorized secure provisioning route, never chat or Git. Refresh only from one designated worker.
-F03 PostgreSQL package/permission check pending device approval; no installation yet.
-F04 aggregate normalizer and regression tests; stage and verify.
-F05 actual Patreon/Bandcamp CSV exports and separate bank verification; no invented receipts.
-F06 restricted DB migration, replay, stale data and restore QA.
-F07 daily worker and monitoring after live config and test; no cron before live PASS.
-F08 private Ivan OS read-only data contract, Brevo consent-aware bridge, no direct email changes.
-F09 AI benchmark and structured suggestions only; approval on all public/financial actions.
-F10 public snapshot approval gate, source timestamps, independent browser QA; no replatforming.
+## Implementation gates — retain the original F01–F12 order
+F01 Patreon API: campaign 332838 PASS; 51 members last confirmed, not a permanent value.
+F02 Patreon worker: 14/14 synthetic tests; installed on Fujitsu.
+F03 private provisioning: four keys format-valid and campaign verified on Lenovo, Fujitsu live sync not yet activated. Previous credential-transfer block must be respected. Use a user-authorized secure provisioning route; no chat or Git. Refresh only from one designated worker.
+F04 PostgreSQL: package/permission check pending device approval; no installation yet. Staging evidence schema in 001_evidence.sql; SQL not executed. Dedicated database, restricted roles, restore QA required.
+F05 daily worker: activate after live configuration/API and failure-path acceptance; no cron before live PASS.
+F06 financial model: observations adapter with regression tests; actual official CSV and bank settlement verification still required.
+F07 Bandcamp: pinned parser already staged, reuse it; obtain Revenue Summary and Payout Statement.
+F08 digital distribution: provider inventory, export provenance and settlement matching.
+F09 Ivan OS: private read-only finance interface, explicit freshness and evidence status; no parallel CRM.
+F10 AI Fundraiser: benchmark and structured suggestions only; Brevo consent-aware bridge, no autonomous sponsor outreach.
+F11 website integration: static CTAs already live; future dynamic aggregate snapshot requires owner-approved publication and browser QA.
+F12 reports: deterministic daily/weekly reports, health monitoring and monthly source-grade reconciliation; no automatic financial claims.
 ## Official references
 https://docs.patreon.com/
 https://support.patreon.com/hc/en-us/articles/11111747095181-Creator-fees-overview
