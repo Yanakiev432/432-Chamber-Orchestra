@@ -77,7 +77,7 @@ class Gateway:
         with sqlite3.connect(self.db,timeout=5,isolation_level=None) as c:
             c.execute("BEGIN IMMEDIATE")
             n,total=c.execute("SELECT COUNT(*),coalesce(sum(reserved),0) FROM reservations WHERE day=?",(day,)).fetchone()
-            recent=c.execute("SELECT count(*),coalesce(sum(reserved),0) FROM reservations WHERE stamp>?",(now-60,)).fetchone()
+            recent=c.execute("SELECT count(*),coalesce(sum(reserved),0) FROM reservations WHERE stamp>? AND model=?",(now-60,model)).fetchone()
             if n>=DAILY_REQUESTS or total+reserved>DAILY_RESERVED: raise Fault("LOCAL_DAILY_LIMIT")
             if recent[0]>=6 or recent[1]+reserved>7800: raise Fault("LOCAL_MINUTE_LIMIT")
             c.execute("INSERT INTO reservations VALUES(?,?,?,?)",(day,now,model,reserved))
