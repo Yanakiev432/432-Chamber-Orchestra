@@ -46,12 +46,17 @@ class RegistryTests(unittest.TestCase):
         d=json.loads(Path(__file__).with_name("seed.json").read_text());seed(self.c,d)
         s=stats(self.c)
         self.assertEqual(sum(s["artistic_fit"].values()),len(d["opportunities"]))
-        self.assertEqual(s["artistic_fit"]["classical_instrumental"],10)
+        self.assertEqual(s["artistic_fit"]["classical_instrumental"],19)
         self.assertEqual(s["artistic_fit"]["peer_model_only"],4)
     def test_distinct_admission_model(self):
         d=json.loads(Path(__file__).with_name("seed.json").read_text());seed(self.c,d)
         self.assertEqual(self.c.execute("SELECT artistic_fit,admission_model FROM artistic_profile WHERE opportunity_id='hahnenklee-research'").fetchone(),("classical_instrumental","voluntary_collection"))
         self.assertEqual(self.c.execute("SELECT artistic_fit,admission_model FROM artistic_profile WHERE opportunity_id='lippoldsberg-research'").fetchone(),("classical_instrumental","ticket_receipts"))
+    def test_baden_wuerttemberg_seed(self):
+        d=json.loads(Path(__file__).with_name("seed.json").read_text());seed(self.c,d)
+        self.assertEqual(self.c.execute("SELECT count(*) FROM organization WHERE id LIKE 'bw-%'").fetchone()[0],18)
+        self.assertEqual(self.c.execute("SELECT count(*) FROM organization WHERE id LIKE 'bw-office-%' AND role='municipal_referral'").fetchone()[0],6)
+        self.assertEqual(self.c.execute("SELECT count(*) FROM opportunity WHERE id LIKE 'bw-%' AND booking_status='confirmed'").fetchone()[0],0)
     def test_no_contact_guess(self):
         import_osm(self.c,json.dumps(sample()).encode(),"2026-12-14")
         self.assertIsNone(self.c.execute("SELECT municipality_ags FROM venue_candidate WHERE osm_id=1").fetchone()[0])
