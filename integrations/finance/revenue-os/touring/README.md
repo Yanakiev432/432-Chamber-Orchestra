@@ -55,3 +55,15 @@ Reproducible checkpoint:
 - 20/20 new European/international/GeoNames tests on Python 3.14; integrity_check ok, foreign_key_check 0 on QA and working databases.
 - Access original remains on IVAN-PC; original 83 venues, 100 agencies, 13 tour records not yet migrated. Do not copy private contacts into GitHub.
 - PostgreSQL/PostGIS not installed; native admin capability is restricted to package index refresh and specific NVMe operations, not general package installation. Current stage uses Python stdlib and SQLite, no paid dependency or new public port. Production database and authenticated UI remain separate gates.
+
+
+## Original Access recovery checkpoint — 2026-12-14
+
+- Source on IVAN-PC: EUROPE - Places and Churches.accdb, 282525696 bytes, SHA256 8303d7e6247be4c1cbee41815921f64366dcc68426338ae576dad6ca88e3a81a. Opened read-only with Microsoft ACE; source SHA verified unchanged before and after logical extraction.
+- Private logical export on IVAN-PC: RevenueOS-legacy-export-20261214/access-logical.json, 258328 bytes, SHA256 ffa8ed690e0d9503c6345238a9f66e46699541e192a1e1b3c17fda61d3bdcd03. No archive contents committed.
+- All 27 non-system user tables, 674 rows, 16 user-table relationship definitions, schema and provider object catalog. 229 binary references (268161606 bytes) with individual SHA256 and length; actual OLE objects remain in original ACCDB. Form/report definitions, query SQL, binary contents, and Access-specific complex objects are not fully exported.
+- Three Tour numeric cells fail CLR decimal conversion. Provider CStr fallback retained with explicit requires_review flag; not a verified exact numeric recovery and not used as money.
+- Importer legacy_access_import.py checks full archive hash, JSON uniqueness, table/row schemas, binary-reference metadata and relation schema. Private archival rows and their hashes retained. Projection: all 83 original venues (Bayern) and 100 agency records, historical only. City names joined by original OrtID. Original identifiers preserved; unknown capacity and current contact/booking status not inferred.
+- Synthetic tests 7/7 on Fujitsu; exact real archive imported on IVAN-PC to private QA SQLite, 27 tables/674 archived rows, 83 legacy venues, 100 legacy agencies, integrity ok, zero foreign key violations; no current organizations created. This does not certify all original Access business logic or embedded media.
+- Cross-host binary_read_chunk returned AccessDenied / Binary source changed before ranged read twice; binary_info matched the expected SHA. Empty destination upload cancelled. Do not circumvent the file-consistency guard. Real archive remains on IVAN-PC; Fujitsu has the tested importer only. Existing Fujitsu touring data remains unchanged by this step.
+- After the transport issue is resolved via the supported mechanism, verify the received archive SHA, take a fresh SQLite backup and test import on a copy before importing into working database. Do not publish historical contact data, use it for automatic marketing, or treat as verified current records.
