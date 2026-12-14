@@ -26,6 +26,7 @@ const navHref = (href: string) => href.startsWith("#") && !isHome ? `/${lang}/${
           {item.label}
         </a>
       ))}
+      <a class="text-xs font-semibold uppercase tracking-[0.06em] text-brand-accent transition hover:text-brand-primary focus-visible:text-brand-accent" href={navHref("#patreon")} aria-label={lang === "bg" ? "Членство в Patreon" : "Patreon membership"}>Patreon</a>
     </nav>
     <div class="flex items-center gap-3">
       <details class="relative z-[60] lg:hidden">
@@ -36,6 +37,7 @@ const navHref = (href: string) => href.startsWith("#") && !isHome ? `/${lang}/${
           {nav.map((item) => (
             <a class="px-3 py-2 text-sm font-medium leading-5 tracking-normal text-brand-text transition hover:bg-brand-bg hover:text-brand-primary" href={navHref(item.href)}>{item.label}</a>
           ))}
+          <a class="px-3 py-2 text-sm font-semibold text-brand-accent transition hover:bg-brand-bg" href={navHref("#patreon")} aria-label={lang === "bg" ? "Членство в Patreon" : "Patreon membership"}>Patreon</a>
         </nav>
       </details>
       <LanguageSwitch lang={lang} alternateLang={alternateLang} alternateHref={alternateHref} />
