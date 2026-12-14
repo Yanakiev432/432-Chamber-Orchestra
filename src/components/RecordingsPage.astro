@@ -20,7 +20,7 @@ const bg = lang === "bg";
     <a class="mt-7 inline-flex min-h-11 items-center border border-brand-primary bg-brand-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.06em] text-white hover:bg-brand-primaryHover" href={bandcampCatalogueUrl} target="_blank" rel="noopener noreferrer">
       {bg ? "Вижте целия каталог в Bandcamp" : "Open full Bandcamp catalogue"}
     </a>
-    <a class="ml-0 mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-primary hover:text-brand-accent sm:ml-5" href="https://www.patreon.com/432chamberorchestra" aria-label={bg ? "Камерен оркестър 432 в Patreon" : "432 Chamber Orchestra on Patreon"}><img src="/brand/patreon-mark-white.svg" width="20" height="22" alt="" aria-hidden="true" class="shrink-0" decoding="async" /><span>Patreon</span></a>
+    <PatreonMembership lang={lang} />
     <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
       {bandcampCatalog.map((release) => (
         <article id={release.id === "quartet-original" ? "quartet-part-i" : undefined} class="flex min-h-full flex-col justify-between border border-brand-border bg-brand-surface p-6">
@@ -42,4 +42,3 @@ const bg = lang === "bg";
     </div>
   </div>
 </section>
-<PatreonMembership lang={lang} />

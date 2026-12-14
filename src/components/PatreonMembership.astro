@@ -1,14 +1,6 @@
 ---
 import type { Language } from "../content/siteContent";
+import { patreonInvitation } from "../content/patreonInvitation";
 const { lang } = Astro.props as { lang: Language };
-const bg = lang === "bg";
 ---
-<section id="patreon" class="scroll-mt-24 border-b border-brand-border bg-brand-bg py-8 md:py-12" aria-labelledby="patreon-heading">
-  <div class="container flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-    <div>
-      <h2 id="patreon-heading" class="font-serif text-2xl leading-tight text-brand-primary md:text-3xl">{bg ? "Подкрепете оркестъра" : "Support the orchestra"}</h2>
-      <p class="mt-2 text-sm text-brand-muted">{bg ? "Безплатно или платено членство" : "Free or paid membership"}</p>
-    </div>
-    <a class="inline-flex min-h-11 items-center justify-center gap-3 border border-brand-accent bg-brand-accent px-6 py-3 text-[#091F19] font-semibold transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent" href="https://www.patreon.com/432chamberorchestra" aria-label={bg ? "Камерен оркестър 432 в Patreon" : "432 Chamber Orchestra on Patreon"}><img src="/brand/patreon-mark-black.svg" width="26" height="29" alt="" aria-hidden="true" class="shrink-0" decoding="async" /><span>Patreon</span><span aria-hidden="true" class="ml-3">↗</span></a>
-  </div>
-</section>
+<Fragment set:html={patreonInvitation(lang, "body")} />

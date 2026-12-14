@@ -62,7 +62,9 @@ function scan(dir) {
     else if (entry.name === "index.html") {
       htmlPages++;
       const html = readFileSync(file, "utf8");
-      const visible = html
+      // Explicitly owner-approved CTA only; retain the editorial ban on first person elsewhere.
+      const inviteScoped = html.replace(/<a\b[^>]*href="https:\/\/www\.patreon\.com\/432chamberorchestra"[^>]*>[\s\S]*?<\/a>/g, (anchor) => anchor.replace(/(<span(?: class="patreon-invite__title")?>)(Присъединете се към нас в Patreon|Join us on Patreon)(<\/span>)/g, "$1Patreon$3"));
+      const visible = inviteScoped
         .replace(/<(?:script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/(?:script|style|svg|noscript)>/gi, " ")
         .replace(/<!--([\s\S]*?)-->/g, " ")
         .replace(/<[^>]+>/g, " ")
