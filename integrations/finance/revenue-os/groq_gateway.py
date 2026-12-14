@@ -13,7 +13,7 @@ DEFAULT_MODEL = "openai/gpt-oss-120b"
 ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 EFFORTS = {"low", "medium", "high"}
 MAX_PROMPT = 6000
-MAX_COMPLETION = 2048
+COMPLETION_BUDGET = {"low":2048,"medium":4096,"high":6144}
 DAILY_REQUESTS = 60
 DAILY_RESERVED = 120000
 SYSTEM = """You are the advisory assistant for 432 Revenue OS, Chamber Orchestra 432 and Foundation 432 Hz.
@@ -67,11 +67,14 @@ class Gateway:
             c.execute("CREATE TABLE IF NOT EXISTS reservations(day TEXT NOT NULL, stamp REAL NOT NULL, model TEXT NOT NULL, reserved INTEGER NOT NULL)")
         os.chmod(self.db,0o600)
     def ready(self):
-        try: read_key(self.config);return (self.state/"free-tier-confirmed").is_file()
+        try:
+            read_key(self.config)
+            flag=self.state/"free-tier-confirmed";private_file(flag)
+            return flag.read_text(encoding="utf-8")=="owner-confirmed\n"
         except (Fault,OSError,UnicodeError):return False
-    def reserve(self,model,prompt):
+    def reserve(self,model,prompt,effort):
         # Conservative UTF-8 byte upper-bound estimate for input, plus full completion cap.
-        reserved=len((SYSTEM+prompt).encode("utf-8"))+MAX_COMPLETION+512
+        reserved=len((SYSTEM+prompt).encode("utf-8"))+COMPLETION_BUDGET[effort]+512
         if reserved>7800: raise Fault("REQUEST_BUDGET_EXCEEDED")
         now=time.time(); day=dt.datetime.now(dt.timezone.utc).date().isoformat()
         with sqlite3.connect(self.db,timeout=5,isolation_level=None) as c:
@@ -107,13 +110,14 @@ class Gateway:
             for model in models:
                 start=time.monotonic()
                 try:
-                    self.reserve(model,prompt)
+                    self.reserve(model,prompt,effort)
                     payload={"model":model,"messages":[{"role":"system","content":SYSTEM},{"role":"user","content":prompt}],
-                             "reasoning_effort":effort,"max_completion_tokens":MAX_COMPLETION}
+                             "reasoning_effort":("none" if model.startswith("qwen/") and effort=="low" else effort),"max_completion_tokens":COMPLETION_BUDGET[effort]}
                     data=self.transport(key,payload)
                     choice=data["choices"][0]
                     answer=choice["message"].get("content")
-                    if not isinstance(answer,str) or not answer.strip(): raise Fault("EMPTY_ANSWER")
+                    if not isinstance(answer,str) or not answer.strip():
+                        raise Fault("REASONING_BUDGET_EXHAUSTED" if choice.get("finish_reason")=="length" else "EMPTY_ANSWER")
                     if data.get("model")!=model: raise Fault("MODEL_MISMATCH")
                     results.append({"model":model,"label":MODELS[model],"status":"ok","answer":answer,
                                     "complete":choice.get("finish_reason")=="stop","elapsed_ms":round((time.monotonic()-start)*1000),
