@@ -15,6 +15,10 @@ def init(c,rows):
             c.execute("""INSERT INTO itbs_festival(id,name,country_code,locality,kind,artistic_fit,organization_id,website,source_id,profile_note)
             VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,source_id=excluded.source_id,profile_note=excluded.profile_note,organization_id=coalesce(excluded.organization_id,itbs_festival.organization_id)""",
             (r["id"],r["name"],r["country_code"],r["locality"],r["kind"],r["artistic_fit"],org,r["website"],sid,r["profile_note"]))
+            if r.get("genre"):
+                c.execute("INSERT INTO itbs_festival_genre VALUES(?,?,?) ON CONFLICT(festival_id,genre) DO UPDATE SET source_id=excluded.source_id",(r["id"],r["genre"],sid))
+            if r.get("artistic_director") or r.get("booking_channel"):
+                c.execute("UPDATE itbs_festival SET artistic_director=coalesce(?,artistic_director),booking_channel=coalesce(?,booking_channel) WHERE id=?",(r.get("artistic_director"),r.get("booking_channel"),r["id"]))
             if r["year"]:
                 eid=str(r["year"])
                 c.execute("""INSERT INTO itbs_festival_edition(festival_id,edition_key,year,starts,ends,programme_url,source_id) VALUES(?,?,?,?,?,?,?)
