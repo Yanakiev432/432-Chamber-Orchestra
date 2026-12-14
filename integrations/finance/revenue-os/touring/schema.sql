@@ -43,3 +43,13 @@ CREATE TABLE IF NOT EXISTS venue_organization (
 );
 CREATE INDEX IF NOT EXISTS venue_location ON venue_candidate(locality_label,postal_code);
 CREATE INDEX IF NOT EXISTS venue_category ON venue_candidate(category,denomination);
+
+-- Separate research classification from confirmed contractual or GEMA status.
+CREATE TABLE IF NOT EXISTS artistic_profile (
+ opportunity_id TEXT PRIMARY KEY REFERENCES opportunity(id),
+ artistic_fit TEXT NOT NULL CHECK(artistic_fit IN ('classical_instrumental','sacred_program_review','peer_model_only','unverified')),
+ admission_model TEXT NOT NULL CHECK(admission_model IN ('unknown','ticket_receipts','voluntary_collection','free_admission_unknown_funding')),
+ evidence_url TEXT NOT NULL,
+ observed_date TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS artistic_fit_idx ON artistic_profile(artistic_fit);
