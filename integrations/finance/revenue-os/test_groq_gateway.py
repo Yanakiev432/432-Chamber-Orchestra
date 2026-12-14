@@ -54,7 +54,8 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(other.usage()["requests_today"],1)
     def test_quota_limit(self):
         import sqlite3,datetime as dt
-        with sqlite3.connect(self.g.db) as c:
+        from contextlib import closing
+        with closing(sqlite3.connect(self.g.db)) as c, c:
             c.executemany("INSERT INTO reservations VALUES(?,?,?,?)",[(dt.datetime.now(dt.timezone.utc).date().isoformat(),0,DEFAULT_MODEL,1)]*60)
         r=self.g.run("test",[DEFAULT_MODEL])
         self.assertEqual(r["results"][0]["error"],"LOCAL_DAILY_LIMIT")
