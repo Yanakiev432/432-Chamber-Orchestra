@@ -40,3 +40,11 @@ CREATE TABLE IF NOT EXISTS itbs_festival_genre (
  source_id TEXT NOT NULL REFERENCES etbs_source(id),
  PRIMARY KEY(festival_id,genre)
 );
+
+CREATE TABLE IF NOT EXISTS itbs_festival_approach (
+ festival_id TEXT PRIMARY KEY REFERENCES itbs_festival(id),
+ research_hypothesis TEXT NOT NULL,
+ source_id TEXT NOT NULL REFERENCES etbs_source(id),
+ state TEXT NOT NULL DEFAULT 'draft' CHECK(state IN ('draft','reviewed','approved')),
+ owner_notes TEXT
+);
