@@ -41,7 +41,7 @@ def check_private(p):
     s=p.lstat()
     if not stat.S_ISREG(s.st_mode) or s.st_uid!=os.getuid() or s.st_mode&0o077:
         raise Fault("UNSAFE_CONFIG_MODE")
-def load(p):
+def load(p, require_refresh=True):
     check_private(p)
     vals={}
     for line in p.read_text(encoding="utf-8-sig").splitlines():
@@ -51,7 +51,8 @@ def load(p):
         val=val.strip().strip('"').strip("'")
         if not re.fullmatch(r"[A-Za-z0-9._~+/-]+={0,2}",val): raise Fault("CONFIG_VALUE")
         vals[key]=val
-    if set(vals)!=set(KEYS): raise Fault("CONFIG_INCOMPLETE")
+    required=set(KEYS) if require_refresh else {KEYS[0],KEYS[2]}
+    if not required.issubset(vals): raise Fault("CONFIG_INCOMPLETE")
     return vals
 def atomic(p, text):
     fd,tmp=tempfile.mkstemp(prefix=".tmp-",dir=p.parent)
@@ -102,7 +103,7 @@ def run(config,state,allow_refresh=False,call=api):
     with (state/"sync.lock").open("a") as lock:
         try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise Fault("LOCKED") from None
-        vals=load(config)
+        vals=load(config,require_refresh=allow_refresh)
         try: data=call("v2/campaigns",token=vals[KEYS[2]])
         except HttpFault as ex:
             if ex.status!=401 or not allow_refresh: raise
