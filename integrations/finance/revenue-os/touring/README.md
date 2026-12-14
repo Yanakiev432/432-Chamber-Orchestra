@@ -67,3 +67,20 @@ Reproducible checkpoint:
 - Synthetic tests 7/7 on Fujitsu; exact real archive imported on IVAN-PC to private QA SQLite, 27 tables/674 archived rows, 83 legacy venues, 100 legacy agencies, integrity ok, zero foreign key violations; no current organizations created. This does not certify all original Access business logic or embedded media.
 - Cross-host binary_read_chunk returned AccessDenied / Binary source changed before ranged read twice; binary_info matched the expected SHA. Empty destination upload cancelled. Do not circumvent the file-consistency guard. Real archive remains on IVAN-PC; Fujitsu has the tested importer only. Existing Fujitsu touring data remains unchanged by this step.
 - After the transport issue is resolved via the supported mechanism, verify the received archive SHA, take a fresh SQLite backup and test import on a copy before importing into working database. Do not publish historical contact data, use it for automatic marketing, or treat as verified current records.
+
+
+## Festival and concert-series register — 2026-12-14
+
+Additive tables: itbs_festival, itbs_festival_edition, itbs_festival_offer, itbs_festival_venue. Distinguish recurring festival identity from annual editions, year-round series, venue relationships and actual artist offers. Record repertoire fit, artistic director, booking channel, invitation/open-call/direct-proposal model, independently evidenced application deadlines, fee and currency. No deadline inferred from ticket-sale dates, no confirmed booking without agreement evidence.
+
+Initial 12 research profiles (11 festivals, 1 concert series), 11 documented editions, zero verified application deadlines or contracted offers. Mosel Musikfestival and Bregenzer Festspiele are independently documented; the owner's recollection of 2011 participation and regional donation concerts is historical context, not proof of official festival participation. Do not equate independent village organizers with Bregenzer Festspiele. Haigstkirche series links to existing organizer bw-haigst; no duplicate organization.
+
+Primary discovery sources:
+- MIZ chamber music festivals: https://miz.org/de/musikleben/institutionen/musikfestivals-musikfestspiele-und-festwochen/kammermusik
+- MIZ church music festivals: https://miz.org/de/musikleben/institutionen/musikfestivals-musikfestspiele-und-festwochen/kirchenmusik
+- EFA FestivalFinder: https://www.festivalfinder.eu/
+- EFA members: https://www.european-festivals.eu/members/
+- mica Austria Vorarlberg festivals: https://www.musicaustria.at/bundeslaender/vorarlberg/festivals/
+Use individual public official programme references; no bulk extraction without rights review. Prioritize smaller distributed festivals and local series with evidence of compatible instrumental repertoire; no assumption that prestigious festivals accept unsolicited artists.
+
+Fujitsu: 6/6 synthetic tests, successful migration on QA copy and working SQLite after verified backup state/touring-before-festivals-20261214.sqlite3. Verified 12 profiles, 11 editions, preserved 37 organizations, 28,561 geographic rows and 134 market profiles, integrity ok, zero FK violations. No outreach sent, no costs committed. Full festival coverage, programmer contacts, deadlines and UI remain incomplete. Original Access archive transfer remains blocked; no bypass.
