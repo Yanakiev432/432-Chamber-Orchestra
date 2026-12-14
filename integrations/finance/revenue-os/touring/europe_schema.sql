@@ -99,3 +99,30 @@ CREATE VIEW IF NOT EXISTS etbs_cash_by_currency AS
  FROM etbs_cash_item GROUP BY tour_id,currency,state,direction;
 CREATE INDEX IF NOT EXISTS etbs_geo_parent_idx ON etbs_geo_unit(parent_id);
 CREATE INDEX IF NOT EXISTS etbs_venue_country_idx ON etbs_venue(country_code,geo_unit_id);
+
+CREATE TRIGGER IF NOT EXISTS etbs_geo_cycle_insert BEFORE INSERT ON etbs_geo_unit
+WHEN NEW.parent_id IS NOT NULL
+BEGIN
+ SELECT RAISE(ABORT,'geo cycle') WHERE EXISTS(
+ WITH RECURSIVE ancestors(id) AS (
+ SELECT NEW.parent_id UNION SELECT g.parent_id FROM etbs_geo_unit g JOIN ancestors a ON g.id=a.id WHERE g.parent_id IS NOT NULL
+ ) SELECT 1 FROM ancestors WHERE id=NEW.id);
+END;
+CREATE TRIGGER IF NOT EXISTS etbs_geo_cycle_update BEFORE UPDATE OF parent_id ON etbs_geo_unit
+WHEN NEW.parent_id IS NOT NULL
+BEGIN
+ SELECT RAISE(ABORT,'geo cycle') WHERE EXISTS(
+ WITH RECURSIVE ancestors(id) AS (
+ SELECT NEW.parent_id UNION SELECT g.parent_id FROM etbs_geo_unit g JOIN ancestors a ON g.id=a.id WHERE g.parent_id IS NOT NULL
+ ) SELECT 1 FROM ancestors WHERE id=NEW.id);
+END;
+CREATE TRIGGER IF NOT EXISTS etbs_venue_geo_insert BEFORE INSERT ON etbs_venue
+WHEN NEW.geo_unit_id IS NOT NULL
+BEGIN
+ SELECT RAISE(ABORT,'venue country mismatch') WHERE NOT EXISTS(SELECT 1 FROM etbs_geo_unit WHERE id=NEW.geo_unit_id AND country_code=NEW.country_code);
+END;
+CREATE TRIGGER IF NOT EXISTS etbs_venue_geo_update BEFORE UPDATE OF geo_unit_id,country_code ON etbs_venue
+WHEN NEW.geo_unit_id IS NOT NULL
+BEGIN
+ SELECT RAISE(ABORT,'venue country mismatch') WHERE NOT EXISTS(SELECT 1 FROM etbs_geo_unit WHERE id=NEW.geo_unit_id AND country_code=NEW.country_code);
+END;
