@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse, datetime as dt, getpass, json, os, re, secrets, sqlite3, stat, threading, time
 from pathlib import Path
+from contextlib import closing
 from urllib import request, error
 
 MODELS = {
@@ -63,7 +64,7 @@ class Gateway:
         self.lock=threading.Lock()
         self.db=self.state/"quota.sqlite3"
         if self.db.exists(): private_file(self.db)
-        with sqlite3.connect(self.db) as c:
+        with closing(sqlite3.connect(self.db)) as c, c:
             c.execute("CREATE TABLE IF NOT EXISTS reservations(day TEXT NOT NULL, stamp REAL NOT NULL, model TEXT NOT NULL, reserved INTEGER NOT NULL)")
         os.chmod(self.db,0o600)
     def ready(self):
@@ -77,7 +78,7 @@ class Gateway:
         reserved=len((SYSTEM+prompt).encode("utf-8"))+COMPLETION_BUDGET[effort]+512
         if reserved>7800: raise Fault("REQUEST_BUDGET_EXCEEDED")
         now=time.time(); day=dt.datetime.now(dt.timezone.utc).date().isoformat()
-        with sqlite3.connect(self.db,timeout=5,isolation_level=None) as c:
+        with closing(sqlite3.connect(self.db,timeout=5,isolation_level=None)) as c:
             c.execute("BEGIN IMMEDIATE")
             n,total=c.execute("SELECT COUNT(*),coalesce(sum(reserved),0) FROM reservations WHERE day=?",(day,)).fetchone()
             recent=c.execute("SELECT count(*),coalesce(sum(reserved),0) FROM reservations WHERE stamp>? AND model=?",(now-60,model)).fetchone()
@@ -87,7 +88,7 @@ class Gateway:
             c.commit()
     def usage(self):
         day=dt.datetime.now(dt.timezone.utc).date().isoformat()
-        with sqlite3.connect(self.db) as c:
+        with closing(sqlite3.connect(self.db)) as c:
             n,total=c.execute("SELECT count(*),coalesce(sum(reserved),0) FROM reservations WHERE day=?",(day,)).fetchone()
         return {"requests_today":n,"request_limit":DAILY_REQUESTS,"reserved_tokens_today":total,"reservation_limit":DAILY_RESERVED}
     @staticmethod
