@@ -1,0 +1,23 @@
+# Touring & Booking — MIZ-first source strategy
+
+Standalone module of 432 Revenue OS on Fujitsu; no Ivan OS changes.
+
+- MIZ is the primary institutional reference. Store original URL, category, observation date, independently researched contact channel and factual qualification. Do not copy entire protected directory or personal contact lists. No bulk MIZ extractor until approved access and rights are established; use official enquiry service info@miz.org. Data from official organizers remains independently verified. Public listings are not consent for marketing.
+- Administrative hierarchy: country, Bundesland, Regierungsbezirk where applicable, Kreis/kreisfreie Stadt, Gemeinde (AGS), locality/Ortsteil. Church hierarchy (Landeskirche/Bistum, district, parish, venue) is separate. OSM venue candidates are geographic discovery, not booking leads. Keep ODbL attribution and licensing boundaries.
+- Separate physical venue, legal/operator entity, local promoter, tour producer, artistic agent, contact channel, program fit, dated evidence and commercial offer. One institution may have multiple roles. Never count listings as confirmed bookings.
+- Deal models: fixed guest fee; minimum guarantee + box-office share; split of net receipts with explicit allowable deductions; organizer-funded free concert; voluntary collection (Spende/Kollekte, no compulsory price); artist-led admission with venue rental; merchandise separately. Capture contract responsibility for GEMA, tax, insurance, local promotion, ticketing, accommodation and transport. No guaranteed audiences inferred.
+- Prioritize compact string ensemble pilot and regional local promoters with recurring concert series; build 20–30 verified qualified leads first, then 5–8 possible dates on a route. No nonrefundable commitments based on hypothetical attendance. Compare actual routes and costs before booking.
+- Use 2012–2013 touring experience as historical context, not a current fee benchmark. No dependence on state grant applications. A buyer may use its own mixed funding, but 432 offers a paid concert service.
+- Access: MIZ inquiry draft to ask for licensed machine-readable data, database terms, local concert associations and church music offices. No message sent in this task.
+- Stage SQLite pilot only; later integrate PostgreSQL/PostGIS and authenticated Revenue OS UI. No automatic outreach, no payment or booking.
+
+Sources: miz_sources.json. The direct-source seed is separate from the MIZ catalog and must be rechecked before outreach. The OSM bounding box is not Munich administrative boundary. Object counts are not unique churches or qualified opportunities.
+
+## Reproduce
+```bash
+python3 -m unittest -v test_registry
+python3 registry.py --db ./state/touring.sqlite3 --seed
+python3 registry.py --db ./state/touring.sqlite3 --fetch-pilot
+```
+
+The public Overpass pilot is a single bounded request, no retries or mirror rotation. National extraction should use regional open extracts, with documented license and boundary provenance. If the public service refuses, stop and retain the independent seed.
