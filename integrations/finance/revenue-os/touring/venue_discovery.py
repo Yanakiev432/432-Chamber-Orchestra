@@ -62,7 +62,7 @@ def normalized(name):
     s=" ".join(unicodedata.normalize("NFKC",name).casefold().split())
     return s or None
 
-def geometry(blob):
+def geometry(blob,bounds=(12,51,15,54)):
     """Strict 2D standard GeoPackage geometry, CRS84 source verified separately."""
     if not isinstance(blob,bytes) or not 8<len(blob)<=4_000_000 or blob[:3]!=b"GP\x00":raise ValueError("GPKG_HEADER")
     flag=blob[3];env=(flag>>1)&7
@@ -82,7 +82,7 @@ def geometry(blob):
         return n
     def point(endian):
         x,y=read("dd",endian)
-        if not (math.isfinite(x) and math.isfinite(y) and 12<x<15 and 51<y<54):raise ValueError("WKB_COORDINATES")
+        if not (math.isfinite(x) and math.isfinite(y) and bounds[0]<x<bounds[2] and bounds[1]<y<bounds[3]):raise ValueError("WKB_COORDINATES")
         return x,y
     def parse(depth=0):
         if depth>1:raise ValueError("WKB_DEPTH")
@@ -149,8 +149,8 @@ def interior(polys):
                 if poly_position(p,poly)==1 and (best is None or b-a>best[0]):best=(b-a,p)
     if best is None:raise ValueError("NO_INTERIOR_POINT")
     return best[1]
-def representative(blob,expected):
-    typ,val=geometry(blob)
+def representative(blob,expected,bounds=(12,51,15,54)):
+    typ,val=geometry(blob,bounds)
     if expected=="POINT" and typ==1:return val,"source_point"
     if expected=="MULTIPOLYGON" and typ==6:return interior(val),"interior_scanline"
     raise ValueError("LAYER_GEOMETRY_MISMATCH")
@@ -183,7 +183,7 @@ def assign(p,boundaries):
     if len(matches)==1 and not border:return (*matches[0],"within_one_district")
     return None,None,"ambiguous" if matches or border else "outside_or_boundary"
 
-def extract(gpkg,boundaries):
+def extract(gpkg,boundaries,bounds=(12,51,15,54)):
     rows=[]
     with closing(readonly(gpkg)) as c:
         srs=c.execute("SELECT srs_name,definition FROM gpkg_spatial_ref_sys WHERE srs_id=100000").fetchone()
@@ -195,7 +195,7 @@ def extract(gpkg,boundaries):
             params=() if kind=="worship" else POI_CLASSES
             for fid,osm_id,fclass,name,blob in c.execute("SELECT fid,osm_id,fclass,name,geom FROM "+layer+" WHERE "+where+" ORDER BY fid",params):
                 if type(fid) is not int or fid<1 or not isinstance(osm_id,str) or not re.fullmatch(r"-?[0-9]+",osm_id) or (name is not None and not isinstance(name,str)):raise ValueError("SOURCE_ROW")
-                p,method=representative(blob,geomtype)
+                p,method=representative(blob,geomtype,bounds)
                 code,district,state=assign(p,boundaries)
                 rows.append((layer,fid,osm_id,fclass,name,normalized(name),"christian_worship" if kind=="worship" else fclass,p[0],p[1],method,code,district,state))
     if not rows:raise ValueError("EMPTY_EXTRACT")
@@ -217,9 +217,10 @@ def duplicate_pairs(rows):
                 d=distance(a[7:9],b[7:9])
                 if d<=50:yield (a[0],a[1],b[0],b[1],d,"same_normalized_name_within_50m")
 
-def load(c,rows,*,url,archive_sha,gpkg_sha,as_of,snapshot,now):
+def load(c,rows,*,url,archive_sha,gpkg_sha,as_of,snapshot,now,region='berlin'):
     if not all(HEX.fullmatch(v) for v in (archive_sha,gpkg_sha,snapshot)):raise ValueError("BAD_HASH")
-    sid="geofabrik-berlin:"+archive_sha+":"+snapshot
+    if not re.fullmatch(r"[a-z0-9-]{1,60}",region):raise ValueError("BAD_REGION")
+    sid="geofabrik-"+region+":"+archive_sha+":"+snapshot
     c.executescript(DDL)
     with c:
         if c.execute("SELECT 1 FROM discovery_source WHERE id=?",(sid,)).fetchone():raise ValueError("SNAPSHOT_EXISTS")
