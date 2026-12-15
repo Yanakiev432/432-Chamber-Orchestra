@@ -56,3 +56,27 @@ Live source requests are deliberately bounded; new snapshots may change counts. 
 | GFI-09 production acceptance | OPEN; no paid registrations, no outgoing mail, no public exposure |
 
 Full project completion requires the open gates; not certified production-ready. No Ivan OS, BRAIN, Patreon, finance or website changes.
+
+
+## GFI v0.2 source expansion checkpoint — 2026-12-15
+
+- GFI-02A: complete bounded GLEIF legal-address country BG snapshot, publication 2026-12-15T08:00:00Z, 32 pages, 6,356 original rows, 6,309 projected (47 sole proprietors excluded). Exact page and authority hashes; pagination, snapshot consistency, and duplicate identity checks. Before-import SQLite backup retained privately. Batch id 4e9b99de8cac7519e4c192c9c7bdabbecbf939379247612411fe799e0bf65e4b. Verified RA000065 against the live GLEIF registration authority endpoint. 518 existing EIK matched: 517 one-to-one candidates, one EIK with two conflicting LEIs. No verified identity link or automatic legal entity merge. Legal address is not proof of BG incorporation or active registration.
+- GFI-02B: official IRS EO BMF publication date 2026-12-08; DC, NY and international filing region XX files. 142,712 original rows; 10,282 distinct selected EINs (7,786 grantmaker, 317 arts fundraising, 2,179 music partner discovery). Selection by 501(c)(3) and defined NTEE code classes, not current tax status certification, funding history, eligibility, or willingness to fund 432. Raw amount and period fields are unverified observations. No trustee/contact/street-address fields in the projection. No bulk export to Git.
+- GFI-02C: 23 of the original priority 50 EIKs matched non-conflicting LEIs; 74 of Top 250. GLEIF Level 2 direct/ultimate: 46 responses, 6 reported relationship records (4 active and published), 40 reporting exceptions, 4 distinct parent LEIs with separately retrieved profiles. Reporting exceptions do not establish lack of a parent. Accounting consolidation is not a comprehensive ownership model. No parent profile or identity match means a qualified prospect.
+- Final local staging: 36,944 identifiers (20,283 EIK, 6,379 LEI, 10,282 EIN), 97 source snapshots, 519 crosswalk candidates, 46 relationship observations. These are counts of identifiers, not deduplicated legal entities. 12 original donor signals, 5 programme records, zero qualified opportunities and zero verified funding evidence retained. All four original owner CSV files unchanged. SQLite integrity OK and no foreign-key violations.
+- 54 Python tests PASS, full BG and relationship replay PASS using private raw manifests with matching hashes, no repeat network needed. New additive postgres_002_sources.sql applied after postgres.sql; actual-data PostgreSQL 18.4 isolated migration, restore and role permissions: 32/32 checks PASS. No production service touched. PostgreSQL scratch cluster removed. Original qa-20261215.json retained, new sanitized qa-20261215-v02.json added.
+- Sources: https://api.gleif.org/api/v1/registration-authorities/RA000065 ; https://www.gleif.org/en/lei-data/access-and-use-lei-data/level-2-data-who-owns-whom ; https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf ; https://www.irs.gov/instructions/i1023 (Appendix D, NTEE).
+- CompanyBook documented current API endpoints and authentication: https://companybook.bg/docs/company?lang=en and https://companybook.bg/docs/financials?lang=en . API key not provisioned for this module. Free financial years currently 2023 and earlier; 2024/2025 require paid access per December 2026 docs. No attempt to bypass restrictions or paid access. Current BG financial facts remain open; prioritize direct official financial statements where access and use are permitted.
+- National expansion beyond the initial IRS regions and BG LEI subset, current finance review, funding history and actual eligibility, BRAIN registration/dispatch, Brevo, live Fujitsu deployment remain open. No outgoing communication or application submission.
+
+### v0.2 reproduction (local QA)
+
+Run the v0.1 original-file imports if the base DB is not present. Then:
+```powershell
+python -m unittest -v
+python gleif_bg.py --db state/gfi.sqlite3 --fetch
+python gleif_relationships.py --db state/gfi.sqlite3 --manifest state/raw/bg-batch-<batch-hash>.json --limit 50
+python irs_bmf.py --db state/gfi.sqlite3 --region dc --region xx --region ny
+python qa_postgres.py
+```
+For the recorded frozen source checkpoint use gleif_bg.py --replay with the saved manifest instead of --fetch. The relationship command reuses its private manifest if present. IRS live download is versioned by source SHA; exact recorded bytes remain private under state/raw and can be ingested with irs_bmf.ingest. The v0.2 QA requires all new projection tables. Source freshness, licensing/privacy review and authorization gates remain separate from staging success.

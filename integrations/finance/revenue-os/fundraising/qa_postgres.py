@@ -4,7 +4,7 @@ from pathlib import Path
 from contextlib import closing
 ROOT=Path(__file__).resolve().parent
 BIN=Path(r'C:\Program Files\PostgreSQL\18\bin')
-TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity')
+TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship')
 NULL='__432_GFI_NULL_9db02b9a__'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run():
@@ -42,9 +42,9 @@ def run():
         sql('qa_bootstrap','postgres','CREATE DATABASE qa_gfi OWNER qa_owner;')
         sql('qa_bootstrap','postgres','REVOKE ALL ON DATABASE qa_gfi FROM PUBLIC; GRANT CONNECT ON DATABASE qa_gfi TO qa_reader;')
         check('owner_not_superuser',sql('qa_owner','qa_gfi','SELECT NOT rolsuper FROM pg_roles WHERE rolname=current_user;')=='t')
-        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')
+        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_002_sources.sql').read_text(encoding='utf-8')
         sql('qa_owner','qa_gfi',schema);sql('qa_owner','qa_gfi',schema)
-        check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='12')
+        check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='17')
         counts={};copy_cmds=['BEGIN;']
         with closing(sqlite3.connect(source.resolve().as_uri()+'?mode=ro',uri=True)) as c:
             c.execute('PRAGMA query_only=ON')
@@ -67,12 +67,16 @@ def run():
         for table,count in counts.items():check('count_'+table,sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.'+table+';')==str(count))
         md5sql="SELECT md5(string_agg(jurisdiction||'|'||scheme||'|'||identifier,E'\\n' ORDER BY jurisdiction,scheme,identifier)) FROM gfi_432.entity;"
         check('identity_set_exact',sql('qa_owner','qa_gfi',md5sql)==expect)
+        check('crosswalk_not_verified',sql('qa_owner','qa_gfi',"SELECT count(*) FROM gfi_432.identity_link WHERE review_state='verified';")=='0')
+        check('parent_source_coverage',sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.gleif_relationship r LEFT JOIN gfi_432.snapshot s ON s.id=r.snapshot_id WHERE s.id IS NULL;')=='0')
         check('no_qualified_without_eligibility',sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.opportunity SELECT 'bad',jurisdiction,scheme,identifier,'grant','https://example.org',now(),NULL,NULL,NULL,'unknown','qualified' FROM gfi_432.entity LIMIT 1;",True))
         sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.funding_evidence SELECT 'qa-evidence',jurisdiction,scheme,identifier,'https://example.org',now(),'financial','synthetic QA','verified' FROM gfi_432.entity LIMIT 1;")
         check('missing_period_rejected',sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue',NULL,'EUR',1);",True))
         sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue','2025-12-31','EUR',1); DELETE FROM gfi_432.financial_fact WHERE evidence_id='qa-evidence'; DELETE FROM gfi_432.funding_evidence WHERE id='qa-evidence';")
-        sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot TO qa_reader;')
+        sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot,gfi_432.discovery_snapshot TO qa_reader;')
         view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')
+        discovery_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')
+        check('reader_discovery_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')==discovery_view)
         check('reader_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')==view)
         check('reader_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.entity LIMIT 1;',True))
         check('reader_write_denied',sql('qa_reader','qa_gfi','DELETE FROM gfi_432.entity;',True))
@@ -81,8 +85,9 @@ def run():
         cli('pg_restore',[*dbargs('qa_owner','qa_restore'),'--exit-on-error','--no-owner',backup],user='qa_owner')
         check('restore_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.research_snapshot;')==view)
         check('restore_identity_set',sql('qa_owner','qa_restore',md5sql)==expect)
+        check('restore_discovery_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.discovery_snapshot;')==discovery_view)
         check('source_unchanged',sha(source)==before)
-        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
+        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
     finally:
         if data.exists() and (started or not cli('pg_ctl',['-D',data,'status'],fail=True)):
             cli('pg_ctl',['-D',data,'-w','-t','20','-m','fast','stop'])
