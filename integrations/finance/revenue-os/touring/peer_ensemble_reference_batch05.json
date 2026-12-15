@@ -1,0 +1,52 @@
+{
+  "schema": "peer_ensemble_reference_staging_v1",
+  "observed_on": "2026-12-15",
+  "purpose": "Additional historical observations",
+  "historical": [
+    {
+      "id": "peer05-001",
+      "artist": "madrigal",
+      "country": "LU",
+      "locality": "Boulaide",
+      "venue": "Église (dedication not stated)",
+      "date": "2004-03",
+      "date_precision": "month",
+      "evidence": "advertised",
+      "source_url": "https://archiv.woxx.lu/0700-0799/730-739/737/737p9p10p11.pdf#page=2",
+      "note": "Schubertiad Luxembourg; Stoyan Kralev; 20:00; exact day unverified; screenshot unavailable.",
+      "prices": null
+    },
+    {
+      "id": "peer05-002",
+      "artist": "madrigal",
+      "country": "LU",
+      "locality": "Mersch",
+      "venue": "Maison de la Culture",
+      "date": "2004-03",
+      "date_precision": "month",
+      "evidence": "advertised",
+      "source_url": "https://archiv.woxx.lu/0700-0799/730-739/737/737p9p10p11.pdf#page=3",
+      "note": "Stoyan Kralev; 17:00; 53 rue G.-D. Charlotte; exact day unverified; screenshot unavailable.",
+      "prices": null
+    },
+    {
+      "id": "peer05-003",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Sanitz",
+      "venue": "Sanitzer Kirche",
+      "date": "2017-05-31",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.kirche-mv.de/fileadmin/elkm/propstei_rostock/KR_Ribnitz_Sanitz/Sanitz/Gemeindebriefe/1703-05_Gemeindebrief_Sanitz-Thulendorf.pdf#page=17",
+      "note": "Parish bulletin text verified; screenshot unavailable.",
+      "prices": {
+        "currency": "EUR",
+        "presale_minor": 1990,
+        "door_minor": 2200
+      }
+    }
+  ],
+  "current_venue_continuity": [],
+  "archive_leads": []
+}
