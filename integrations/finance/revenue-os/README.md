@@ -1,6 +1,8 @@
 # 432 Revenue OS — architecture and gates (2026-12-14)
 432 Revenue OS is a standalone Fujitsu application in the 432-Chamber-Orchestra repo. Ivan OS on SuperHosting is a later API consumer, not a deployment target. No changes to Ivan OS. No separate CRM or paid API.
 Owner-approved direction: preserve Patreon campaign 332838 and legacy plan; two websites already have static Patreon CTAs.
+The complete program scope and acceptance boundaries are recorded in [PROGRAM_SCOPE.md](PROGRAM_SCOPE.md); the financial gates are one workstream of the original fundraising, distribution and international touring program.
+
 ## Canonical sources of truth
 - Patreon API: campaign/membership operational observations, not bank receipts.
 - Patreon official earnings, payout and transaction CSV; Bandcamp Revenue Summary, Payout Statement and Raw Data; bank/PayPal actual settlement separately.

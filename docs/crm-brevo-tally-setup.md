@@ -2,7 +2,7 @@
 
 This static Astro website is CRM-ready, but it does not send email directly and does not contain backend automation.
 
-Brevo is the main CRM/email automation system. Tally is used for specialist external forms. Google Sheets is the master prospect database and backup. Make or Google Apps Script may be added later as an automation bridge.
+Brevo is the main CRM/email automation system. Tally is used for specialist external forms. Notion is the canonical management register. Google Sheets is an optional controlled prospect workspace and backup; Brevo remains the operational authority for contacts, consent and deals. Make or Google Apps Script may be added later as an automation bridge.
 
 ## Security Rules
 
@@ -135,7 +135,11 @@ pnpm run crm:sheets:templates
 pnpm run crm:check
 ```
 
-`crm:brevo:setup` requires `BREVO_API_KEY` in `.env.local`. It creates or reuses the Brevo folder, lists, and contact attributes described above. It writes a safe local result file to `generated/brevo-crm-setup-result.json` with IDs and names, but no secrets.
+The default `crm:brevo:setup` is now a **read-only audit**, equivalent to `pnpm run crm:brevo:setup -- --audit`. It uses the existing owner-configured credential locally and verifies all folders, lists and contact attributes with bounded pagination. A historical setup receipt pins known folder/list IDs. Conflicting IDs, duplicate names, lists in a different folder, type/category mismatches, incomplete inventory and authentication failure block writes. The audit never reads contacts, activates workflows or sends email.
+
+Only after an owner has verified the account and audited the plan, use `pnpm run crm:brevo:setup -- --apply` to create missing compatible resources. If no historical receipt exists, first-time setup requires the additional explicit `--allow-initial-setup` flag. Do not use that flag to bypass a historical conflict. One operator only; POSTs are not retried. After partial failure run the audit again. A successful apply verifies the live schema again and saves the local result receipt, preserving the previous receipt as a hash-named backup. It never deletes or moves resources.
+
+Synthetic regression tests: `node --test scripts/brevo-crm-schema.test.mjs`. These do not prove live account readiness.
 
 Optional Brevo API smoke test:
 
