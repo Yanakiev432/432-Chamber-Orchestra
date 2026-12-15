@@ -1,0 +1,186 @@
+{
+  "signals": [
+    {
+      "id": "bdf-lidl",
+      "organization": "Lidl Bulgaria",
+      "country": "BG",
+      "kind": "giving_programme",
+      "claim": "BDF recognised the Ti i Lidl giving programme in 2025.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bdf-paysafe",
+      "organization": "Paysafe",
+      "country": "BG",
+      "kind": "volunteering",
+      "claim": "BDF recognised the company volunteering programme in 2025.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bdf-pepco",
+      "organization": "PEPCO",
+      "country": "BG",
+      "kind": "culture_adjacent",
+      "claim": "BDF recognised the PEPCOlandia partnership with youth cultural and educational activities.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bdf-phoenix",
+      "organization": "PHOENIX Pharma",
+      "country": "BG",
+      "kind": "giving_programme",
+      "claim": "BDF recognised the company's early giving programme for school health education.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bdf-accenture",
+      "organization": "Accenture",
+      "country": "BG",
+      "kind": "giving_programme",
+      "claim": "BDF recognised support for vulnerable groups and human rights.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bdf-fantastico",
+      "organization": "Fantastico Group",
+      "country": "BG",
+      "kind": "giving_programme",
+      "claim": "BDF recognised multiple forms of charitable support.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bdf-nestle",
+      "organization": "Nestle",
+      "country": "BG",
+      "kind": "in_kind",
+      "claim": "BDF recognised food donations.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bdf-ibm",
+      "organization": "IBM",
+      "country": "BG",
+      "kind": "volunteering",
+      "claim": "BDF recognised employee volunteering.",
+      "url": "https://dfbulgaria.org/2025/bdf-otlichi-korporativni-dariteli-v-stranata/",
+      "published": "2025-11-20",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bblf-coca-cola",
+      "organization": "Coca-Cola system in Bulgaria",
+      "country": "BG",
+      "kind": "csr_award",
+      "claim": "BBLF recognised community investment in the 2025 awards.",
+      "url": "https://www.bblf.bg/bg/sabitiya/2047/bfbl-obyavi-shampionite-v-23-toto-izdanie-na-godishnite-nagradi-za-otgovoren-biznes",
+      "published": "2026-03-17",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bblf-kaufland",
+      "organization": "Kaufland Bulgaria",
+      "country": "BG",
+      "kind": "csr_award",
+      "claim": "BBLF recognised community investment in the 2025 awards.",
+      "url": "https://www.bblf.bg/bg/sabitiya/2047/bfbl-obyavi-shampionite-v-23-toto-izdanie-na-godishnite-nagradi-za-otgovoren-biznes",
+      "published": "2026-03-17",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bblf-fest",
+      "organization": "Fest Team",
+      "country": "BG",
+      "kind": "culture_adjacent",
+      "claim": "BBLF recognised its initiative to improve live music accessibility.",
+      "url": "https://www.bblf.bg/bg/sabitiya/2047/bfbl-obyavi-shampionite-v-23-toto-izdanie-na-godishnite-nagradi-za-otgovoren-biznes",
+      "published": "2026-03-17",
+      "observed": "2026-12-15"
+    },
+    {
+      "id": "bblf-address",
+      "organization": "ADDRESS Real Estate",
+      "country": "BG",
+      "kind": "csr_award",
+      "claim": "BBLF recognised a youth support initiative.",
+      "url": "https://www.bblf.bg/bg/sabitiya/2047/bfbl-obyavi-shampionite-v-23-toto-izdanie-na-godishnite-nagradi-za-otgovoren-biznes",
+      "published": "2026-03-17",
+      "observed": "2026-12-15"
+    }
+  ],
+  "calls": [
+    {
+      "id": "evs-2027-03",
+      "organization": "Ernst von Siemens Music Foundation",
+      "scope": "GLOBAL",
+      "kind": "project_grant",
+      "url": "https://evs-musikstiftung.ch/en/project-funding/",
+      "observed": "2026-12-15",
+      "deadline": "2027-03-01T14:00:00+01:00",
+      "status": "announced",
+      "eligibility": "unknown",
+      "condition": "Contemporary music only; specific repertoire, organizer eligibility and financing need review."
+    },
+    {
+      "id": "cme-2026-27",
+      "organization": "Culture Moves Europe",
+      "scope": "EU",
+      "kind": "individual_mobility",
+      "url": "https://www.goethe.de/ins/be/en/eur/cme.html",
+      "observed": "2026-12-15",
+      "deadline": "2027-04-30",
+      "status": "announced",
+      "eligibility": "unknown",
+      "condition": "Individual artists/cultural professionals and international partner; not a full-orchestra operating grant."
+    },
+    {
+      "id": "goethe-ikf-2027",
+      "organization": "Goethe-Institut",
+      "scope": "GLOBAL",
+      "kind": "coproduction",
+      "url": "https://www.goethe.de/en/kul/foe/int.html",
+      "observed": "2026-12-15",
+      "deadline": "2026-10-12",
+      "status": "closed",
+      "eligibility": "unknown",
+      "condition": "No further 2027 rounds currently planned; German/international coproduction, monitor future calls."
+    },
+    {
+      "id": "ecf-2027",
+      "organization": "European Cultural Foundation",
+      "scope": "EU",
+      "kind": "programme_watch",
+      "url": "https://culturalfoundation.eu/programmes/culture-of-solidarity-fund/",
+      "observed": "2026-12-15",
+      "deadline": null,
+      "status": "watch",
+      "eligibility": "unknown",
+      "condition": "Specific Ukrainian-focused collaboration or thematic requirements; no generic eligibility."
+    },
+    {
+      "id": "jpf-performing-arts",
+      "organization": "Japan Foundation",
+      "scope": "JP",
+      "kind": "programme_watch",
+      "url": "https://www.jpf.go.jp/e/project/culture/perform/supportlist_perform/",
+      "observed": "2026-12-15",
+      "deadline": null,
+      "status": "watch",
+      "eligibility": "unknown",
+      "condition": "Japan-related exchange or eligible Japanese partner; verify exact active scheme."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "id": "bgindustrymap",
+    "scope": "BG",
+    "kind": "corporate",
+    "url": "https://bgindustrymap.com/",
+    "status": "existing_local_import",
+    "policy": "license_review_before_redistribution"
+  },
+  {
+    "id": "bg_trade_register",
+    "scope": "BG",
+    "kind": "corporate",
+    "url": "https://portal.registryagency.bg/",
+    "status": "manual_public_verification",
+    "policy": "bulk_paid_not_enabled"
+  },
+  {
+    "id": "bg_open_data",
+    "scope": "BG",
+    "kind": "corporate",
+    "url": "https://data.egov.bg/",
+    "status": "discovery",
+    "policy": "dataset_access_license_pending"
+  },
+  {
+    "id": "companybook",
+    "scope": "BG",
+    "kind": "corporate",
+    "url": "https://www.companybook.bg/docs",
+    "status": "api_key_required",
+    "policy": "free_plan_verify_quota_and_terms"
+  },
+  {
+    "id": "registri",
+    "scope": "BG",
+    "kind": "corporate",
+    "url": "https://registri.bg/bg/developers/",
+    "status": "discovery",
+    "policy": "free_mcp_terms_unverified"
+  },
+  {
+    "id": "beis",
+    "scope": "BG",
+    "kind": "corporate",
+    "url": "https://www.bia-bg.com/service/view/21227/",
+    "status": "discovery",
+    "policy": "access_terms_unverified"
+  },
+  {
+    "id": "bdf",
+    "scope": "BG",
+    "kind": "donor",
+    "url": "https://dfbulgaria.org/godishni-nagradi/",
+    "status": "curated_public_evidence",
+    "policy": "no_bulk_without_review"
+  },
+  {
+    "id": "bblf",
+    "scope": "BG",
+    "kind": "donor",
+    "url": "https://www.bblf.bg/",
+    "status": "curated_public_evidence",
+    "policy": "no_bulk_without_review"
+  },
+  {
+    "id": "ahk",
+    "scope": "BG-DE",
+    "kind": "association",
+    "url": "https://www.ahk.de/en/locations/europe/bulgaria",
+    "status": "discovery",
+    "policy": "membership_directory_terms_review"
+  },
+  {
+    "id": "amcham",
+    "scope": "BG-US",
+    "kind": "association",
+    "url": "https://amcham.bg/publications/",
+    "status": "discovery",
+    "policy": "membership_directory_terms_review"
+  },
+  {
+    "id": "bcci",
+    "scope": "BG",
+    "kind": "association",
+    "url": "https://www.bcci.bg/JointChamBG/en/",
+    "status": "discovery",
+    "policy": "membership_directory_terms_review"
+  },
+  {
+    "id": "gleif",
+    "scope": "GLOBAL",
+    "kind": "corporate",
+    "url": "https://www.gleif.org/en/lei-data/gleif-api",
+    "status": "live_bounded_api",
+    "policy": "CC0_reference_data_terms"
+  },
+  {
+    "id": "bris",
+    "scope": "EU",
+    "kind": "corporate",
+    "url": "https://e-justice.europa.eu/",
+    "status": "discovery",
+    "policy": "national_access_rules"
+  },
+  {
+    "id": "companies_house",
+    "scope": "GB",
+    "kind": "corporate",
+    "url": "https://www.gov.uk/guidance/companies-house-data-products",
+    "status": "documented_bulk",
+    "policy": "license_review_before_import"
+  },
+  {
+    "id": "sirene",
+    "scope": "FR",
+    "kind": "corporate",
+    "url": "https://www.insee.fr/fr/information/3591226",
+    "status": "discovery",
+    "policy": "dataset_terms_review"
+  },
+  {
+    "id": "opencorporates",
+    "scope": "GLOBAL",
+    "kind": "corporate",
+    "url": "https://opencorporates.com/",
+    "status": "discovery",
+    "policy": "api_license_review"
+  },
+  {
+    "id": "sec_edgar",
+    "scope": "US",
+    "kind": "corporate",
+    "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "status": "discovery",
+    "policy": "fair_access_review"
+  },
+  {
+    "id": "irs",
+    "scope": "US",
+    "kind": "foundation",
+    "url": "https://www.irs.gov/charities-non-profits/public-disclosure-datasets-and-downloads",
+    "status": "documented_bulk",
+    "policy": "targeted_import_pending"
+  },
+  {
+    "id": "propublica",
+    "scope": "US",
+    "kind": "foundation",
+    "url": "https://projects.propublica.org/nonprofits/api/",
+    "status": "live_blocked",
+    "policy": "http_error_no_retry"
+  },
+  {
+    "id": "philea",
+    "scope": "EU",
+    "kind": "foundation",
+    "url": "https://philea.eu/",
+    "status": "discovery",
+    "policy": "directory_terms_review"
+  },
+  {
+    "id": "candid",
+    "scope": "GLOBAL",
+    "kind": "foundation",
+    "url": "https://candid.org/",
+    "status": "discovery",
+    "policy": "access_license_review"
+  },
+  {
+    "id": "eu_funding",
+    "scope": "EU",
+    "kind": "grant",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis",
+    "status": "documented_api",
+    "policy": "adapter_pending"
+  },
+  {
+    "id": "on_the_move",
+    "scope": "GLOBAL",
+    "kind": "grant",
+    "url": "https://on-the-move.org/",
+    "status": "discovery",
+    "policy": "curated_links_only"
+  },
+  {
+    "id": "ecf",
+    "scope": "EU",
+    "kind": "grant",
+    "url": "https://culturalfoundation.eu/",
+    "status": "curated_public_evidence",
+    "policy": "programme_specific"
+  },
+  {
+    "id": "evs",
+    "scope": "GLOBAL",
+    "kind": "grant",
+    "url": "https://evs-musikstiftung.ch/en/project-funding/",
+    "status": "curated_public_evidence",
+    "policy": "contemporary_music_only"
+  },
+  {
+    "id": "goethe",
+    "scope": "GLOBAL",
+    "kind": "grant",
+    "url": "https://www.goethe.de/en/kul/foe/int.html",
+    "status": "curated_public_evidence",
+    "policy": "programme_specific"
+  },
+  {
+    "id": "erste",
+    "scope": "EU",
+    "kind": "foundation",
+    "url": "https://www.erstestiftung.org/",
+    "status": "discovery",
+    "policy": "programme_specific"
+  },
+  {
+    "id": "japan_foundation",
+    "scope": "JP",
+    "kind": "grant",
+    "url": "https://www.jpf.go.jp/e/program/culture.html",
+    "status": "curated_public_evidence",
+    "policy": "Japan_related_project"
+  },
+  {
+    "id": "diaspora",
+    "scope": "GLOBAL",
+    "kind": "association",
+    "url": "https://www.mfa.bg/",
+    "status": "discovery",
+    "policy": "official_organizations_only"
+  }
+]

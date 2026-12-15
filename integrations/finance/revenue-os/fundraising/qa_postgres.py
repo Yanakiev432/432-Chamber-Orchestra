@@ -1,0 +1,94 @@
+"""Isolated PostgreSQL 18 QA of the local GFI projection. Never uses existing DB services."""
+import csv,hashlib,json,os,re,secrets,shutil,socket,sqlite3,subprocess,tempfile
+from pathlib import Path
+from contextlib import closing
+ROOT=Path(__file__).resolve().parent
+BIN=Path(r'C:\Program Files\PostgreSQL\18\bin')
+TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity')
+NULL='__432_GFI_NULL_9db02b9a__'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def run():
+    source=ROOT/'state/gfi.sqlite3';before=sha(source)
+    scratch=Path(tempfile.mkdtemp(prefix='432-gfi-pg18-'));data=scratch/'data';pwfile=scratch/'init.pw';log=scratch/'postgres.log'
+    passwords={k:secrets.token_hex(24) for k in ('qa_bootstrap','qa_owner','qa_reader')}
+    with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+    started=False;checks=[]
+    def check(name,ok):
+        if not ok:raise RuntimeError('GATE_'+name)
+        checks.append(name);print(name,'PASS',flush=True)
+    def cli(cmd,args,*,user=None,stdin=None,fail=False):
+        env=os.environ.copy()
+        for k in tuple(env):
+            if k.startswith('PG'):env.pop(k)
+        env.update(PGCLIENTENCODING='UTF8',PGCONNECT_TIMEOUT='4')
+        if user:env['PGPASSWORD']=passwords[user]
+        silent=(cmd=='pg_ctl')
+        p=subprocess.run([str(BIN/(cmd+'.exe')),*map(str,args)],input=stdin,stdout=subprocess.DEVNULL if silent else subprocess.PIPE,stderr=subprocess.DEVNULL if silent else subprocess.PIPE,env=env,timeout=30 if silent else 45)
+        if fail:return p.returncode!=0
+        if p.returncode:raise RuntimeError(cmd+'_FAILED_'+str(p.returncode))
+        return (p.stdout or b'').decode('utf-8',errors='replace').strip()
+    def sql(user,db,s,fail=False):
+        return cli('psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p',port,'-U',user,'-d',db],user=user,stdin=s.encode(),fail=fail)
+    def dbargs(user,db):return ['-h','127.0.0.1','-p',port,'-U',user,'-d',db]
+    try:
+        version=cli('postgres',['--version']);check('postgresql_18','(PostgreSQL) 18.' in version)
+        pwfile.write_text(passwords['qa_bootstrap']+'\n',encoding='ascii')
+        cli('initdb',['-D',data,'-U','qa_bootstrap','--pwfile='+str(pwfile),'--auth-host=scram-sha-256','--auth-local=scram-sha-256','--encoding=UTF8','--locale=C','--no-instructions','--no-sync'])
+        pwfile.unlink()
+        cli('pg_ctl',['-D',data,'-l',log,'-o','-h 127.0.0.1 -p '+str(port),'-w','-t','20','start']);started=True
+        check('loopback_only',sql('qa_bootstrap','postgres','SHOW listen_addresses;')=='127.0.0.1')
+        for u in ('qa_owner','qa_reader'):
+            sql('qa_bootstrap','postgres',"CREATE ROLE "+u+" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+passwords[u]+"';")
+        sql('qa_bootstrap','postgres','CREATE DATABASE qa_gfi OWNER qa_owner;')
+        sql('qa_bootstrap','postgres','REVOKE ALL ON DATABASE qa_gfi FROM PUBLIC; GRANT CONNECT ON DATABASE qa_gfi TO qa_reader;')
+        check('owner_not_superuser',sql('qa_owner','qa_gfi','SELECT NOT rolsuper FROM pg_roles WHERE rolname=current_user;')=='t')
+        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')
+        sql('qa_owner','qa_gfi',schema);sql('qa_owner','qa_gfi',schema)
+        check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='12')
+        counts={};copy_cmds=['BEGIN;']
+        with closing(sqlite3.connect(source.resolve().as_uri()+'?mode=ro',uri=True)) as c:
+            c.execute('PRAGMA query_only=ON')
+            for table in TABLES:
+                cols=[r[1] for r in c.execute('PRAGMA table_info('+table+')')]
+                assert all(re.fullmatch(r'[a-z_][a-z0-9_]*',x) for x in cols)
+                csvpath=scratch/(table+'.csv')
+                counts[table]=0
+                with csvpath.open('w',encoding='utf-8',newline='') as f:
+                    writer=csv.writer(f)
+                    for row in c.execute('SELECT * FROM '+table):
+                        if any(v==NULL for v in row):raise ValueError('NULL_COLLISION')
+                        writer.writerow([NULL if v is None else v for v in row]);counts[table]+=1
+                path=csvpath.as_posix();assert "'" not in path
+                copy_cmds.append("\\copy gfi_432."+table+"("+','.join(cols)+") FROM '"+path+"' WITH (FORMAT csv, NULL '"+NULL+"', ENCODING 'UTF8')")
+            keys='\n'.join('|'.join(r) for r in c.execute('SELECT jurisdiction,scheme,identifier FROM entity ORDER BY jurisdiction,scheme,identifier'))
+            expect=hashlib.md5(keys.encode()).hexdigest()
+        copy_cmds.append('COMMIT;')
+        sql('qa_owner','qa_gfi','\n'.join(copy_cmds))
+        for table,count in counts.items():check('count_'+table,sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.'+table+';')==str(count))
+        md5sql="SELECT md5(string_agg(jurisdiction||'|'||scheme||'|'||identifier,E'\\n' ORDER BY jurisdiction,scheme,identifier)) FROM gfi_432.entity;"
+        check('identity_set_exact',sql('qa_owner','qa_gfi',md5sql)==expect)
+        check('no_qualified_without_eligibility',sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.opportunity SELECT 'bad',jurisdiction,scheme,identifier,'grant','https://example.org',now(),NULL,NULL,NULL,'unknown','qualified' FROM gfi_432.entity LIMIT 1;",True))
+        sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.funding_evidence SELECT 'qa-evidence',jurisdiction,scheme,identifier,'https://example.org',now(),'financial','synthetic QA','verified' FROM gfi_432.entity LIMIT 1;")
+        check('missing_period_rejected',sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue',NULL,'EUR',1);",True))
+        sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue','2025-12-31','EUR',1); DELETE FROM gfi_432.financial_fact WHERE evidence_id='qa-evidence'; DELETE FROM gfi_432.funding_evidence WHERE id='qa-evidence';")
+        sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot TO qa_reader;')
+        view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')
+        check('reader_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')==view)
+        check('reader_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.entity LIMIT 1;',True))
+        check('reader_write_denied',sql('qa_reader','qa_gfi','DELETE FROM gfi_432.entity;',True))
+        backup=scratch/'gfi.dump';cli('pg_dump',[*dbargs('qa_owner','qa_gfi'),'-Fc','-f',backup],user='qa_owner')
+        sql('qa_bootstrap','postgres','CREATE DATABASE qa_restore OWNER qa_owner;')
+        cli('pg_restore',[*dbargs('qa_owner','qa_restore'),'--exit-on-error','--no-owner',backup],user='qa_owner')
+        check('restore_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.research_snapshot;')==view)
+        check('restore_identity_set',sql('qa_owner','qa_restore',md5sql)==expect)
+        check('source_unchanged',sha(source)==before)
+        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
+    finally:
+        if data.exists() and (started or not cli('pg_ctl',['-D',data,'status'],fail=True)):
+            cli('pg_ctl',['-D',data,'-w','-t','20','-m','fast','stop'])
+        shutil.rmtree(scratch)
+    result['scratch_removed']=not scratch.exists()
+    return result
+if __name__=='__main__':
+    r=run();print(json.dumps(r,indent=2))
+    (ROOT/'state/pg18-qa.json').write_text(json.dumps(r,indent=2)+'\n',encoding='utf-8')
