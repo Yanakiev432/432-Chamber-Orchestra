@@ -238,5 +238,13 @@
     "url": "https://www.360giving.org/api-docs/endpoints/",
     "status": "live_bounded_grant_history",
     "policy": "publisher_licence_and_attribution_per_award"
+  },
+  {
+    "id": "nccs_efilepf",
+    "scope": "US",
+    "kind": "grant",
+    "url": "https://urbaninstitute.github.io/nccs/catalogs/catalog-efilepf-v3_1.html",
+    "status": "live_frozen_2025_paid_grants",
+    "policy": "primary_filing_provenance_terms_review_before_redistribution"
   }
 ]
