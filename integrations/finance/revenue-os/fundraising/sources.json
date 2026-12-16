@@ -230,5 +230,13 @@
     "url": "https://www.mfa.bg/",
     "status": "discovery",
     "policy": "official_organizations_only"
+  },
+  {
+    "id": "360giving",
+    "scope": "GB",
+    "kind": "grant",
+    "url": "https://www.360giving.org/api-docs/endpoints/",
+    "status": "live_bounded_grant_history",
+    "policy": "publisher_licence_and_attribution_per_award"
   }
 ]

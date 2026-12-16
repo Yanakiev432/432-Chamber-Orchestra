@@ -80,3 +80,21 @@ python irs_bmf.py --db state/gfi.sqlite3 --region dc --region xx --region ny
 python qa_postgres.py
 ```
 For the recorded frozen source checkpoint use gleif_bg.py --replay with the saved manifest instead of --fetch. The relationship command reuses its private manifest if present. IRS live download is versioned by source SHA; exact recorded bytes remain private under state/raw and can be ingested with irs_bmf.ingest. The v0.2 QA requires all new projection tables. Source freshness, licensing/privacy review and authorization gates remain separate from staging success.
+
+## GFI v0.3 funding-first checkpoint — 2026-12-16
+
+- GFI-03A/B: bounded 360Giving recipient API import of six UK peer orchestras; 109 original grant rows, 108 distinct projected awards, 27 funder identifiers, six funders appearing for multiple peers. Total historical reported awards GBP 15,804,113.81, not revenue of 432 or available funding. Twelve awards have a reported disbursement field; unknown is not zero, and published disbursements are not bank verification.
+- Five explicit linked-organisation identifiers from six organisation endpoint snapshots; no name-only or independent legal-entity merge. Exact publisher identifiers, source dates, raw identifiers, attribution and licence URLs retained. One duplicate with identical projected content (GBP 36,000) excluded; one publisher ID has a trailing space and remains exact. Conflicting versions and ambiguous whitespace variants excluded from aggregation; conflicting in-page duplicates fail closed. Raw snapshots kept private and verified by SHA256, not committed. All six pages complete within the bounded 100-record endpoint; longer pages fail closed rather than silently truncate.
+- Direct Bulgaria-based grant scope only: one closed funder, two ineligible funders, 24 unknown. Three dated public screening rules expire after 30 days; unknown/expired never means eligible. Foyle closure, Garfield Weston UK scope, Gannochy Scotland scope. These are not globally applicable exclusions. Zero qualified opportunities; no outreach or submission.
+- PostgreSQL additive postgres_003_funding.sql; 69/69 Python tests, 42/42 isolated PostgreSQL 18.4 checks, exact decimal currency-total parity, isolated restore, reader aggregate permissions and base-table denial. Frozen funding replay from 12 private hashed API responses verified. 109 total source snapshots and 36,944 existing registry identifiers retained. SQLite integrity OK; zero foreign-key violations. Receipt qa-20261216-v03.json. No production service or other project modified. QA scratch cluster removed.
+- Sources: https://www.360giving.org/api-docs/endpoints/ ; https://www.360giving.org/explore/api-tc/ ; https://grantnav.threesixtygiving.org/ ; https://foylefoundation.org.uk/ ; https://garfieldweston.org/for-grant-applicants/eligibility-quiz/ ; https://www.gannochytrust.org.uk/our-grants/applying-for-grant-funding/ . GrantNav links and original publisher licence retained per row; comply with publisher-specific terms before redistribution.
+- Open: broader UK peers, US IRS 990-PF grant-level awards, continental European and Bulgarian grant histories, project-purpose classification, verified current eligibility, live BRAIN/CRM and Fujitsu deployment. The UK sample is a discovery benchmark, not representative of the global chamber music market.
+
+```powershell
+python funding_graph.py --db state/gfi.sqlite3 --fetch --as-of 2026-12-16
+python funding_graph.py --db state/gfi.sqlite3 --as-of 2026-12-16
+python -m unittest -q
+python qa_postgres.py
+```
+
+The current QA expects all three additive schema versions and their populated staging tables. Do not execute it against a live database.
