@@ -8,7 +8,7 @@ BIN=Path(r'C:\Program Files\PostgreSQL\18\bin')
 TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship','funding_peer','funding_peer_alias','grant_observation','grant_screening','nccs_paid_grant','nccs_import_receipt','ce_project','ce_participant','ce_receipt','music_support_observation','music_archive_receipt','funding_route_review')
 NULL='__432_GFI_NULL_9db02b9a__'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def run():
+def run(export_bundle=False):
     source=ROOT/'state/gfi.sqlite3';before=sha(source)
     scratch=Path(tempfile.mkdtemp(prefix='432-gfi-pg18-'));data=scratch/'data';pwfile=scratch/'init.pw';log=scratch/'postgres.log'
     passwords={k:secrets.token_hex(24) for k in ('qa_bootstrap','qa_owner','qa_reader')}
@@ -116,9 +116,12 @@ def run():
         check('reader_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')==view)
         check('reader_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.entity LIMIT 1;',True))
         check('reader_write_denied',sql('qa_reader','qa_gfi','DELETE FROM gfi_432.entity;',True))
-        backup=scratch/'gfi.dump';cli('pg_dump',[*dbargs('qa_owner','qa_gfi'),'-Fc','-f',backup],user='qa_owner')
+        backup=scratch/'gfi.dump';cli('pg_dump',[*dbargs('qa_owner','qa_gfi'),'-Fc','--schema=gfi_432','--no-acl','--no-owner','-f',backup],user='qa_owner')
         sql('qa_bootstrap','postgres','CREATE DATABASE qa_restore OWNER qa_owner;')
-        cli('pg_restore',[*dbargs('qa_owner','qa_restore'),'--exit-on-error','--no-owner',backup],user='qa_owner')
+        sql('qa_bootstrap','postgres','REVOKE ALL ON DATABASE qa_restore FROM PUBLIC; GRANT CONNECT ON DATABASE qa_restore TO qa_reader;')
+        cli('pg_restore',[*dbargs('qa_owner','qa_restore'),'--exit-on-error','--no-owner','--no-acl','--single-transaction',backup],user='qa_owner')
+        check('restore_all_projected_counts',all(sql('qa_owner','qa_restore','SELECT count(*) FROM gfi_432.'+t+';')==str(n) for t,n in counts.items()))
+        check('restore_reader_denied_before_grant',sql('qa_reader','qa_restore','SELECT * FROM gfi_432.entity LIMIT 1;',True))
         check('restore_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.research_snapshot;')==view)
         check('restore_identity_set',sql('qa_owner','qa_restore',md5sql)==expect)
         check('restore_discovery_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.discovery_snapshot;')==discovery_view)
@@ -128,6 +131,23 @@ def run():
         check('restore_music_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.music_snapshot ORDER BY funder;')==music_view)
         check('source_unchanged',sha(source)==before)
         result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'funding_schema_sha256':sha(ROOT/'postgres_003_funding.sql'),'nccs_schema_sha256':sha(ROOT/'postgres_004_nccs.sql'),'ce_schema_sha256':sha(ROOT/'postgres_005_creative_europe.sql'),'music_schema_sha256':sha(ROOT/'postgres_006_music.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
+        if export_bundle:
+            out=ROOT/'state/deploy';out.mkdir(exist_ok=True,parents=True)
+            d=sha(backup);target=out/('gfi_432-'+d+'.dump')
+            if target.exists():
+                if sha(target)!=d:raise ValueError('BUNDLE_HASH_COLLISION')
+            else:
+                tmp=out/('gfi_432-'+d+'.part')
+                if tmp.exists():raise ValueError('BUNDLE_PART_EXISTS')
+                try:
+                    shutil.copyfile(backup,tmp)
+                    if sha(tmp)!=d:raise ValueError('BUNDLE_COPY_HASH')
+                    os.replace(tmp,target)
+                finally:
+                    if tmp.exists():tmp.unlink()
+            check('deployment_bundle_hash',sha(target)==d)
+            result['deployment_bundle']={'filename':target.name,'sha256':d,'bytes':target.stat().st_size,
+              'scope':'private_gfi_432_schema_only','restore_flags':['--no-owner','--no-acl','--single-transaction','--exit-on-error'],'live_restore_authorized':False}
     finally:
         if data.exists() and (started or not cli('pg_ctl',['-D',data,'status'],fail=True)):
             cli('pg_ctl',['-D',data,'-w','-t','20','-m','fast','stop'])
@@ -135,5 +155,10 @@ def run():
     result['scratch_removed']=not scratch.exists()
     return result
 if __name__=='__main__':
-    r=run();print(json.dumps(r,indent=2))
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('--export-bundle',action='store_true');a=p.parse_args()
+    r=run(a.export_bundle);print(json.dumps(r,indent=2))
     (ROOT/'state/pg18-qa.json').write_text(json.dumps(r,indent=2)+'\n',encoding='utf-8')
+    if a.export_bundle:
+        out=ROOT/'state/deploy'/('manifest-'+r['deployment_bundle']['sha256']+'.json')
+        out.write_text(json.dumps(r,indent=2)+'\n',encoding='utf-8')

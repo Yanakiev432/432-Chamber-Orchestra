@@ -15,7 +15,7 @@ class Tests(unittest.TestCase):
  def test_amp_header(self):
     self.assertRaises(ValueError,parse,b"<table><tr><th>wrong</th></tr></table>","amphion")
  def test_routes(self):
-    seed_routes(self.c);r=report(self.c,"2026-12-18");self.assertEqual(len(r["routes"]),4);self.assertEqual(r["qualified_opportunities"],0);self.assertTrue(all(not x["qualified"] for x in r["routes"]))
+    seed_routes(self.c);r=report(self.c,"2026-12-18");self.assertEqual(len(r["routes"]),5);self.assertEqual(r["qualified_opportunities"],0);self.assertTrue(all(not x["qualified"] for x in r["routes"]))
  def test_expired(self):
     seed_routes(self.c);r=report(self.c,"2027-03-02");self.assertTrue(all(x["decision"]=="unknown" for x in r["routes"]));self.assertEqual(next(x for x in r["routes"] if x["route_id"]=="evs_2027")["call_state"],"closed")
 if __name__=="__main__":unittest.main()

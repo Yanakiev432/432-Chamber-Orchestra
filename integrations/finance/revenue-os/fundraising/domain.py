@@ -4,6 +4,7 @@ from pathlib import Path
 from contextlib import closing
 from qualification import queue
 from registry import summary
+from workbench import candidates,routes,LANES
 ROOT=Path(__file__).resolve().parent
 DEFAULT=ROOT/'state/gfi.sqlite3'
 def obj(props):return {"type":"object","properties":props,"required":list(props),"additionalProperties":False}
@@ -18,6 +19,9 @@ def catalog():
       ("snapshot",obj({}),obj({"identifiers":num(),"bg_observations":num(),"international_observations":num(),"donor_signals":num(),"programme_records":num(),"verified_eligibility":num(),"qualified_opportunities":num(),"scope":string()})),
       ("research_queue",obj({"limit":num(1,50)}),obj({"items":{"type":"array","maxItems":50,"items":obj({"eik":string(),"historical_rank":{"type":["integer","null"]},"name":nullable_string(),"action":string()})},"scope":string()})),
       ("programmes",obj({"limit":num(1,50)}),obj({"items":{"type":"array","maxItems":50,"items":obj({"id":string(),"organization":string(),"scope":string(),"kind":string(),"url":string(),"observed":string(),"deadline":nullable_string(),"status":string(),"eligibility":string(),"condition":string()})},"scope":string()}))]
+    candidate=obj({k:string() for k in ('reference','name','country','source_url','basis','next_action')}|{'qualified':{'type':'boolean'}})
+    route=obj({k:string() for k in ('route_id','programme','checked_on','expires_on','scope','call_state','decision','missing_conditions','source_url')}|{'deadline':nullable_string(),'qualified':{'type':'boolean'}})
+    specs.extend([('candidate_research',obj({'lane':{'type':'string','enum':list(LANES)},'limit':num(1,50)}),obj({'items':{'type':'array','maxItems':50,'items':candidate},'scope':string()})),('funding_routes',obj({'as_of':string()}),obj({'items':{'type':'array','maxItems':50,'items':route},'scope':string()}))])
     tools=[];skills=[];resources=[]
     for op,inp,out in specs:
         t="revenue432.fundraising."+op;s="revenue432.skill.fundraising."+op;v="0.1.0";owner="432-revenue-os"
@@ -42,6 +46,10 @@ def local_qa(op,args,db=DEFAULT):
         if args:raise ValueError("ARGS")
     elif op in ("research_queue","programmes"):
         if set(args)!={"limit"} or type(args["limit"]) is not int or not 1<=args["limit"]<=50:raise ValueError("ARGS")
+    elif op=="candidate_research":
+        if set(args)!={"lane","limit"} or args["lane"] not in LANES or type(args["limit"]) is not int or not 1<=args["limit"]<=50:raise ValueError("ARGS")
+    elif op=="funding_routes":
+        if set(args)!={"as_of"} or not isinstance(args["as_of"],str):raise ValueError("ARGS")
     else:raise ValueError("OPERATION")
     with closing(sqlite3.connect(Path(db).resolve().as_uri()+"?mode=ro",uri=True)) as c:
         c.row_factory=sqlite3.Row;c.execute("PRAGMA query_only=ON")
@@ -54,11 +62,13 @@ def local_qa(op,args,db=DEFAULT):
             "programme_records":c.execute("SELECT count(*) FROM programme").fetchone()[0],
             "verified_eligibility":c.execute("SELECT count(*) FROM programme WHERE eligibility='verified'").fetchone()[0],
             "qualified_opportunities":c.execute("SELECT count(*) FROM opportunity WHERE status='qualified'").fetchone()[0],"scope":scope}
+        if op=="candidate_research":return {"items":candidates(c,args["lane"],args["limit"]),"scope":scope}
+        if op=="funding_routes":return {"items":routes(c,args["as_of"])[:50],"scope":scope}
         if op=="research_queue":return {"items":queue(c,args["limit"]),"scope":scope}
         return {"items":[dict(r) for r in c.execute("SELECT * FROM programme ORDER BY CASE status WHEN 'announced' THEN 0 WHEN 'watch' THEN 1 ELSE 2 END,deadline,id LIMIT ?",(args["limit"],))],"scope":scope}
 def main():
     import sys
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("op",choices=["catalog","snapshot","research_queue","programmes"]);p.add_argument("--local-qa",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("op",choices=["catalog","snapshot","research_queue","programmes","candidate_research","funding_routes"]);p.add_argument("--local-qa",action="store_true");a=p.parse_args()
     if a.op=="catalog":print(json.dumps(catalog(),indent=2));return
     if not a.local_qa:raise SystemExit("NOT_ACTIVATED")
     raw=sys.stdin.buffer.read(65537)
