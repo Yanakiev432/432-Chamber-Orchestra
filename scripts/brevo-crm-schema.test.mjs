@@ -145,3 +145,17 @@ test("audit output excludes unrelated names and IDs",async()=>{
   const summary=JSON.stringify(summarize(await audit(p.request)));
   assert.ok(!summary.includes("unrelated-private-name"));assert.ok(!summary.includes("999"));
 });
+
+test("live Brevo category attributes may omit type",async()=>{
+  const inv=complete();inv.attributes.push({name:"OTHER_ENUM",category:"category"});
+  const p=provider(inv);assert.equal((await audit(p.request)).ready,true);assert.equal(postCount(p),0);
+});
+test("category missing type with required name still conflicts",async()=>{
+  const inv=complete();inv.attributes[0]={name:"LANGUAGE",category:"category"};
+  const p=provider(inv);assert.ok((await audit(p.request)).conflicts.includes("ATTRIBUTE_TYPE_OR_CATEGORY:LANGUAGE"));
+  await assert.rejects(applySchema(p.request,{allowInitialSetup:true}),/SCHEMA_CONFLICT/);assert.equal(postCount(p),0);
+});
+test("normal attribute without type fails closed",async()=>{
+  const inv=complete();delete inv.attributes[0].type;
+  await assert.rejects(audit(provider(inv).request),/ATTRIBUTE_SCHEMA/);
+});

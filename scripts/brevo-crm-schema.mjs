@@ -95,8 +95,12 @@ export async function readInventory(request) {
   require(isRecord(body) && Array.isArray(body.attributes), "ATTRIBUTE_SCHEMA");
   const attrs = body.attributes.map(a => {
     require(isRecord(a) && typeof a.name === "string" &&
-      typeof a.type === "string" && typeof a.category === "string", "ATTRIBUTE_SCHEMA");
-    return {name:a.name,type:a.type,category:a.category};
+      typeof a.category === "string" &&
+      (typeof a.type === "string" || (a.category === "category" && a.type === undefined)),
+      "ATTRIBUTE_SCHEMA");
+    // Brevo's enumerated category attributes can omit type. Preserve them in
+    // the inventory so collisions with required normal attributes still fail.
+    return {name:a.name,type:a.type??null,category:a.category};
   });
   return {folders,lists,attributes:attrs};
 }
