@@ -254,5 +254,21 @@
     "url": "https://culture.ec.europa.eu/creative-europe/projects/projects-lists",
     "status": "live_frozen_20261217_project_history",
     "policy": "indicative_project_awards_no_partner_allocation_review_reuse_terms"
+  },
+  {
+    "id": "music_archive_evs",
+    "scope": "GLOBAL",
+    "kind": "grant",
+    "url": "https://evs-musikstiftung.ch/en/project-funding/funding-projects/",
+    "status": "live_frozen_20261218",
+    "policy": "publisher_terms_review_before_redistribution"
+  },
+  {
+    "id": "music_archive_amphion",
+    "scope": "GLOBAL",
+    "kind": "grant",
+    "url": "https://amphionfoundation.org/past-grants/50154",
+    "status": "live_frozen_20261218",
+    "policy": "publisher_terms_review_before_redistribution"
   }
 ]
