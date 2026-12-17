@@ -246,5 +246,13 @@
     "url": "https://urbaninstitute.github.io/nccs/catalogs/catalog-efilepf-v3_1.html",
     "status": "live_frozen_2025_paid_grants",
     "policy": "primary_filing_provenance_terms_review_before_redistribution"
+  },
+  {
+    "id": "creative_europe_projects",
+    "scope": "EU",
+    "kind": "grant",
+    "url": "https://culture.ec.europa.eu/creative-europe/projects/projects-lists",
+    "status": "live_frozen_20261217_project_history",
+    "policy": "indicative_project_awards_no_partner_allocation_review_reuse_terms"
   }
 ]

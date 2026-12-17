@@ -5,7 +5,7 @@ from contextlib import closing
 from decimal import Decimal
 ROOT=Path(__file__).resolve().parent
 BIN=Path(r'C:\Program Files\PostgreSQL\18\bin')
-TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship','funding_peer','funding_peer_alias','grant_observation','grant_screening','nccs_paid_grant','nccs_import_receipt')
+TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship','funding_peer','funding_peer_alias','grant_observation','grant_screening','nccs_paid_grant','nccs_import_receipt','ce_project','ce_participant','ce_receipt')
 NULL='__432_GFI_NULL_9db02b9a__'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run():
@@ -43,9 +43,9 @@ def run():
         sql('qa_bootstrap','postgres','CREATE DATABASE qa_gfi OWNER qa_owner;')
         sql('qa_bootstrap','postgres','REVOKE ALL ON DATABASE qa_gfi FROM PUBLIC; GRANT CONNECT ON DATABASE qa_gfi TO qa_reader;')
         check('owner_not_superuser',sql('qa_owner','qa_gfi','SELECT NOT rolsuper FROM pg_roles WHERE rolname=current_user;')=='t')
-        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_002_sources.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_003_funding.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_004_nccs.sql').read_text(encoding='utf-8')
+        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_002_sources.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_003_funding.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_004_nccs.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_005_creative_europe.sql').read_text(encoding='utf-8')
         sql('qa_owner','qa_gfi',schema);sql('qa_owner','qa_gfi',schema)
-        check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='23')
+        check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='26')
         counts={};copy_cmds=['BEGIN;']
         with closing(sqlite3.connect(source.resolve().as_uri()+'?mode=ro',uri=True)) as c:
             c.execute('PRAGMA query_only=ON')
@@ -67,6 +67,8 @@ def run():
             for cur,amount in c.execute('SELECT currency,amount_awarded FROM grant_unique'):
                 funding_expected[cur]=funding_expected.get(cur,Decimal(0))+Decimal(amount)
             grant_count=c.execute('SELECT count(*) FROM grant_unique').fetchone()[0]
+            ce_count=c.execute('SELECT count(*) FROM ce_project').fetchone()[0]
+            ce_total=sum((Decimal(r[0]) for r in c.execute("SELECT indicative_award_eur FROM ce_project WHERE match_basis<>'bg_only' AND indicative_award_eur IS NOT NULL")),Decimal(0))
             nccs_count=c.execute('SELECT count(*) FROM nccs_paid_reviewable').fetchone()[0]
             nccs_total=sum((Decimal(r[0]) for r in c.execute('SELECT reported_paid_usd FROM nccs_paid_reviewable')),Decimal(0))
         copy_cmds.append('COMMIT;')
@@ -74,6 +76,9 @@ def run():
         for table,count in counts.items():check('count_'+table,sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.'+table+';')==str(count))
         md5sql="SELECT md5(string_agg(jurisdiction||'|'||scheme||'|'||identifier,E'\\n' ORDER BY jurisdiction,scheme,identifier)) FROM gfi_432.entity;"
         check('identity_set_exact',sql('qa_owner','qa_gfi',md5sql)==expect)
+        check('ce_project_parity',sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.ce_project;')==str(ce_count))
+        check('ce_project_amount_parity',Decimal(sql('qa_owner','qa_gfi','SELECT music_indicative_project_awards_eur FROM gfi_432.ce_snapshot;'))==ce_total)
+        check('ce_coordinator_coverage',sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.ce_participant WHERE slot=0;')==str(ce_count))
         check('nccs_reviewable_parity',sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.nccs_paid_reviewable;')==str(nccs_count))
         check('nccs_decimal_parity',Decimal(sql('qa_owner','qa_gfi','SELECT sum(reported_paid_usd) FROM gfi_432.nccs_paid_reviewable;'))==nccs_total)
         check('grant_unique_parity',sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.grant_unique;')==str(grant_count))
@@ -87,12 +92,15 @@ def run():
         sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.funding_evidence SELECT 'qa-evidence',jurisdiction,scheme,identifier,'https://example.org',now(),'financial','synthetic QA','verified' FROM gfi_432.entity LIMIT 1;")
         check('missing_period_rejected',sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue',NULL,'EUR',1);",True))
         sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue','2025-12-31','EUR',1); DELETE FROM gfi_432.financial_fact WHERE evidence_id='qa-evidence'; DELETE FROM gfi_432.funding_evidence WHERE id='qa-evidence';")
-        sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot,gfi_432.discovery_snapshot,gfi_432.funding_snapshot,gfi_432.funding_awarded_totals,gfi_432.nccs_snapshot TO qa_reader;')
+        sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot,gfi_432.discovery_snapshot,gfi_432.funding_snapshot,gfi_432.funding_awarded_totals,gfi_432.nccs_snapshot,gfi_432.ce_snapshot TO qa_reader;')
         view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')
         discovery_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')
         check('reader_discovery_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')==discovery_view)
         funding_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.funding_snapshot;')
         nccs_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.nccs_snapshot;')
+        ce_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.ce_snapshot;')
+        check('reader_ce_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.ce_snapshot;')==ce_view)
+        check('reader_ce_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.ce_participant LIMIT 1;',True))
         check('reader_nccs_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.nccs_snapshot;')==nccs_view)
         check('reader_nccs_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.nccs_paid_grant LIMIT 1;',True))
         check('reader_funding_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.funding_snapshot;')==funding_view and funding_totals('qa_reader','qa_gfi')==funding_expected)
@@ -108,8 +116,9 @@ def run():
         check('restore_discovery_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.discovery_snapshot;')==discovery_view)
         check('restore_funding_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.funding_snapshot;')==funding_view and funding_totals('qa_owner','qa_restore')==funding_expected)
         check('restore_nccs_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.nccs_snapshot;')==nccs_view)
+        check('restore_ce_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.ce_snapshot;')==ce_view)
         check('source_unchanged',sha(source)==before)
-        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'funding_schema_sha256':sha(ROOT/'postgres_003_funding.sql'),'nccs_schema_sha256':sha(ROOT/'postgres_004_nccs.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
+        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'funding_schema_sha256':sha(ROOT/'postgres_003_funding.sql'),'nccs_schema_sha256':sha(ROOT/'postgres_004_nccs.sql'),'ce_schema_sha256':sha(ROOT/'postgres_005_creative_europe.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
     finally:
         if data.exists() and (started or not cli('pg_ctl',['-D',data,'status'],fail=True)):
             cli('pg_ctl',['-D',data,'-w','-t','20','-m','fast','stop'])
