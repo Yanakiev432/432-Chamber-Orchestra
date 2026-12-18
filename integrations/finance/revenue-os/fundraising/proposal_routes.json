@@ -1,0 +1,133 @@
+{
+  "checked_on": "2026-12-18",
+  "expires_on": "2027-01-01",
+  "sources": [
+    {
+      "key": "ucb_policy",
+      "url": "https://www.unicreditbulbank.bg/bg/za-nas/ustoichivost/sponsorstva-i-dareniya/",
+      "anchors": [
+        "класическа музика",
+        "предложение за спонсорство"
+      ],
+      "claim": "The bank identifies classical music among its sponsorship priorities and accepts proposals. Reputation, long-term impact and financial-sector exclusivity matter."
+    },
+    {
+      "key": "ucb_identity",
+      "url": "https://www.unicreditbulbank.bg/en/about-us/unicredit/",
+      "anchors": [
+        "831919536"
+      ],
+      "claim": "Official bank page identifies UniCredit Bulbank AD by UIC 831919536."
+    },
+    {
+      "key": "abf_faq",
+      "url": "https://us4bg.org/faq/",
+      "anchors": [
+        "symphony orchestras",
+        "ongoing basis"
+      ],
+      "claim": "Orchestras are among possible applicant types. Funding requires one of the foundation's current priority pathways."
+    },
+    {
+      "key": "abf_pathway",
+      "url": "https://us4bg.org/pathways/private-sector-civil-society-collaborative-impact/",
+      "anchors": [
+        "resource mobilization",
+        "corporate giving"
+      ],
+      "claim": "Private-sector and civil-society collaboration includes joint projects, resources and corporate giving; a concert alone is not sufficient."
+    },
+    {
+      "key": "abf_apply",
+      "url": "https://us4bg.org/how-to-apply-for-funding/",
+      "anchors": [
+        "Applications are considered throughout the year"
+      ],
+      "claim": "Rolling project inquiry procedure; online form availability must be checked before submitting."
+    },
+    {
+      "key": "fantastico_rules",
+      "url": "https://doteb.fantastico.bg/",
+      "anchors": [
+        "206255903",
+        "13 000",
+        "09.04.2026"
+      ],
+      "claim": "2026 competition closed April 9; historical cap EUR 13,000; organiser EIK 206255903. New 2027 terms are not confirmed."
+    },
+    {
+      "key": "sofia_calendar",
+      "url": "https://sopf.sofia.bg/bg/web/guest/w/8146922",
+      "anchors": [
+        "13 декември 2026",
+        "Календар на културните събития"
+      ],
+      "claim": "The strategic/significant events intake for 2027 closed December 13, 2026."
+    }
+  ],
+  "routes": [
+    {
+      "id": "unicredit_bg_rolling",
+      "name": "UniCredit Bulbank — cultural sponsorship",
+      "state": "announced",
+      "deadline": null,
+      "scope": "institutional_sponsorship",
+      "decision": "conditional",
+      "missing": "Confirm Foundation registration and authority, programme, documented impact, reputation, actual budget and absence of conflicting financial-sector exclusivity.",
+      "source_keys": [
+        "ucb_policy",
+        "ucb_identity"
+      ],
+      "subject": [
+        "BG",
+        "EIK",
+        "831919536"
+      ]
+    },
+    {
+      "id": "abf_bg_rolling",
+      "name": "America for Bulgaria Foundation — project inquiry",
+      "state": "announced",
+      "deadline": null,
+      "scope": "civil_society_business_collaboration",
+      "decision": "conditional",
+      "missing": "Genuine joint business/civil-society initiative within current priority pathway, confirmed applicant facts, partner participation, project budget and working inquiry form.",
+      "source_keys": [
+        "abf_faq",
+        "abf_pathway",
+        "abf_apply"
+      ],
+      "subject": null
+    },
+    {
+      "id": "fantastico_2027_watch",
+      "name": "Fantastico do teb — next competition",
+      "state": "watch",
+      "deadline": null,
+      "scope": "performing_arts_grant",
+      "decision": "unknown",
+      "missing": "2026 intake is closed. Monitor for actual 2027 rules and dates; confirm legal eligibility, one-project rule, non-profit use, rights and current cap.",
+      "source_keys": [
+        "fantastico_rules"
+      ],
+      "subject": [
+        "BG",
+        "EIK",
+        "206255903"
+      ]
+    },
+    {
+      "id": "sofia_calendar_2027",
+      "name": "Sofia cultural calendar — strategic/significant events 2027",
+      "state": "closed",
+      "deadline": "2026-12-13T23:59:59+02:00",
+      "scope": "municipal_grant",
+      "decision": "ineligible",
+      "missing": "This intake closed; monitor next announced round. Do not prepare submission for the closed intake.",
+      "source_keys": [
+        "sofia_calendar"
+      ],
+      "subject": null
+    }
+  ]
+}

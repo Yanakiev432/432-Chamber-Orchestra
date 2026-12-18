@@ -1,0 +1,119 @@
+[
+  {
+    "route": "unicredit_bg_rolling",
+    "language": "bg",
+    "title": "The First Sound Again — дългосрочно партньорство за камерна музика",
+    "type": "sponsorship",
+    "premise": "Банката посочва класическата музика сред приоритетите си. Предлагаме институционално партньорство, а не еднократна молба за дарение.",
+    "idea": "Серия камерни концерти и образователни срещи с публика, съчетани с документиране на изпълнителския процес и достъпни музикални материали. Конкретният репертоар и мащаб се определят от художествената концепция на 432.",
+    "deliverables": [
+      "Предварително съгласувана концертна програма",
+      "Достъп за публика и образователен компонент",
+      "Отчет за посещаемост, реализирани дейности и използване на подкрепата"
+    ],
+    "conditions": [
+      "Дългосрочен ефект",
+      "Ексклузивност във финансовия сектор само при писмено съгласие",
+      "Никакви обещани рекламни или договорни права без одобрение"
+    ],
+    "opening": "Уважаеми екип на УниКредит Булбанк, бихме желали да обсъдим възможност за дългосрочно институционално партньорство с Камерен оркестър 432 в областта на класическата музика. Художествената ни идея е да изградим концертна и образователна програма, която съчетава високо професионално изпълнение с устойчив достъп на публиката до музиката."
+  },
+  {
+    "route": "abf_bg_rolling",
+    "language": "bg",
+    "title": "432 — бизнес и гражданско общество в подкрепа на камерната музика",
+    "type": "grant",
+    "premise": "Възможен проект само ако реални граждански и бизнес партньори участват в устойчив механизъм за подкрепа; концертът сам по себе си не доказва съответствие.",
+    "idea": "Пилотен модел за партньорство между независима културна организация и местния бизнес: прозрачни правила за ресурсна подкрепа, споделено знание и публичен отчет. Музикалните дейности са част от проверимия механизъм, не претекст за грант.",
+    "deliverables": [
+      "Писмено потвърдени партньори",
+      "Публично описан модел за сътрудничество и отчетност",
+      "Оценка на пилотните дейности"
+    ],
+    "conditions": [
+      "Реална съвместна цел с гражданското общество и бизнеса",
+      "Одобрена проектна рамка и бюджет",
+      "Проверена форма за запитване"
+    ],
+    "opening": "Бихме желали предварително да обсъдим проектна идея за устойчиво сътрудничество между независим културен оператор и бизнес партньори в България. Преди да подадем пълно предложение, бихме искали да установим дали такава рамка попада в актуалното направление за съвместно въздействие на частния сектор и гражданското общество."
+  },
+  {
+    "route": "ce_coop_2027",
+    "language": "en",
+    "title": "European Chamber Music Laboratory — heritage, listening and performance",
+    "type": "grant",
+    "premise": "Cooperation-project history includes international orchestral networks and the LOST MUSIC project with Bulgarian participation. The 2027 call terms are not yet confirmed.",
+    "idea": "A proposed cross-border chamber music collaboration exploring historical tuning, performance practice, listening and contemporary interpretation. Each partner would co-design artistic activities, audience access and knowledge exchange.",
+    "deliverables": [
+      "Partner concept and joint work packages",
+      "Artist exchange and co-produced performances",
+      "Accessible documentation and evaluation"
+    ],
+    "conditions": [
+      "Official 2027 call",
+      "Confirmed eligible consortium",
+      "Co-financing and work-package budgets",
+      "No partner or venue is represented as secured"
+    ],
+    "opening": "We are exploring a European cooperation project on chamber music, performance practice and audience engagement. We would welcome an initial discussion with potential partners to determine whether a genuinely shared artistic programme and eligible consortium can be developed."
+  },
+  {
+    "route": "evs_2027",
+    "language": "en",
+    "title": "Contemporary chamber music — new listening perspectives",
+    "type": "grant",
+    "premise": "Only a genuine contemporary-music programme is appropriate for this foundation.",
+    "idea": "A proposed programme of contemporary string repertoire with an articulated musical question and, where artistically justified, a new work or commission. Tuning and listening research may inform the programme but cannot replace the contemporary-music requirement.",
+    "deliverables": [
+      "Approved contemporary repertoire and artistic rationale",
+      "Composer and performance rights confirmation",
+      "Documented concerts and project accounting"
+    ],
+    "conditions": [
+      "Contemporary repertoire approved",
+      "Eligible timing",
+      "Co-financing and actual budget",
+      "No commission promised"
+    ],
+    "opening": "We are developing a possible contemporary chamber-music project and wish to assess whether its artistic concept, performance dates and financing structure satisfy the Foundation's project-funding criteria."
+  },
+  {
+    "route": "kurt_weill_2027",
+    "language": "en",
+    "title": "Weill / Blitzstein — chamber performance inquiry",
+    "type": "grant",
+    "premise": "The foundation funds repertoire-specific projects; 2025 filing data reports funding to Royal Philharmonic Orchestra.",
+    "idea": "Investigate a professionally viable chamber programme centred on works by Kurt Weill or Marc Blitzstein, using only existing authorised versions or arrangements for which rights can be secured.",
+    "deliverables": [
+      "Repertoire and rights review",
+      "Programme and performance plan",
+      "Budget and professional eligibility documentation"
+    ],
+    "conditions": [
+      "Eligible composer and specific works",
+      "Licensing",
+      "Current application category and deadline",
+      "Owner artistic approval"
+    ],
+    "opening": "We would like to explore whether a proposed professional chamber performance of eligible repertoire could fit your grant programme. We are assessing the works, authorised scoring, dates and rights before preparing a formal application."
+  },
+  {
+    "route": "fantastico_2027_watch",
+    "language": "bg",
+    "title": "Камерна музика и достъп до сценичните изкуства",
+    "type": "grant",
+    "premise": "Сценичните изкуства са били допустима сфера през 2026 г. Новата процедура не е потвърдена.",
+    "idea": "Проект за достъп до камерна музика и работа с публика, с конкретни образователни и концертни дейности. Подготвя се само концепция за бъдеща процедура; не се подава към приключилата.",
+    "deliverables": [
+      "Реалистичен график",
+      "Измерими резултати за достъп до изкуство",
+      "Целеви бюджет и отчет"
+    ],
+    "conditions": [
+      "Публикувани правила за 2027 г.",
+      "Проверка на ограниченията за приходи и права върху материалите",
+      "Без разходи преди договор"
+    ],
+    "opening": "Концепция за бъдеща конкурсна процедура: професионална камерна музика, съчетана с достъпни срещи с публиката и ясен отчет за обществената полза."
+  }
+]

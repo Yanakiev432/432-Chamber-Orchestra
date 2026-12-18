@@ -270,5 +270,61 @@
     "url": "https://amphionfoundation.org/past-grants/50154",
     "status": "live_frozen_20261218",
     "policy": "publisher_terms_review_before_redistribution"
+  },
+  {
+    "id": "proposal_ucb_policy",
+    "scope": "BG",
+    "kind": "grant_or_sponsorship_policy",
+    "url": "https://www.unicreditbulbank.bg/bg/za-nas/ustoichivost/sponsorstva-i-dareniya/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "proposal_ucb_identity",
+    "scope": "BG",
+    "kind": "grant_or_sponsorship_policy",
+    "url": "https://www.unicreditbulbank.bg/en/about-us/unicredit/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "proposal_abf_faq",
+    "scope": "BG",
+    "kind": "grant_or_sponsorship_policy",
+    "url": "https://us4bg.org/faq/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "proposal_abf_pathway",
+    "scope": "BG",
+    "kind": "grant_or_sponsorship_policy",
+    "url": "https://us4bg.org/pathways/private-sector-civil-society-collaborative-impact/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "proposal_abf_apply",
+    "scope": "BG",
+    "kind": "grant_or_sponsorship_policy",
+    "url": "https://us4bg.org/how-to-apply-for-funding/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "proposal_fantastico_rules",
+    "scope": "BG",
+    "kind": "grant_or_sponsorship_policy",
+    "url": "https://doteb.fantastico.bg/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "proposal_sofia_calendar",
+    "scope": "BG",
+    "kind": "grant_or_sponsorship_policy",
+    "url": "https://sopf.sofia.bg/bg/web/guest/w/8146922",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
   }
 ]
