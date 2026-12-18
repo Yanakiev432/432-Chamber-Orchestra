@@ -1,5 +1,5 @@
 """Isolated PostgreSQL 18 QA of the local GFI projection. Never uses existing DB services."""
-import csv,hashlib,json,os,re,secrets,shutil,socket,sqlite3,subprocess,tempfile
+import csv,hashlib,json,os,re,secrets,shutil,socket,sqlite3,subprocess,tempfile,sys
 from pathlib import Path
 from contextlib import closing
 from decimal import Decimal
@@ -43,7 +43,7 @@ def run(export_bundle=False):
         sql('qa_bootstrap','postgres','CREATE DATABASE qa_gfi OWNER qa_owner;')
         sql('qa_bootstrap','postgres','REVOKE ALL ON DATABASE qa_gfi FROM PUBLIC; GRANT CONNECT ON DATABASE qa_gfi TO qa_reader;')
         check('owner_not_superuser',sql('qa_owner','qa_gfi','SELECT NOT rolsuper FROM pg_roles WHERE rolname=current_user;')=='t')
-        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_002_sources.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_003_funding.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_004_nccs.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_005_creative_europe.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_006_music.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_007_proposal.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_008_applicant.sql').read_text(encoding='utf-8')
+        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_002_sources.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_003_funding.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_004_nccs.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_005_creative_europe.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_006_music.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_007_proposal.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_008_applicant.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_009_runtime.sql').read_text(encoding='utf-8')
         sql('qa_owner','qa_gfi',schema);sql('qa_owner','qa_gfi',schema)
         check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='32')
         counts={};copy_cmds=['BEGIN;']
@@ -77,6 +77,7 @@ def run(export_bundle=False):
             nccs_total=sum((Decimal(r[0]) for r in c.execute('SELECT reported_paid_usd FROM nccs_paid_reviewable')),Decimal(0))
         copy_cmds.append('COMMIT;')
         sql('qa_owner','qa_gfi','\n'.join(copy_cmds))
+        counts.update(identity_link=0,financial_fact=0)
         for table,count in counts.items():check('count_'+table,sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.'+table+';')==str(count))
         md5sql="SELECT md5(string_agg(jurisdiction||'|'||scheme||'|'||identifier,E'\\n' ORDER BY jurisdiction,scheme,identifier)) FROM gfi_432.entity;"
         check('identity_set_exact',sql('qa_owner','qa_gfi',md5sql)==expect)
@@ -102,6 +103,16 @@ def run(export_bundle=False):
         check('missing_period_rejected',sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue',NULL,'EUR',1);",True))
         sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue','2025-12-31','EUR',1); DELETE FROM gfi_432.financial_fact WHERE evidence_id='qa-evidence'; DELETE FROM gfi_432.funding_evidence WHERE id='qa-evidence';")
         sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot,gfi_432.discovery_snapshot,gfi_432.funding_snapshot,gfi_432.funding_awarded_totals,gfi_432.nccs_snapshot,gfi_432.ce_snapshot,gfi_432.music_snapshot,gfi_432.funding_route_snapshot,gfi_432.proposal_review_snapshot,gfi_432.applicant_evidence_snapshot TO qa_reader;')
+        from postgres_runtime import VIEWS,dispatch
+        from domain import local_qa
+        from workbench import LANES
+        api_grants='GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON '+','.join('gfi_432.'+v for v in VIEWS)+' TO qa_reader;'
+        sql('qa_owner','qa_gfi',api_grants)
+        cases=[('snapshot',{}),('research_queue',{'limit':50}),('programmes',{'limit':50})]+[('candidate_research',{'lane':l,'limit':50}) for l in LANES]+[(op,{'as_of':d}) for op in ('funding_routes','proposal_summaries','daily_status') for d in ('2026-12-18','2027-02-01')]
+        for i,(op,args) in enumerate(cases):
+            actual=dispatch(lambda q:sql('qa_reader','qa_gfi',q),op,args);expected=local_qa(op,args,source)
+            actual.pop('scope');expected.pop('scope');check('runtime_parity_'+str(i)+'_'+op,actual==expected)
+        check('runtime_all_base_tables_denied',all(sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.'+t+' LIMIT 1;',True) for t in counts))
         view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')
         discovery_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')
         check('reader_discovery_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')==discovery_view)
@@ -126,6 +137,10 @@ def run(export_bundle=False):
         check('reader_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')==view)
         check('reader_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.entity LIMIT 1;',True))
         check('reader_write_denied',sql('qa_reader','qa_gfi','DELETE FROM gfi_432.entity;',True))
+        # Content parity of every table, including empty tables. UTC JSONB canonical rows; multiset order independent.
+        def table_digest(db,t):
+            return sql('qa_owner',db,"SET TIME ZONE 'UTC'; SET DateStyle TO ISO, YMD; SELECT encode(sha256(convert_to(coalesce(string_agg(h,'' ORDER BY h COLLATE \"C\"),''),'UTF8')),'hex') FROM (SELECT encode(sha256(convert_to(to_jsonb(x)::text,'UTF8')),'hex') h FROM gfi_432."+t+" x) q;")
+        table_digests={t:table_digest('qa_gfi',t) for t in counts}
         backup=scratch/'gfi.dump';cli('pg_dump',[*dbargs('qa_owner','qa_gfi'),'-Fc','--schema=gfi_432','--no-acl','--no-owner','-f',backup],user='qa_owner')
         sql('qa_bootstrap','postgres','CREATE DATABASE qa_restore OWNER qa_owner;')
         sql('qa_bootstrap','postgres','REVOKE ALL ON DATABASE qa_restore FROM PUBLIC; GRANT CONNECT ON DATABASE qa_restore TO qa_reader;')
@@ -141,8 +156,45 @@ def run(export_bundle=False):
         check('restore_music_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.music_snapshot ORDER BY funder;')==music_view)
         check('restore_proposal_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.proposal_review_snapshot ORDER BY route_id,checked_on;')==proposal_view)
         check('restore_applicant_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.applicant_evidence_snapshot ORDER BY kind;')==applicant_view)
+        check('restore_all_table_digests',all(table_digest('qa_restore',t)==h for t,h in table_digests.items()))
+        # Exercise the actual production entry point with its exact service/database/role contract, only in this scratch cluster.
+        from deploy_owner import install,preflight,verify_tables,verify_reader
+        demo_manifest={'status':'PASS','production_changed':False,'scratch_removed':True,'table_counts':counts,'table_digests_sha256':table_digests,
+          'deployment_bundle':{'sha256':sha(backup),'bytes':backup.stat().st_size,'scope':'private_gfi_432_schema_only','live_restore_authorized':False}}
+        admin=lambda db,q:sql('qa_bootstrap',db,q)
+        def restore_candidate(p):
+            cli('pg_restore',[*dbargs('qa_bootstrap','gfi432'),'--role=gfi432_owner','--exit-on-error','--no-owner','--no-acl','--single-transaction',p],user='qa_bootstrap')
+        installed=install(admin,restore_candidate,backup,demo_manifest)
+        check('operator_install_isolated',installed['status']=='DATABASE_CANDIDATE_VERIFIED' and installed['tables_exact']==32)
+        try:
+            preflight(admin)
+        except ValueError as ex:check('operator_existing_target_denied',str(ex)=='TARGET_OR_ROLE_EXISTS_STOP')
+        else:raise RuntimeError('OPERATOR_EXISTING_TARGET_ALLOWED')
+        pw=secrets.token_hex(24)
+        sql('qa_bootstrap','postgres',"ALTER ROLE gfi432_reader PASSWORD '"+pw+"';")
+        svc=scratch/'gfi.pg_service.conf';passfile=scratch/'gfi.pgpass'
+        svc.write_text('[gfi432_reader]\nhost=127.0.0.1\nport='+str(port)+'\ndbname=gfi432\nuser=gfi432_reader\n',encoding='ascii')
+        passfile.write_text('127.0.0.1:'+str(port)+':gfi432:gfi432_reader:'+pw+'\n',encoding='ascii')
+        env=os.environ.copy()
+        for k in tuple(env):
+            if k.startswith('PG') or k.startswith('GFI_PG_'):env.pop(k)
+        env.update(GFI_PG_ACTIVATED='1',GFI_PG_SERVICE='gfi432_reader',PGSERVICEFILE=str(svc),PGPASSFILE=str(passfile),PATH=str(BIN)+os.pathsep+env.get('PATH',''))
+        def runtime_cli(op,args,e=env):
+            return subprocess.run([sys.executable,str(ROOT/'postgres_runtime.py'),op],input=json.dumps(args).encode(),capture_output=True,env=e,timeout=40)
+        for i,(op,args) in enumerate(cases):
+            r=runtime_cli(op,args)
+            if r.returncode:raise RuntimeError('RUNTIME_CLI_'+op+'_'+r.stderr.decode('utf-8',errors='replace')[-1000:])
+            actual=json.loads(r.stdout);expected=local_qa(op,args,source)
+            actual.pop('scope');expected.pop('scope');check('runtime_cli_parity_'+str(i)+'_'+op,actual==expected)
+        check('runtime_cli_disabled',runtime_cli('snapshot',{},env|{'GFI_PG_ACTIVATED':'0'}).returncode!=0)
+        check('runtime_cli_wrong_service',runtime_cli('snapshot',{},env|{'GFI_PG_SERVICE':'other'}).returncode!=0)
+        svc.write_text(svc.read_text(encoding='ascii').replace('dbname=gfi432','dbname=qa_gfi'),encoding='ascii')
+        passfile.write_text(passfile.read_text(encoding='ascii')+'127.0.0.1:'+str(port)+':qa_gfi:gfi432_reader:'+pw+'\n',encoding='ascii')
+        sql('qa_bootstrap','postgres','GRANT CONNECT ON DATABASE qa_gfi TO gfi432_reader;')
+        check('runtime_cli_wrong_database',runtime_cli('snapshot',{}).returncode!=0)
+        svc.unlink();passfile.unlink()
         check('source_unchanged',sha(source)==before)
-        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'funding_schema_sha256':sha(ROOT/'postgres_003_funding.sql'),'nccs_schema_sha256':sha(ROOT/'postgres_004_nccs.sql'),'ce_schema_sha256':sha(ROOT/'postgres_005_creative_europe.sql'),'music_schema_sha256':sha(ROOT/'postgres_006_music.sql'),'proposal_schema_sha256':sha(ROOT/'postgres_007_proposal.sql'),'applicant_schema_sha256':sha(ROOT/'postgres_008_applicant.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
+        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'funding_schema_sha256':sha(ROOT/'postgres_003_funding.sql'),'nccs_schema_sha256':sha(ROOT/'postgres_004_nccs.sql'),'ce_schema_sha256':sha(ROOT/'postgres_005_creative_europe.sql'),'music_schema_sha256':sha(ROOT/'postgres_006_music.sql'),'proposal_schema_sha256':sha(ROOT/'postgres_007_proposal.sql'),'applicant_schema_sha256':sha(ROOT/'postgres_008_applicant.sql'),'runtime_schema_sha256':sha(ROOT/'postgres_009_runtime.sql'),'identity_digest_md5':expect,'table_digests_sha256':table_digests,'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
         if export_bundle:
             out=ROOT/'state/deploy';out.mkdir(exist_ok=True,parents=True)
             d=sha(backup);target=out/('gfi_432-'+d+'.dump')
