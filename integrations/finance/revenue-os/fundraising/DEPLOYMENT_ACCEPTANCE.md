@@ -27,12 +27,12 @@ The native owner installer is deploy_owner.py, not a remote-agent adapter. It re
 
 ### Native owner run (after approved private transfer to Fujitsu)
 
-Transfer the exact hash-named archive from Lenovo state/deploy and the reviewed fundraising code/qa-20261218-v10.json through the existing authenticated private SSH connection. No public repository, cloud upload or chat attachment for the archive. On Fujitsu, from the transferred fundraising code directory, execute in your own interactive terminal:
+Transfer the exact hash-named archive from Lenovo state/deploy and the reviewed fundraising code/qa-20261218-v11.json through the existing authenticated private SSH connection. No public repository, cloud upload or chat attachment for the archive. On Fujitsu, from the transferred fundraising code directory, execute in your own interactive terminal:
 
 ```bash
 sudo -v
-python3 deploy_owner.py --archive /path/to/verified/gfi_432-HASH.dump --manifest qa-20261218-v10.json
-python3 deploy_owner.py --archive /path/to/verified/gfi_432-HASH.dump --manifest qa-20261218-v10.json --apply
+python3 deploy_owner.py --archive /path/to/verified/gfi_432-HASH.dump --manifest qa-20261218-v11.json
+python3 deploy_owner.py --archive /path/to/verified/gfi_432-HASH.dump --manifest qa-20261218-v11.json --apply
 ```
 
 Replace the archive path with the actual manifest filename. The first call is read-only preflight; the second requires typing DEPLOY followed by the exact verified SHA256. Use only a trusted checkout of the reviewed commit. This is native owner authorization, not an RA policy workaround.
@@ -45,3 +45,5 @@ printf '{"as_of":"2026-12-18"}' | GFI_PG_ACTIVATED=1 GFI_PG_SERVICE=gfi432_reade
 ```
 
 Record the actual live role/DB, runtime output, independent backup/restore and reader denial checks. These steps require native authorization; staging tests do not prove Fujitsu acceptance. BRAIN live registration/dispatch, authenticated interface, approved scheduling and CRM writes are separately gated. No additional software expense.
+
+Latest accepted archive: gfi_432-e6f4eed3df3883238801ad790f55da8f81f407bcb9c0787383d08155e906b64f.dump (2,325,392 bytes), receipt qa-20261218-v11.json. The v0.10 archive is retained as historical evidence, not the current candidate.

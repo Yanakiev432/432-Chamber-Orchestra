@@ -5,7 +5,7 @@ from contextlib import closing
 from decimal import Decimal
 ROOT=Path(__file__).resolve().parent
 BIN=Path(r'C:\Program Files\PostgreSQL\18\bin')
-TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship','funding_peer','funding_peer_alias','grant_observation','grant_screening','nccs_paid_grant','nccs_import_receipt','ce_project','ce_participant','ce_receipt','music_support_observation','music_archive_receipt','funding_route_review','proposal_source_review','proposal_route_basis','applicant_public_evidence')
+TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship','funding_peer','funding_peer_alias','grant_observation','grant_screening','nccs_paid_grant','nccs_import_receipt','ce_project','ce_participant','ce_receipt','music_support_observation','music_archive_receipt','funding_route_review','proposal_source_review','proposal_route_basis','applicant_public_evidence','financial_fact')
 NULL='__432_GFI_NULL_9db02b9a__'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(export_bundle=False):
@@ -67,6 +67,7 @@ def run(export_bundle=False):
             for cur,amount in c.execute('SELECT currency,amount_awarded FROM grant_unique'):
                 funding_expected[cur]=funding_expected.get(cur,Decimal(0))+Decimal(amount)
             grant_count=c.execute('SELECT count(*) FROM grant_unique').fetchone()[0]
+            financial_expected=sorted((r[0],r[1],r[2],r[3],Decimal(r[4])) for r in c.execute('SELECT evidence_id,metric,period_end,currency,amount FROM financial_fact'))
             applicant_count=c.execute('SELECT count(*) FROM applicant_public_evidence').fetchone()[0]
             proposal_count=c.execute('SELECT count(*) FROM proposal_route_basis').fetchone()[0]
             music_total=sum((Decimal(r[0]) for r in c.execute('SELECT reported_award_usd FROM music_support_observation WHERE reported_award_usd IS NOT NULL')),Decimal(0))
@@ -77,10 +78,13 @@ def run(export_bundle=False):
             nccs_total=sum((Decimal(r[0]) for r in c.execute('SELECT reported_paid_usd FROM nccs_paid_reviewable')),Decimal(0))
         copy_cmds.append('COMMIT;')
         sql('qa_owner','qa_gfi','\n'.join(copy_cmds))
-        counts.update(identity_link=0,financial_fact=0)
+        counts.update(identity_link=0)
         for table,count in counts.items():check('count_'+table,sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.'+table+';')==str(count))
         md5sql="SELECT md5(string_agg(jurisdiction||'|'||scheme||'|'||identifier,E'\\n' ORDER BY jurisdiction,scheme,identifier)) FROM gfi_432.entity;"
         check('identity_set_exact',sql('qa_owner','qa_gfi',md5sql)==expect)
+        fq='SELECT evidence_id,metric,period_end,currency,amount FROM gfi_432.financial_fact;'
+        actual_fin=sorted((a,b,c,d,Decimal(e)) for a,b,c,d,e in (line.split('|') for line in sql('qa_owner','qa_gfi',fq).splitlines()))
+        check('financial_facts_exact',actual_fin==financial_expected)
         check('applicant_provenance_parity',sql('qa_owner','qa_gfi','SELECT sum(records) FROM gfi_432.applicant_evidence_snapshot;')==str(applicant_count))
         check('proposal_provenance_parity',sql('qa_owner','qa_gfi','SELECT sum(source_observations) FROM gfi_432.proposal_review_snapshot;')==str(proposal_count))
         check('music_decimal_parity',Decimal(sql('qa_owner','qa_gfi','SELECT sum(reported_award_usd) FROM gfi_432.music_support_observation;'))==music_total)

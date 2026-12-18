@@ -366,5 +366,13 @@
     "url": "https://old-news.bnr.bg/post/100852087/kameren-orkestar-432-i-ivan-anakiev-shte-predstavat-kancert-sas-savremenna-balgarska-muzika",
     "status": "frozen_public_review_20261218",
     "policy": "review_before_reuse"
+  },
+  {
+    "id": "ucb_annual_report_2025_bg",
+    "scope": "BG",
+    "kind": "financial",
+    "url": "https://www.unicreditbulbank.bg/media/filer_public/45/41/4541ac5d-8f96-473f-8ee4-fb18e0ac2907/ucb-annual-report-2025-bg.pdf",
+    "status": "frozen_source_20261218_unreviewed_financial_facts",
+    "policy": "issuer_reported_individual_figures_not_sponsor_budget"
   }
 ]
