@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-18",
+  "host": "Fujitsu",
+  "postgresql": "18.7",
+  "qa_job_id": "102558c5-2092-492f-9289-7972630a96b1",
+  "synthetic_only": true,
+  "production_import_enabled": false,
+  "passed": 25,
+  "total": 25,
+  "checks": {
+    "atomic_rollback": true,
+    "bounded_read": true,
+    "competing_revision_retained": true,
+    "concurrent_insert_one_noop": true,
+    "conflicting_amount": true,
+    "conflicting_metadata": true,
+    "conflicting_provenance": true,
+    "conflicts_unchanged": true,
+    "duplicate_json_keys": true,
+    "duplicate_row_rejected": true,
+    "empty_qa": true,
+    "expected_hash_guard": true,
+    "false_settlement_claim_rejected": true,
+    "first_insert": true,
+    "missing_row_conflict": true,
+    "no_reviewed_figures": true,
+    "nonfinite_json": true,
+    "overprecision_rejected": true,
+    "plan_6_rows": true,
+    "production_unchanged": true,
+    "production_write_disabled": true,
+    "repeat_noop": true,
+    "sql_failure": true,
+    "temporary_db_removed": true,
+    "unknown_currency_denied": true
+  },
+  "source_sha256": {
+    "import_observations.py": "26b9a46a47b510b2f7dfa28081c06fc7a3e6f0fbe9fd542b5925a28b5b1d1274",
+    "qa_import_observations.py": "8d3335b7943006156f139674abb961d5470e059ea2d69a70d160a49c636f5ae4"
+  }
+}

@@ -19,9 +19,9 @@ CPU-only 4-core Fujitsu, 37 GiB RAM. Use Groq Free inference first; no GPU or Ge
 F01 Patreon API: campaign 332838 PASS; 51 members last confirmed, not a permanent value.
 F02 Patreon worker: 14/14 synthetic tests; installed on Fujitsu.
 F03 private provisioning: four keys format-valid and campaign verified on Lenovo, Fujitsu live sync not yet activated. Previous credential-transfer block must be respected. Use a user-authorized secure provisioning route; no chat or Git. Refresh only from one designated worker.
-F04 PostgreSQL: package/permission check pending device approval; no installation yet. Staging evidence schema in 001_evidence.sql; SQL not executed. Dedicated database, restricted roles, restore QA required.
+F04 PostgreSQL: PARTIAL LIVE. Fujitsu PG18.7, dedicated isolated revenue_432, migrations 001/002/003 deployed and verified. Local pre/post backup restore passes; separate import/review/read roles and encrypted off-host backup/restore remain open. See [F04 deployment](DEPLOYMENT-F04-20261218.md).
 F05 daily worker: activate after live configuration/API and failure-path acceptance; no cron before live PASS.
-F06 financial model: observations adapter with regression tests; actual official CSV and bank settlement verification still required.
+F06 financial model: PARTIAL. Sanitized observations adapter plus atomic QA-only import (25/25 real PostgreSQL checks, including duplicate/concurrent imports, conflicts and rollback). Default local plan only; SQL and CLI both prohibit live import. Explicit currency policy and expected SHA required. Actual official reports, provider/account/legal payee provenance, role separation, append-only review decisions and bank settlement verification remain open. See [import contract](IMPORT-OBSERVATIONS.md).
 F07 Bandcamp: pinned parser already staged, reuse it; obtain Revenue Summary and Payout Statement.
 F08 digital distribution: provider inventory, export provenance and settlement matching.
 F09 Ivan OS: private read-only finance interface, explicit freshness and evidence status; no parallel CRM.
