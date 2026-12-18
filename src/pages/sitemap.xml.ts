@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import archiveIndexationPolicy from "../content/archiveIndexationPolicy.json";
 import legacy from "../content/legacyArchive.json";
 import gmedia from "../content/legacyGmediaRoutes.json";
 import taxonomy from "../content/legacyTaxonomyRoutes.json";
@@ -42,12 +43,14 @@ const routes = [
   ...photoAttachments.items.map((item) => item.path)
 ];
 
+const archiveExclusions = new Set([...Object.keys(archiveIndexationPolicy.canonicalAliases), ...archiveIndexationPolicy.emptyArchives]);
+
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL("https://432hz-orchestra.com/");
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...routes.map((route) => `  <url><loc>${new URL(route, base).toString()}</loc></url>`),
+    ...routes.filter((route) => !archiveExclusions.has(route)).map((route) => `  <url><loc>${new URL(route, base).toString()}</loc></url>`),
     "</urlset>"
   ].join("\n");
 

@@ -17,6 +17,31 @@ assert.ok(sitemap.includes("</urlset>"), "Missing sitemap closing element.");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const legacyRecords = JSON.parse(readFileSync(resolve("src/content/legacyArchive.json"), "utf8")).items;
 const importedCount = legacyRecords.length;
+const archivePolicy = JSON.parse(readFileSync(resolve("src/content/archiveIndexationPolicy.json"), "utf8"));
+const archiveExclusions = [...Object.keys(archivePolicy.canonicalAliases), ...archivePolicy.emptyArchives];
+assert.equal(new Set(archiveExclusions).size, archiveExclusions.length, "Duplicate archive exclusion");
+const allArchiveRecords = ["legacyArchive", "legacyGmediaRoutes", "legacyTaxonomyRoutes", "legacyExtendedRoutes", "legacyFeaturedAttachments", "publicPhotoAttachmentRoutes"].flatMap((name) => JSON.parse(readFileSync(resolve("src/content/" + name + ".json"), "utf8")).items);
+const byPath = new Map(allArchiveRecords.map((record) => [record.path, record]));
+for (const [source, target] of Object.entries(archivePolicy.canonicalAliases)) {
+  const a = byPath.get(source), b = byPath.get(target);
+  assert.ok(a && b && source !== target && !archiveExclusions.includes(target), "Invalid canonical alias " + source);
+  assert.equal(a.language, b.language, "Cross-language canonical alias " + source);
+  assert.equal(a.kind, b.kind, "Mismatched archive kind " + source);
+  assert.deepEqual(a.relatedIds, b.relatedIds, "Different archive related records " + source);
+  assert.deepEqual((a.listingLinks ?? []).map((x) => x.path), (b.listingLinks ?? []).map((x) => x.path), "Different archive listings " + source);
+  assert.deepEqual(a.inlineImages, b.inlineImages, "Different archive images " + source);
+  assert.deepEqual(a.sourceLinks, b.sourceLinks, "Different source links " + source);
+}
+for (const path of archivePolicy.emptyArchives) {
+  const record = byPath.get(path);
+  assert.ok(record && ["archive_collection", "taxonomy"].includes(record.kind), "Invalid empty archive " + path);
+  assert.equal(record.relatedIds.length, 0, "Empty archive has related records " + path);
+  assert.equal((record.listingLinks ?? []).length, 0, "Empty archive has listing items " + path);
+  assert.equal(record.inlineImages.length + record.sourceLinks.length + record.audioEmbeds.length, 0, "Empty archive has content " + path);
+  assert.ok(!record.thumbnail && !record.bandcampUrl, "Empty archive has media " + path);
+  assert.ok(record.paragraphs.every((p) => /^(?:В тази колекция няма публикувани материали\.|There are no published materials in this collection\.)$/.test(p)), "Empty archive has meaningful prose " + path);
+}
+
 const retiredShopPaths = legacyRecords.filter((item) => item.dynamicWordPress).map((item) => item.path);
 assert.equal(retiredShopPaths.length, 9, "Expected nine non-indexable former-store notices");
 const gmediaCount = JSON.parse(readFileSync(resolve("src/content/legacyGmediaRoutes.json"), "utf8")).items.length;
@@ -32,7 +57,7 @@ for (const path of consolidatedPaths) {
   assert.ok(page.includes('content="noindex"'), "Consolidated route must be noindex: " + path);
 }
 const photoAttachmentCount = JSON.parse(readFileSync(resolve("src/content/publicPhotoAttachmentRoutes.json"), "utf8")).items.length;
-assert.equal(sitemapUrls.length, 27 + importedCount - retiredShopPaths.length + gmediaCount + taxonomyCount + extendedCount + attachmentCount + photoAttachmentCount, "Sitemap must enumerate every curated and historical page.");
+assert.equal(sitemapUrls.length, 27 + importedCount - retiredShopPaths.length + gmediaCount + taxonomyCount + extendedCount + attachmentCount + photoAttachmentCount - archiveExclusions.length, "Sitemap must enumerate canonical indexable pages only.");
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Duplicate sitemap URLs.");
 assert.ok(sitemapUrls.every((url) => url.startsWith(origin + "/")), "Sitemap URLs must be absolute and use the configured origin.");
 
@@ -50,7 +75,7 @@ const htmlUrls = htmlFiles.map((file) => {
   const path = rel === "index.html" ? "/" : "/" + rel.slice(0, -"index.html".length);
   return new URL(path, origin).href;
 });
-const excluded = new Set([new URL("/",origin).href,...retiredShopPaths.map((path)=>new URL(path,origin).href),...consolidatedPaths.map((path)=>new URL(path,origin).href)]);
+const excluded = new Set([new URL("/",origin).href,...retiredShopPaths.map((path)=>new URL(path,origin).href),...consolidatedPaths.map((path)=>new URL(path,origin).href),...archiveExclusions.map((path)=>new URL(path,origin).href)]);
 const indexableHtmlUrls = htmlUrls.filter((url) => !excluded.has(url));
 assert.deepEqual(new Set(sitemapUrls), new Set(indexableHtmlUrls), "Sitemap must contain only canonical content, excluding root redirect, nine retired-commerce notices and 24 verified consolidated audio redirects.");
 for (const legacyPath of retiredShopPaths) {
@@ -58,6 +83,24 @@ for (const legacyPath of retiredShopPaths) {
   assert.ok(page.includes('<meta name="robots" content="noindex,nofollow"'),"Retired commerce page must stay noindex: "+legacyPath);
 }
 const previewMode = process.env.PUBLIC_PREVIEW_MODE === "true";
+for (const [source, target] of Object.entries(archivePolicy.canonicalAliases)) {
+  const page = load(source.slice(1) + "index.html");
+  const targetUrl = new URL(target, origin).href;
+  assert.ok(page.includes('rel="canonical" href="' + targetUrl + '"'), "Incorrect archive alias canonical " + source);
+  assert.ok(sitemapUrls.includes(targetUrl), "Canonical target missing in sitemap " + target);
+  if (!previewMode) assert.ok(!page.includes('name="robots" content="noindex'), "Canonical alias also noindexed " + source);
+}
+for (const path of archivePolicy.emptyArchives) {
+  const page = load(path.slice(1) + "index.html");
+  assert.ok(page.includes('name="robots" content="' + (previewMode ? "noindex,nofollow" : "noindex,follow") + '"'), "Empty archive robots policy " + path);
+}
+for (const url of sitemapUrls) {
+  const file = decodeURIComponent(new URL(url).pathname).slice(1) + "index.html";
+  const page = load(file);
+  assert.ok(page.includes('rel="canonical" href="' + url + '"'), "Sitemap canonical mismatch " + url);
+  if (!previewMode) assert.ok(!page.includes('name="robots" content="noindex'), "Sitemap includes noindex " + url);
+}
+
 if (previewMode) {
   assert.ok(robots.includes("Disallow: /"), "Preview robots must disallow crawling.");
   assert.ok(!robots.includes("Sitemap:"), "Isolated preview must not advertise a sitemap.");
