@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "canonicalAliases": {
+    "/bg/event/": "/bg/events/",
+    "/bg/events/list/": "/bg/events/",
+    "/bg/events/month/": "/bg/events/",
+    "/en/event/": "/en/events/",
+    "/en/events/list/": "/en/events/",
+    "/en/events/month/": "/en/events/",
+    "/bg/product-tag/квартет-bg/": "/bg/product-category/аудио/музика-за-струнен-квартет/",
+    "/bg/product-tag/струнен-квартет-bg/": "/bg/product-category/аудио/музика-за-струнен-квартет/",
+    "/bg/product-tag/квартет-bg/page/2/": "/bg/product-category/аудио/музика-за-струнен-квартет/page/2/",
+    "/bg/product-tag/струнен-квартет-bg/page/2/": "/bg/product-category/аудио/музика-за-струнен-квартет/page/2/",
+    "/en/product-tag/quartet/": "/en/product-category/audio/string-quartet-music/",
+    "/en/product-tag/string-quartet/": "/en/product-category/audio/string-quartet-music/",
+    "/en/product-tag/quartet/page/2/": "/en/product-category/audio/string-quartet-music/page/2/",
+    "/en/product-tag/string-quartet/page/2/": "/en/product-category/audio/string-quartet-music/page/2/"
+  },
+  "emptyArchives": [
+    "/bg/blog/category/концертен-строй-ла-432-hz/",
+    "/bg/blog/tag/432-хц/",
+    "/bg/product-tag/соло-цигулка/",
+    "/bg/product-tag/поп/",
+    "/bg/product-tag/български/",
+    "/bg/product-tag/съвременни-bg/",
+    "/en/blog/category/uncategorized/",
+    "/en/blog/tag/432hz/",
+    "/en/product-tag/solo-violin/",
+    "/en/product-tag/pop/",
+    "/en/product-tag/bulgarian/",
+    "/en/product-tag/contemporary/",
+    "/en/product-category/uncategorized/"
+  ],
+  "canonicalAlternates": {
+    "/bg/events/": "/en/events/",
+    "/en/events/": "/bg/events/",
+    "/bg/product-category/аудио/музика-за-струнен-квартет/": "/en/product-category/audio/string-quartet-music/",
+    "/bg/product-category/аудио/музика-за-струнен-квартет/page/2/": "/en/product-category/audio/string-quartet-music/page/2/",
+    "/en/product-category/audio/string-quartet-music/": "/bg/product-category/аудио/музика-за-струнен-квартет/",
+    "/en/product-category/audio/string-quartet-music/page/2/": "/bg/product-category/аудио/музика-за-струнен-квартет/page/2/"
+  },
+  "titles": {
+    "/bg/product-category/аудио/музика-за-струнен-квартет/page/2/": {
+      "title": "Музика за струнен квартет · страница 2",
+      "description": "Историческият каталог със записи за струнен квартет на Камерен оркестър 432 — втора страница."
+    },
+    "/en/product-category/audio/string-quartet-music/page/2/": {
+      "title": "String quartet music · page 2",
+      "description": "Historical catalogue of string quartet recordings by 432 Chamber Orchestra — page 2."
+    }
+  }
+}
