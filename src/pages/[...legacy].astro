@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import archiveIndexationPolicy from "../content/archiveIndexationPolicy.json";
 import LegacyWordPressPhotoGallery from "../components/LegacyWordPressPhotoGallery.astro";
 import LegacyWordPressVideoGallery from "../components/LegacyWordPressVideoGallery.astro";
 import LegacyMusicCatalogue from "../components/LegacyMusicCatalogue.astro";
@@ -28,11 +29,18 @@ if (record.kind === "demo_attachment") return Astro.redirect(`/${lang}/recording
 const kind = bg
   ? ({ page: "Историческа страница", post: "Публикация", product: "Архивен запис", taxonomy: "Категория", event: "Концерт", event_category: "Концертна категория", event_view: "Концертен календар", gmedia_photo:"Архивна фотография", gmedia_index:"Фотоархив", gmedia_album:"Фотоалбум", gmedia_album_index:"Албуми", gmedia_gallery:"Галерия", archive_collection:"Колекция",audio_attachment:"Звукозапис",image_attachment:"Изображение",demo_attachment:"Архивен звуков откъс",photo_attachment:"Архивна фотография" } as const)[record.kind]
   : ({ page: "Historical page", post: "Publication", product: "Archive recording", taxonomy: "Category", event: "Concert", event_category: "Concert category", event_view: "Concert calendar", gmedia_photo:"Historic photograph", gmedia_index:"Photo archive", gmedia_album:"Photo album", gmedia_album_index:"Albums", gmedia_gallery:"Gallery", archive_collection:"Collection",audio_attachment:"Audio recording",image_attachment:"Image",demo_attachment:"Historic audio excerpt",photo_attachment:"Archive photograph" } as const)[record.kind];
+const archiveAliases: Record<string, string> = archiveIndexationPolicy.canonicalAliases;
+const archiveAlternates: Record<string, string> = archiveIndexationPolicy.canonicalAlternates;
+const archiveTitles: Record<string, { title: string; description: string }> = archiveIndexationPolicy.titles;
+const archiveCanonical = archiveAliases[record.path] ?? record.path;
+const archiveAlternate = archiveAlternates[archiveCanonical] ?? record.alternatePath;
+const emptyArchive = archiveIndexationPolicy.emptyArchives.includes(record.path);
+const archiveTitle = archiveTitles[record.path];
 const copy = {
   ...siteContent[lang],
   meta: {
-    title: record.title + " · 432 Chamber Orchestra",
-    description: (record.paragraphs[0] || record.title).slice(0, 155)
+    title: (archiveTitle?.title ?? record.title) + " · 432 Chamber Orchestra",
+    description: (archiveTitle?.description ?? (record.paragraphs[0] || record.title)).slice(0, 155)
   }
 };
 const itemById = new Map(legacy.items.filter((r) => r.kind === "post" || r.kind === "product" || r.kind === "event").map((r) => [r.id, r]));
@@ -62,11 +70,11 @@ const showPitchComparison = record.path === "/en/about/432-hz-concert-pitch/";
 const pitchComparisonSamples = featured.items.filter((item) => item.kind === "audio_attachment" && item.mediaMime === "audio/mpeg");
 const historicConcertPoster = record.kind === "event" && record.id === 316;
 ---
-<BaseLayout content={copy} lang={lang} canonicalHref={record.path} alternateHref={record.alternatePath} noindex={record.dynamicWordPress === true}>
+<BaseLayout content={copy} lang={lang} canonicalHref={archiveCanonical} alternateHref={archiveAlternate} noindex={record.dynamicWordPress === true} noindexFollow={emptyArchive}>
   <section class="border-b border-brand-border bg-[#122B22] py-12 md:py-20">
     <div class="container max-w-5xl">
       <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#C7A76D]">{kind}</p>
-      <h1 class="max-w-4xl font-serif text-3xl leading-tight text-[#F0E8D9] sm:text-5xl">{record.title}</h1>
+      <h1 class="max-w-4xl font-serif text-3xl leading-tight text-[#F0E8D9] sm:text-5xl">{archiveTitle?.title ?? record.title}</h1>
       {published && <p class="mt-5 text-sm text-[#D7CEBF]">{bg ? "Публикувано" : "Published"}: <time datetime={published}>{published}</time></p>}
       {record.eventDate && <p class="mt-3 text-sm text-[#D7CEBF]">{bg ? "Дата на концерта" : "Concert date"}: <time datetime={record.eventDate}>{record.eventDate}</time></p>}
     </div>
