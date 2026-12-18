@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 
@@ -94,6 +95,37 @@ for (const path of archivePolicy.emptyArchives) {
   const page = load(path.slice(1) + "index.html");
   assert.ok(page.includes('name="robots" content="' + (previewMode ? "noindex,nofollow" : "noindex,follow") + '"'), "Empty archive robots policy " + path);
 }
+const socialCardPath = "brand/social-card-v1.png";
+const socialCardUrl = new URL("/" + socialCardPath, origin).href;
+const socialCardBytes = readFileSync(join(dist, socialCardPath));
+assert.deepEqual(socialCardBytes.subarray(0, 8), Buffer.from([137,80,78,71,13,10,26,10]), "Invalid social card PNG signature");
+assert.equal(socialCardBytes.subarray(12, 16).toString("ascii"), "IHDR", "Missing social card PNG header");
+assert.equal(socialCardBytes.readUInt32BE(16), 1200, "Invalid social card width");
+assert.equal(socialCardBytes.readUInt32BE(20), 630, "Invalid social card height");
+assert.equal(socialCardBytes[25], 2, "Social card must be opaque RGB");
+assert.ok(socialCardBytes.length < 1024 * 1024, "Social card exceeds 1 MiB");
+assert.equal(createHash("sha256").update(socialCardBytes).digest("hex"), "6ecd06a7fab84f1e7373e28008556dc759b350d7fafcab9f08db53734898cdc1", "Versioned social card bytes changed; use a new versioned URL");
+const socialMeta = [
+  ['property="og:image"', socialCardUrl], ['property="og:image:secure_url"', socialCardUrl],
+  ['property="og:image:type"', "image/png"], ['property="og:image:width"', "1200"],
+  ['property="og:image:height"', "630"], ['property="og:image:alt"', "432 Chamber Orchestra"],
+  ['name="twitter:image"', socialCardUrl], ['name="twitter:image:alt"', "432 Chamber Orchestra"],
+];
+let socialCardPages = 0;
+const redirectHtmlUrls = new Set([new URL("/", origin).href, ...consolidatedPaths.map((path) => new URL(path, origin).href)]);
+for (let i = 0; i < htmlFiles.length; i++) {
+  const page = readFileSync(htmlFiles[i], "utf8");
+  const url = htmlUrls[i];
+  if (redirectHtmlUrls.has(url)) continue;
+  const metaTags = [...page.matchAll(/<meta\b[^>]*>/g)].map((match) => match[0]);
+  for (const [attribute, value] of socialMeta) {
+    const matching = metaTags.filter((tag) => tag.includes(" " + attribute + " "));
+    assert.equal(matching.length, 1, "Missing or duplicate social card metadata: " + attribute + " " + url);
+    assert.ok(matching[0].includes('content="' + value + '"'), "Social card metadata mismatch: " + attribute + " " + url);
+  }
+  socialCardPages++;
+}
+assert.equal(socialCardPages, htmlFiles.length - redirectHtmlUrls.size, "Social card full-page coverage");
 for (const url of sitemapUrls) {
   const file = decodeURIComponent(new URL(url).pathname).slice(1) + "index.html";
   const page = load(file);
@@ -128,4 +160,4 @@ for (const lang of ["bg", "en"]) {
   assert.equal(links.size, 12, "Expected exactly 12 distinct Bandcamp release links: " + lang);
 }
 
-console.log("SEO BUILD GATE PASS: " + sitemapUrls.length + " sitemap URLs, robots, 2 canonical/hreflang pages, 12 links each, schema and OG image.");
+console.log("SEO BUILD GATE PASS: " + sitemapUrls.length + " sitemap URLs, robots, 2 canonical/hreflang pages, 12 links each, schema and OG image; " + socialCardPages + " full-page raster social cards.");

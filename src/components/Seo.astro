@@ -9,7 +9,7 @@ const {
   alternateHref,
   lang,
   type = "website",
-  image = brandAssets.seal,
+  image = brandAssets.socialCard.path,
   noindex = false,
   noindexFollow = false
 } = Astro.props as {
@@ -33,6 +33,7 @@ const toUrl = (path: string) => new URL(path.startsWith("/") || /^https?:\/\//.t
 const canonical = toUrl(canonicalHref);
 const alternate = alternateHref ? toUrl(alternateHref) : null;
 const ogImage = toUrl(image);
+const defaultSocialCard = image === brandAssets.socialCard.path ? brandAssets.socialCard : null;
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "MusicGroup",
@@ -71,10 +72,18 @@ const structuredData = {
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+{defaultSocialCard && <>
+  <meta property="og:image:secure_url" content={ogImage} />
+  <meta property="og:image:type" content={defaultSocialCard.type} />
+  <meta property="og:image:width" content={String(defaultSocialCard.width)} />
+  <meta property="og:image:height" content={String(defaultSocialCard.height)} />
+  <meta property="og:image:alt" content={defaultSocialCard.alt} />
+</>}
 <meta property="og:site_name" content="432 Chamber Orchestra" />
 <meta property="og:locale" content={lang === "bg" ? "bg_BG" : "en_US"} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+{defaultSocialCard && <meta name="twitter:image:alt" content={defaultSocialCard.alt} />}
 <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
