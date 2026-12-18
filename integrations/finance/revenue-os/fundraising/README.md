@@ -159,3 +159,24 @@ Commands from fundraising directory:
 - python qa_postgres.py --export-bundle
 
 Brevo preflight is optional and read-only; use the existing locally configured environment or an explicit approved local env-file path; no secret values in chat, arguments or Git. Do not retry on HTTP failure or invoke any write endpoint. Source refresh requires a new dated review; the frozen replay is the historical checkpoint.
+
+## GFI v0.9 — applicant dossier and controlled inquiry workflow, 2026-12-18
+
+- Five applicant public evidence snapshots verified and frozen, separately recording self-reported legal identity, self-reported artistic profile, independent BNR historical evidence, and a historical announcement (not proof of a performance). Current official registry extract, representative authority, financials and future artistic programme remain unverified. No health or scientific benefits of tuning asserted.
+- Two scoped initial inquiry packets for UniCredit and America for Bulgaria, without a requested amount or financial commitment. They are drafts, not applications, offers, or approved messages. Separate formal proposal budget and eligibility gates remain mandatory.
+- Local interactive content-review journal, in a separate ignored SQLite file; exact canonical packet SHA256, explicit terminal confirmation, append-only event chain, latest decision, 24-hour expiry, route freshness, withdrawal and changed-content invalidation. Local OS account is the trust boundary; not cryptographic proof of personal identity, not a tamper-proof external audit, not a parallel CRM or BRAIN approval authority. Content review never authorizes sending, application, spending or CRM writes. Both real packets remain pending, zero review events.
+- Brevo exact existing-contact read-only guard checks full list inventory, Do Not Contact membership, blacklist, unsubscribed lists, missing fields and consent-group review. No block found is not consent or legal basis. Synthetic tests only; no actual individual contact was queried. No contact data persisted, no bulk export, no writes. Official API: https://developers.brevo.com/reference/get-contact-info . Exact-operation review design informed by https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html .
+- Public source drift detector: real repeat GET of all seven v0.8 policy sources succeeded; seven unchanged normalized visible texts, three changed raw HTML bodies. Text comparison is a review signal only; it cannot detect every policy change (e.g. linked documents, forms, images). No eligibility renewal or scheduling performed.
+- 139 Python tests, 81 isolated PostgreSQL 18.4 checks; additive migration postgres_008_applicant.sql, 32 tables, 126 source snapshots, five applicant evidence records. New private deployment archive SHA256 7881b30b6ce7e75cf3fda59f421b65975a10d46b9d615faaf42a51e2caa9c771 (2,320,014 bytes), isolated restore accepted. No private state tracked. Previously validated 28 BRAIN manifests unchanged, not live.
+- No paid API, new subscription, sends, external writes or production changes. RA psql policy denial remains unresolved; no alternate execution path used to circumvent it. GFI-09 remains blocked. Formal qualification requires current applicant/target evidence and actual project decisions. Current CRM plan limits and consent must be confirmed before any write. Actual contact and owner review are separate actions.
+
+Local commands (from fundraising directory):
+- python applicant_dossier.py --store --as-of 2026-12-18
+- python owner_review.py status
+- python owner_review.py record --route unicredit_bg_rolling --decision reviewed (owner only, local interactive terminal, content review only)
+- python public_source_monitor.py
+- python crm_contact_guard.py --env-file <existing approved local env path> (owner only; existing contact ID entered interactively)
+- python -m unittest -q
+- python qa_postgres.py --export-bundle
+
+Source fetches require explicit --fetch on applicant_dossier.py; frozen replay is the historical checkpoint. Do not silently renew review dates.

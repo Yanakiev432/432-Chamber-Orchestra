@@ -5,7 +5,7 @@ from contextlib import closing
 from decimal import Decimal
 ROOT=Path(__file__).resolve().parent
 BIN=Path(r'C:\Program Files\PostgreSQL\18\bin')
-TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship','funding_peer','funding_peer_alias','grant_observation','grant_screening','nccs_paid_grant','nccs_import_receipt','ce_project','ce_participant','ce_receipt','music_support_observation','music_archive_receipt','funding_route_review','proposal_source_review','proposal_route_basis')
+TABLES=('snapshot','entity','observation','legacy_rank','international_detail','source_link','donor_signal','programme','funding_evidence','opportunity','gleif_bg_batch','gleif_bg_page','identity_candidate','irs_bmf_candidate','gleif_relationship','funding_peer','funding_peer_alias','grant_observation','grant_screening','nccs_paid_grant','nccs_import_receipt','ce_project','ce_participant','ce_receipt','music_support_observation','music_archive_receipt','funding_route_review','proposal_source_review','proposal_route_basis','applicant_public_evidence')
 NULL='__432_GFI_NULL_9db02b9a__'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(export_bundle=False):
@@ -43,9 +43,9 @@ def run(export_bundle=False):
         sql('qa_bootstrap','postgres','CREATE DATABASE qa_gfi OWNER qa_owner;')
         sql('qa_bootstrap','postgres','REVOKE ALL ON DATABASE qa_gfi FROM PUBLIC; GRANT CONNECT ON DATABASE qa_gfi TO qa_reader;')
         check('owner_not_superuser',sql('qa_owner','qa_gfi','SELECT NOT rolsuper FROM pg_roles WHERE rolname=current_user;')=='t')
-        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_002_sources.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_003_funding.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_004_nccs.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_005_creative_europe.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_006_music.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_007_proposal.sql').read_text(encoding='utf-8')
+        schema=(ROOT/'postgres.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_002_sources.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_003_funding.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_004_nccs.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_005_creative_europe.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_006_music.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_007_proposal.sql').read_text(encoding='utf-8')+'\n'+(ROOT/'postgres_008_applicant.sql').read_text(encoding='utf-8')
         sql('qa_owner','qa_gfi',schema);sql('qa_owner','qa_gfi',schema)
-        check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='31')
+        check('migration_replay',sql('qa_owner','qa_gfi',"SELECT count(*) FROM information_schema.tables WHERE table_schema='gfi_432' AND table_type='BASE TABLE';")=='32')
         counts={};copy_cmds=['BEGIN;']
         with closing(sqlite3.connect(source.resolve().as_uri()+'?mode=ro',uri=True)) as c:
             c.execute('PRAGMA query_only=ON')
@@ -67,6 +67,7 @@ def run(export_bundle=False):
             for cur,amount in c.execute('SELECT currency,amount_awarded FROM grant_unique'):
                 funding_expected[cur]=funding_expected.get(cur,Decimal(0))+Decimal(amount)
             grant_count=c.execute('SELECT count(*) FROM grant_unique').fetchone()[0]
+            applicant_count=c.execute('SELECT count(*) FROM applicant_public_evidence').fetchone()[0]
             proposal_count=c.execute('SELECT count(*) FROM proposal_route_basis').fetchone()[0]
             music_total=sum((Decimal(r[0]) for r in c.execute('SELECT reported_award_usd FROM music_support_observation WHERE reported_award_usd IS NOT NULL')),Decimal(0))
             music_unknown=c.execute('SELECT count(*) FROM music_support_observation WHERE reported_award_usd IS NULL').fetchone()[0]
@@ -79,6 +80,7 @@ def run(export_bundle=False):
         for table,count in counts.items():check('count_'+table,sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.'+table+';')==str(count))
         md5sql="SELECT md5(string_agg(jurisdiction||'|'||scheme||'|'||identifier,E'\\n' ORDER BY jurisdiction,scheme,identifier)) FROM gfi_432.entity;"
         check('identity_set_exact',sql('qa_owner','qa_gfi',md5sql)==expect)
+        check('applicant_provenance_parity',sql('qa_owner','qa_gfi','SELECT sum(records) FROM gfi_432.applicant_evidence_snapshot;')==str(applicant_count))
         check('proposal_provenance_parity',sql('qa_owner','qa_gfi','SELECT sum(source_observations) FROM gfi_432.proposal_review_snapshot;')==str(proposal_count))
         check('music_decimal_parity',Decimal(sql('qa_owner','qa_gfi','SELECT sum(reported_award_usd) FROM gfi_432.music_support_observation;'))==music_total)
         check('music_unknown_preserved',sql('qa_owner','qa_gfi','SELECT count(*) FROM gfi_432.music_support_observation WHERE reported_award_usd IS NULL;')==str(music_unknown))
@@ -99,7 +101,7 @@ def run(export_bundle=False):
         sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.funding_evidence SELECT 'qa-evidence',jurisdiction,scheme,identifier,'https://example.org',now(),'financial','synthetic QA','verified' FROM gfi_432.entity LIMIT 1;")
         check('missing_period_rejected',sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue',NULL,'EUR',1);",True))
         sql('qa_owner','qa_gfi',"INSERT INTO gfi_432.financial_fact VALUES('qa-evidence','revenue','2025-12-31','EUR',1); DELETE FROM gfi_432.financial_fact WHERE evidence_id='qa-evidence'; DELETE FROM gfi_432.funding_evidence WHERE id='qa-evidence';")
-        sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot,gfi_432.discovery_snapshot,gfi_432.funding_snapshot,gfi_432.funding_awarded_totals,gfi_432.nccs_snapshot,gfi_432.ce_snapshot,gfi_432.music_snapshot,gfi_432.funding_route_snapshot,gfi_432.proposal_review_snapshot TO qa_reader;')
+        sql('qa_owner','qa_gfi','GRANT USAGE ON SCHEMA gfi_432 TO qa_reader; GRANT SELECT ON gfi_432.research_snapshot,gfi_432.discovery_snapshot,gfi_432.funding_snapshot,gfi_432.funding_awarded_totals,gfi_432.nccs_snapshot,gfi_432.ce_snapshot,gfi_432.music_snapshot,gfi_432.funding_route_snapshot,gfi_432.proposal_review_snapshot,gfi_432.applicant_evidence_snapshot TO qa_reader;')
         view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.research_snapshot;')
         discovery_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')
         check('reader_discovery_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.discovery_snapshot;')==discovery_view)
@@ -108,6 +110,9 @@ def run(export_bundle=False):
         ce_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.ce_snapshot;')
         music_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.music_snapshot ORDER BY funder;')
         proposal_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.proposal_review_snapshot ORDER BY route_id,checked_on;')
+        applicant_view=sql('qa_owner','qa_gfi','SELECT * FROM gfi_432.applicant_evidence_snapshot ORDER BY kind;')
+        check('reader_applicant_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.applicant_evidence_snapshot ORDER BY kind;')==applicant_view)
+        check('reader_applicant_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.applicant_public_evidence LIMIT 1;',True))
         check('reader_proposal_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.proposal_review_snapshot ORDER BY route_id,checked_on;')==proposal_view)
         check('reader_proposal_base_denied',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.proposal_source_review LIMIT 1;',True))
         check('reader_music_aggregate',sql('qa_reader','qa_gfi','SELECT * FROM gfi_432.music_snapshot ORDER BY funder;')==music_view)
@@ -135,8 +140,9 @@ def run(export_bundle=False):
         check('restore_ce_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.ce_snapshot;')==ce_view)
         check('restore_music_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.music_snapshot ORDER BY funder;')==music_view)
         check('restore_proposal_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.proposal_review_snapshot ORDER BY route_id,checked_on;')==proposal_view)
+        check('restore_applicant_aggregate',sql('qa_owner','qa_restore','SELECT * FROM gfi_432.applicant_evidence_snapshot ORDER BY kind;')==applicant_view)
         check('source_unchanged',sha(source)==before)
-        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'funding_schema_sha256':sha(ROOT/'postgres_003_funding.sql'),'nccs_schema_sha256':sha(ROOT/'postgres_004_nccs.sql'),'ce_schema_sha256':sha(ROOT/'postgres_005_creative_europe.sql'),'music_schema_sha256':sha(ROOT/'postgres_006_music.sql'),'proposal_schema_sha256':sha(ROOT/'postgres_007_proposal.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
+        result={'status':'PASS','server':version,'checks':checks,'table_counts':counts,'schema_sha256':sha(ROOT/'postgres.sql'),'sources_schema_sha256':sha(ROOT/'postgres_002_sources.sql'),'funding_schema_sha256':sha(ROOT/'postgres_003_funding.sql'),'nccs_schema_sha256':sha(ROOT/'postgres_004_nccs.sql'),'ce_schema_sha256':sha(ROOT/'postgres_005_creative_europe.sql'),'music_schema_sha256':sha(ROOT/'postgres_006_music.sql'),'proposal_schema_sha256':sha(ROOT/'postgres_007_proposal.sql'),'applicant_schema_sha256':sha(ROOT/'postgres_008_applicant.sql'),'source_sha256':before,'private_rows_exported_to_git':False,'production_changed':False}
         if export_bundle:
             out=ROOT/'state/deploy';out.mkdir(exist_ok=True,parents=True)
             d=sha(backup);target=out/('gfi_432-'+d+'.dump')

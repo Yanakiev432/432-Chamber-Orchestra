@@ -6,7 +6,7 @@ Fujitsu RA read-only service inspection found postgresql@18-main.service active/
 
 ## Candidate bundle
 
-Run python qa_postgres.py --export-bundle only on the private staging machine. The QA uses an isolated PostgreSQL 18 instance, imports all seven migrations, verifies source counts and decimal parity, creates a schema-only-scope custom archive (schema and data for gfi_432, not cluster roles), restores it into an independent test database with --no-owner --no-acl --single-transaction --exit-on-error and checks every projected table count. The archive and manifest are under ignored state/deploy. They include private research rows and must never be published, committed or sent to external storage without approval.
+Run python qa_postgres.py --export-bundle only on the private staging machine. The QA uses an isolated PostgreSQL 18 instance, imports all eight migrations, verifies source counts and decimal parity, creates a schema-only-scope custom archive (schema and data for gfi_432, not cluster roles), restores it into an independent test database with --no-owner --no-acl --single-transaction --exit-on-error and checks every projected table count. The archive and manifest are under ignored state/deploy. They include private research rows and must never be published, committed or sent to external storage without approval.
 
 ## Authorized deployment prerequisites
 

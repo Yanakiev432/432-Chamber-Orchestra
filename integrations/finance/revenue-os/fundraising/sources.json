@@ -326,5 +326,45 @@
     "url": "https://sopf.sofia.bg/bg/web/guest/w/8146922",
     "status": "frozen_public_review_20261218",
     "policy": "review_before_reuse"
+  },
+  {
+    "id": "applicant_applicant",
+    "scope": "BG",
+    "kind": "self_reported_legal_identity",
+    "url": "https://432hz-foundation.com/en/about/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "applicant_sponsor_brief",
+    "scope": "BG",
+    "kind": "self_reported_artistic_profile",
+    "url": "https://432hz-orchestra.com/en/sponsor-brief/",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "applicant_bnr_debut",
+    "scope": "BG",
+    "kind": "independent_history",
+    "url": "https://old-news.bnr.bg/varna/post/100564873/noviat-orkestar-432",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "applicant_bnr_award",
+    "scope": "BG",
+    "kind": "independent_history",
+    "url": "https://old-news.bnr.bg/ru/post/100684755/vrachiha-nagradite-muzikant-na-godinata-2015",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
+  },
+  {
+    "id": "applicant_bnr_new_music",
+    "scope": "BG",
+    "kind": "independent_historical_announcement",
+    "url": "https://old-news.bnr.bg/post/100852087/kameren-orkestar-432-i-ivan-anakiev-shte-predstavat-kancert-sas-savremenna-balgarska-muzika",
+    "status": "frozen_public_review_20261218",
+    "policy": "review_before_reuse"
   }
 ]
