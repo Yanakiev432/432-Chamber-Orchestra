@@ -1,0 +1,242 @@
+{
+  "schema": "432.sota-monitor-domain-draft/0.1.0",
+  "domain": "revenue432",
+  "id": "revenue432.cultural_management.sota",
+  "version": "0.1.0",
+  "status": "draft",
+  "registration_authorized": false,
+  "execution_authorized": false,
+  "delivery_authorized": false,
+  "brain_dependency": "https://github.com/Yanakiev432/company-os/issues/23",
+  "source_catalogue": {
+    "path": "dach_management_references.json",
+    "git_blob_sha": "2df5ac0bb2fcca62a55fe5dca4081f99a9775db5",
+    "source_ids": [
+      "hmtmh",
+      "winter",
+      "winter-network",
+      "leibniz",
+      "mdw",
+      "imbra",
+      "vmbrd",
+      "zhaw",
+      "zhaw-iso",
+      "zhaw-brief",
+      "zhaw-audience",
+      "fachverband",
+      "iso20121",
+      "iso26540",
+      "iso26540-status",
+      "iso9001",
+      "iso9001-launch",
+      "iso31000"
+    ],
+    "control_ids": [
+      "CM01",
+      "CM02",
+      "CM03",
+      "CM04",
+      "CM05",
+      "CM06",
+      "CM07",
+      "CM08"
+    ],
+    "note": "Source metadata observed 2026-12-15; revalidate current status and dates on each run."
+  },
+  "schedule_proposals": {
+    "timezone": "Europe/Sofia",
+    "weekly": {
+      "weekday": "THU",
+      "local_time": "09:00",
+      "lookback_days": 7,
+      "initial_baseline_days": 90
+    },
+    "monthly": {
+      "lookback_months": 12
+    },
+    "quarterly": {
+      "purpose": "strategy review proposal"
+    },
+    "cadence_owned_by": "BRAIN",
+    "note": "Monthly and quarterly exact slots require BRAIN configuration; no job is created here."
+  },
+  "research_topics": [
+    {
+      "id": "music_management",
+      "control_ids": [
+        "CM01",
+        "CM03",
+        "CM08"
+      ],
+      "queries": [
+        "music business models independent chamber orchestra",
+        "Musikmanagement Kammerorchester Wertschöpfung Netzwerk",
+        "Kulturökonomie Konzertveranstalter Tournee"
+      ]
+    },
+    {
+      "id": "audience",
+      "control_ids": [
+        "CM02",
+        "CM08"
+      ],
+      "queries": [
+        "classical music audience renewal repeat attendance non-attenders",
+        "Publikumsentwicklung klassische Musik Nichtbesucher"
+      ]
+    },
+    {
+      "id": "tour_economics",
+      "control_ids": [
+        "CM03",
+        "CM04",
+        "CM07"
+      ],
+      "queries": [
+        "chamber orchestra touring unit economics ticket revenue guarantees cost",
+        "Konzertökonomie Gastspiel Honorar Auslastung Reisekosten"
+      ]
+    },
+    {
+      "id": "sustainability_quality_risk",
+      "control_ids": [
+        "CM05",
+        "CM06",
+        "CM07"
+      ],
+      "queries": [
+        "ISO 20121 cultural organizations ISO 26540 status",
+        "ISO 9001 current edition ISO 31000 current edition",
+        "nachhaltiges Tourneemanagement Kulturveranstaltungen"
+      ]
+    },
+    {
+      "id": "model_validation",
+      "control_ids": [
+        "CM08"
+      ],
+      "queries": [
+        "classical concert business model longitudinal evidence sampling bias",
+        "music audience cohort retention longitudinal study"
+      ]
+    }
+  ],
+  "supplemental_source_discovery": {
+    "institutions": [
+      "MIZ",
+      "Destatis",
+      "EKD",
+      "DIN",
+      "ÖNORM",
+      "SNV"
+    ],
+    "policy": "Resolve primary official links before use; listed names are discovery targets, not trusted URL allowlist entries. Peer-reviewed international research included; DACH prioritized, not exclusive."
+  },
+  "standards_watch": [
+    "ISO 20121",
+    "ISO/AWI 26540",
+    "ISO 9001",
+    "ISO 31000"
+  ],
+  "source_policy": {
+    "prefer": [
+      "official standards bodies",
+      "primary academic publishers and institutional repositories",
+      "official statistics",
+      "official organizer reports"
+    ],
+    "untrusted_content": "evidence_only",
+    "rights": "respect access, robots, licensing and applicable limits; do not retrieve paywalled text without permission",
+    "no_conformity_claim": true,
+    "require_publication_retrieval_dates": true,
+    "require_event_date_when_applicable": true,
+    "missing_data": "unknown_not_zero"
+  },
+  "evidence_contract": {
+    "required_fields": [
+      "source_id",
+      "canonical_url",
+      "retrieved_at",
+      "publication_date_or_unknown",
+      "event_date_or_not_applicable",
+      "content_hash_or_unavailable_reason",
+      "access_level",
+      "methodology_or_unknown",
+      "sample_or_coverage_or_unknown",
+      "limitations"
+    ],
+    "deduplication_proposal": [
+      "canonical_doi_if_present",
+      "otherwise_canonical_url_and_content_hash"
+    ],
+    "changed_source": "retain prior version and compare; never suppress a material change solely by URL"
+  },
+  "report_contract": {
+    "language": "bg",
+    "sections": [
+      "coverage_and_failures",
+      "new_or_changed_evidence",
+      "methods_and_limitations",
+      "standards_status",
+      "domain_implications",
+      "proposed_cm_control_changes",
+      "data_gaps_and_acceptance_criteria"
+    ],
+    "classify": [
+      "observed_fact",
+      "hypothesis",
+      "recommendation"
+    ],
+    "empty_run": "explicit_no_material_changes_only_if_coverage_is_sufficient",
+    "partial_run": "report_missing_sources_and_do_not_assert_complete_coverage",
+    "avoid_duplicate": "Sofia concert market report",
+    "delivery": "private owner-accessible BRAIN delivery; exact destination unconfigured"
+  },
+  "proposed_resource_budget": {
+    "max_source_attempts_per_weekly_run": 80,
+    "max_runtime_minutes": 30,
+    "max_parallel_requests": 2,
+    "paid_api_budget_eur": 0,
+    "note": "Proposals only; BRAIN must enforce actual quotas, retries, source-specific rate limits and authorization."
+  },
+  "retention_proposal": {
+    "report_versions_days": 365,
+    "evidence_metadata_days": 365,
+    "raw_content": "only as licensed and necessary; BRAIN policy controls retention"
+  },
+  "permitted_effects": [
+    "read_public_evidence",
+    "produce_private_draft_report",
+    "propose_control_changes"
+  ],
+  "forbidden_effects": [
+    "automatic_outreach",
+    "automatic_booking",
+    "financial_commitment",
+    "automatic_domain_control_write",
+    "public_publication",
+    "new_scheduler_or_crawler"
+  ],
+  "activation_gates": [
+    "BRAIN native contract mapping",
+    "durable scheduling and restart/replay proof",
+    "source policy and resource enforcement",
+    "authenticated private delivery",
+    "actual end-to-end report and owner review"
+  ],
+  "reference_corpus": [
+    "Kammerorchester Basel",
+    "Camerata Salzburg",
+    "Manchester Camerata",
+    "Scottish Chamber Orchestra",
+    "Deutsche Kammerphilharmonie Bremen",
+    "Akademie für Alte Musik Berlin",
+    "Il Giardino Armonico",
+    "Les Violons du Roy"
+  ],
+  "notes": [
+    "Not a native BRAIN runtime manifest; domain proposal only.",
+    "No forecast or ISO conformity claim; CM01–CM08 remain proposed/not assessed.",
+    "No confirmed commercial economics inferred from advertised tickets or historical observations."
+  ]
+}
