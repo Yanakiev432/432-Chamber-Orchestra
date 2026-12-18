@@ -10,7 +10,8 @@ const {
   lang,
   type = "website",
   image = brandAssets.seal,
-  noindex = false
+  noindex = false,
+  noindexFollow = false
 } = Astro.props as {
   title: string;
   description: string;
@@ -20,6 +21,7 @@ const {
   type?: string;
   image?: string;
   noindex?: boolean;
+  noindexFollow?: boolean;
 };
 
 // Configured Astro site is always absolute, even without PUBLIC_SITE_URL.
@@ -60,7 +62,7 @@ const structuredData = {
 
 <title>{title}</title>
 <meta name="description" content={description} />
-{(previewMode || noindex) && <meta name="robots" content="noindex,nofollow" />}
+{(previewMode || noindex) ? <meta name="robots" content="noindex,nofollow" /> : noindexFollow ? <meta name="robots" content="noindex,follow" /> : null}
 <link rel="canonical" href={canonical} />
 <link rel="alternate" hreflang={lang} href={canonical} />
 {alternate && <link rel="alternate" hreflang={lang === "bg" ? "en" : "bg"} href={alternate} />}
