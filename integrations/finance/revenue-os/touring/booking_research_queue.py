@@ -3,6 +3,7 @@ import datetime as dt
 import json
 from pathlib import Path
 from brain_domain import read_connection
+from opportunity_review import latest as latest_reviews
 
 ROOT=Path(__file__).resolve().parent
 def classify(r):
@@ -27,20 +28,47 @@ ACTIONS={
  "peer_research_only":"Study model; do not treat peer as a booking buyer.",
  "general_qualification":"Resolve artistic fit and actual booking/contracting authority."
 }
-ORDER={k:i for i,k in enumerate(("presenter_application","presenter_terms_review","agency_roster_review","artist_risk_review","sacred_program_review","general_qualification","verify_current_identity","referral_only","peer_research_only"))}
+REVIEW_BUCKET={"open_application":"presenter_application","professional_collaboration":"professional_collaboration","local_collaboration":"local_collaboration","small_ensemble_review":"small_ensemble_review","artistic_mismatch_review":"artistic_mismatch_review","source_recheck":"source_recheck"}
+ORDER={k:i for i,k in enumerate(("presenter_application","professional_collaboration","presenter_terms_review","local_collaboration","small_ensemble_review","agency_roster_review","artist_risk_review","sacred_program_review","general_qualification","source_recheck","artistic_mismatch_review","verify_current_identity","referral_only","peer_research_only"))}
+PROTECTED_BUCKETS={"artist_risk_review","sacred_program_review","referral_only","peer_research_only"}
+def has_table(c,name):
+    return c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(name,)).fetchone() is not None
+def review_overlay(c,asof):
+    out={}
+    if has_table(c,"itbs_regional_seed_batch"):
+        for row in c.execute("SELECT payload_json FROM itbs_regional_seed_batch ORDER BY id"):
+            d=json.loads(row[0]); day=dt.date.fromisoformat(d["observed_date"])
+            if day>asof:continue
+            for item in d["records"]:
+                out[item["key"]+"-research"]={"observed_date":d["observed_date"],"url":item["source"],"access":item["access"],"route":item["route"],"observation":item["qualification"],"next_action":item["next_action"],"origin":"regional_seed"}
+    if has_table(c,"itbs_opportunity_review"):
+        for item in latest_reviews(c,asof):
+            prior=out.get(item["opportunity_id"])
+            if prior is None or item["observed_date"]>=prior["observed_date"]:
+                out[item["opportunity_id"]]={k:item[k] for k in ("observed_date","url","access","route","observation","next_action")}
+                out[item["opportunity_id"]]["origin"]="dated_review"
+    return out
 def report(c,asof):
     sql="""SELECT p.id,p.organization_id,p.venue_label,p.country,p.locality,p.application_url,p.evidence_url,p.observed_date,p.evidence_level,p.fee_direction,p.booking_status,o.name,o.role,a.artistic_fit,a.admission_model
     FROM opportunity p JOIN organization o ON o.id=p.organization_id
     LEFT JOIN artistic_profile a ON a.opportunity_id=p.id
     WHERE p.booking_status='research_only' ORDER BY p.id"""
     c.row_factory=__import__("sqlite3").Row
+    reviews=review_overlay(c,asof)
     rows=[]
     for rec in c.execute(sql):
         r=dict(rec)
         observed=dt.date.fromisoformat(r["observed_date"][:10])
         if observed>asof:continue
-        bucket=classify(r)
-        r.update(queue=bucket,next_action=ACTIONS[bucket],evidence_age_days=(asof-observed).days,
+        base_bucket=classify(r);bucket=base_bucket;action=ACTIONS[bucket]
+        review=reviews.get(r["id"])
+        if review and dt.date.fromisoformat(review["observed_date"])>=observed:
+            if base_bucket not in PROTECTED_BUCKETS:
+                bucket=REVIEW_BUCKET[review["route"]];action=review["next_action"]
+            observed=dt.date.fromisoformat(review["observed_date"])
+        else:
+            review=None
+        r.update(queue=bucket,base_queue=base_bucket,latest_review=review,next_action=action,evidence_age_days=(asof-observed).days,
                  current_source_recheck_required=True,bookable=False,
                  missing_gates=["current presenter willingness","programme and stage fit","date availability","written fee and terms","full costs and financing","contract and legal review"])
         rows.append(r)
