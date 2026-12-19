@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LegacyWordPressPhotoGallery from "./LegacyWordPressPhotoGallery.astro";
 import curated from "../content/concertArchiveCurated.json";
+import photoAttachments from "../content/publicPhotoAttachmentRoutes.json";
 import { siteContent } from "../content/siteContent";
 import type { Language } from "../content/siteContent";
 
@@ -32,6 +33,12 @@ const item = albums[album];
 const path = `/${lang}/gallery/${item.slug}/`;
 const other = lang === "bg" ? "en" : "bg";
 const otherPath = `/${other}/gallery/${item.slug}/`;
+const attachmentRecords = photoAttachments.items.filter((record) =>
+  record.albumPath === `/en/gallery/${item.slug}/` && !record.dynamicWordPress);
+const expected = { studio5: 10, composers: 32, concert: 12 }[album];
+if (attachmentRecords.length !== expected || new Set(attachmentRecords.map((record) => record.path)).size !== expected) {
+  throw new Error("Approved photo attachment inventory mismatch");
+}
 const copy = {
   ...siteContent[lang],
   meta: {
@@ -70,5 +77,23 @@ const copy = {
     </section>
   ) : (
     <LegacyWordPressPhotoGallery lang={lang} albumId={item.id!} />
+  )}
+
+  {!bg && (
+    <section id="archive-photo-records" class="border-t border-[#C7A76D]/30 bg-[#091F19] py-12 md:py-20">
+      <div class="container max-w-6xl">
+        <details class="group border border-[#C7A76D]/30 bg-[#122B22] p-6">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-5 font-serif text-xl text-[#F0E8D9] marker:hidden">
+            <span>Individual archive photographs<span class="ml-3 align-middle font-sans text-xs text-[#C7A76D]">{attachmentRecords.length}</span></span>
+            <span aria-hidden="true" class="font-sans text-lg text-[#C7A76D] group-open:rotate-45">+</span>
+          </summary>
+          <ul class="mt-6 grid gap-3 border-t border-[#C7A76D]/20 pt-5">
+            {attachmentRecords.map((record) => (
+              <li><a class="inline-flex min-h-8 items-center gap-2 text-sm leading-6 text-[#D7CEBF] underline decoration-[#C7A76D]/40 underline-offset-4 transition hover:text-[#C7A76D]" href={record.path}>{record.title} · {record.photoSrc.split("/").pop()?.replace(/\.[^.]+$/, "")}</a></li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </section>
   )}
 </BaseLayout>

@@ -187,3 +187,66 @@ for (const lang of ["bg", "en"]) {
 }
 
 console.log("SEO BUILD GATE PASS: " + sitemapUrls.length + " sitemap URLs, robots, 2 canonical/hreflang pages, 12 links each, schema and OG image; " + socialCardPages + " full-page raster social cards; " + recordingRecords.length + " bilingual recording descriptions.");
+
+
+// Crawl discovery gate: use actual rendered <a href> links, not sitemap or
+// hreflang alone. Preserve the existing editorial omissions and utility flows.
+const crawlPath = (href, parent = origin + "/") => {
+  try {
+    const url = new URL(href.replaceAll("&amp;", "&"), parent);
+    if (url.origin !== origin || url.search) return null;
+    return decodeURIComponent(url.pathname).replace(/\/index\.html$/, "/");
+  } catch { return null; }
+};
+const pageByPath = new Map(htmlFiles.map((file, i) => [crawlPath(htmlUrls[i]), readFileSync(file, "utf8")]));
+const anchors = (html, parent) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)]
+  .map((match) => crawlPath(match[1], parent))
+  .filter(Boolean)
+  .map((path) => pageByPath.has(path) ? path : pageByPath.has(path + "/") ? path + "/" : path);
+const canonicalPaths = new Set(sitemapUrls.map((url) => crawlPath(url)));
+const editorialOmissions = ["/en/blog/tag/miryana-kalushkova/", "/bg/blog/tag/миряна-калушкова/"];
+const directoryExclusions = new Set([...archiveExclusions, ...retiredShopPaths, ...editorialOmissions]);
+const directoryRecords = allArchiveRecords.filter((record) =>
+  !record.dynamicWordPress && !directoryExclusions.has(record.path) &&
+  !["gmedia_photo", "photo_attachment"].includes(record.kind));
+for (const lang of ["bg", "en"]) {
+  const path = "/" + lang + "/archive/";
+  const html = pageByPath.get(path);
+  const section = html.match(/<section\b[^>]*\bid="legacy-archive-directory"[^>]*>[\s\S]*?<\/section>/);
+  assert.ok(section, "Missing historical directory " + path);
+  const links = anchors(section[0], origin + path);
+  assert.equal(links.length, new Set(links).size, "Duplicate directory destination " + path);
+  const expected = directoryRecords.filter((record) => record.language === lang).map((record) => record.path);
+  if (lang === "en") expected.push("/en/афиш-чайната-fw/");
+  assert.deepEqual(new Set(links), new Set(expected), "Directory source coverage " + path);
+  assert.ok(links.every((link) => canonicalPaths.has(link)), "Noncanonical or excluded directory destination " + path);
+}
+const approvedPhotos = JSON.parse(readFileSync(resolve("src/content/publicPhotoAttachmentRoutes.json"), "utf8")).items;
+for (const [album, count] of [["studio-5", 10], ["bulgarian-composers", 32], ["orchestra-concert", 12]]) {
+  const path = "/en/gallery/" + album + "/";
+  const section = pageByPath.get(path).match(/<section\b[^>]*\bid="archive-photo-records"[^>]*>[\s\S]*?<\/section>/);
+  assert.ok(section, "Missing approved photo directory " + path);
+  const links = anchors(section[0], origin + path);
+  const expected = approvedPhotos.filter((record) => record.albumPath === path).map((record) => record.path);
+  assert.equal(links.length, count, "Photo record count " + path);
+  assert.deepEqual(new Set(links), new Set(expected), "Approved photo directory mismatch " + path);
+  assert.ok(links.every((link) => canonicalPaths.has(link)), "Noncanonical photo record " + path);
+}
+const visited = new Map([["/bg/", 0], ["/en/", 0]]);
+const queue = [...visited.keys()];
+for (let i = 0; i < queue.length; i++) {
+  const path = queue[i];
+  for (const link of anchors(pageByPath.get(path) || "", origin + path)) {
+    if (pageByPath.has(link) && !visited.has(link)) {
+      visited.set(link, visited.get(path) + 1);
+      queue.push(link);
+    }
+  }
+}
+// Do not add navigation links to post-conversion utility pages, the
+// intentionally omitted individual-performer tags, or an uncurated photo.
+const permittedOrphans = new Set([...editorialOmissions, "/blog/gmedia/vbal6567-jpg/",
+  ...["bg", "en"].flatMap((lang) => ["first-sound", "donation-certificate", "thank-you"].map((name) => "/" + lang + "/" + name + "/"))]);
+const orphans = [...canonicalPaths].filter((path) => !visited.has(path));
+assert.ok(orphans.every((path) => permittedOrphans.has(path)), "Unreachable canonical archive URL: " + orphans.filter((path) => !permittedOrphans.has(path)).join(", "));
+console.log("ARCHIVE DISCOVERY GATE PASS: " + (canonicalPaths.size - orphans.length) + "/" + canonicalPaths.size + " reachable, " + orphans.length + " explicitly reviewed exceptions.");
