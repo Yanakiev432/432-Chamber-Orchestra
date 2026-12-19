@@ -18,6 +18,19 @@ assert.ok(sitemap.includes("</urlset>"), "Missing sitemap closing element.");
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const legacyRecords = JSON.parse(readFileSync(resolve("src/content/legacyArchive.json"), "utf8")).items;
 const importedCount = legacyRecords.length;
+const recordingDescriptions = JSON.parse(readFileSync(resolve("src/content/recordingSearchDescriptions.json"), "utf8"));
+const recordingRecords = legacyRecords.filter((record) => record.kind === "product");
+assert.equal(recordingRecords.length, 46, "Expected 23 bilingual archived recording pairs");
+assert.deepEqual(new Set(Object.keys(recordingDescriptions)), new Set(recordingRecords.map((record) => record.path)), "Recording description scope");
+assert.equal(new Set(Object.values(recordingDescriptions)).size, recordingRecords.length, "Duplicate recording descriptions");
+for (const record of recordingRecords) {
+  const description = recordingDescriptions[record.path];
+  const partner = recordingRecords.find((item) => item.path === record.alternatePath);
+  assert.ok(partner && partner.alternatePath === record.path && partner.language !== record.language && partner.bandcampUrl === record.bandcampUrl, "Invalid bilingual recording pair " + record.path);
+  assert.ok(description.length <= 155 && /[.!?]$/.test(description), "Recording description truncation or incomplete sentence " + record.path);
+  assert.ok(record.language === "bg" ? /[А-Яа-я]/.test(description) : !/[А-Яа-я]/.test(description), "Recording description language " + record.path);
+  assert.ok(record.bandcampUrl.startsWith("https://432orchestra.bandcamp.com/"), "Recording destination " + record.path);
+}
 const archivePolicy = JSON.parse(readFileSync(resolve("src/content/archiveIndexationPolicy.json"), "utf8"));
 const archiveExclusions = [...Object.keys(archivePolicy.canonicalAliases), ...archivePolicy.emptyArchives];
 assert.equal(new Set(archiveExclusions).size, archiveExclusions.length, "Duplicate archive exclusion");
@@ -82,6 +95,19 @@ assert.deepEqual(new Set(sitemapUrls), new Set(indexableHtmlUrls), "Sitemap must
 for (const legacyPath of retiredShopPaths) {
   const page = load(legacyPath.slice(1)+"index.html");
   assert.ok(page.includes('<meta name="robots" content="noindex,nofollow"'),"Retired commerce page must stay noindex: "+legacyPath);
+}
+for (const record of recordingRecords) {
+  const url = new URL(record.path, origin).href;
+  const page = load(record.path.slice(1) + "index.html");
+  const desc = recordingDescriptions[record.path];
+  assert.ok(sitemapUrls.includes(url), "Recording missing from sitemap " + record.path);
+  const metaTags = [...page.matchAll(/<meta\b[^>]*>/g)].map((match) => match[0]);
+  for (const attr of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    const matching = metaTags.filter((tag) => tag.includes(" " + attr + " "));
+    assert.equal(matching.length, 1, "Missing or duplicate recording description " + attr + " " + record.path);
+    assert.ok(matching[0].includes('content="' + desc + '"'), "Recording description mismatch " + attr + " " + record.path);
+  }
+  assert.ok(page.includes('href="' + record.bandcampUrl + '"'), "Bandcamp link missing " + record.path);
 }
 const previewMode = process.env.PUBLIC_PREVIEW_MODE === "true";
 for (const [source, target] of Object.entries(archivePolicy.canonicalAliases)) {
@@ -160,4 +186,4 @@ for (const lang of ["bg", "en"]) {
   assert.equal(links.size, 12, "Expected exactly 12 distinct Bandcamp release links: " + lang);
 }
 
-console.log("SEO BUILD GATE PASS: " + sitemapUrls.length + " sitemap URLs, robots, 2 canonical/hreflang pages, 12 links each, schema and OG image; " + socialCardPages + " full-page raster social cards.");
+console.log("SEO BUILD GATE PASS: " + sitemapUrls.length + " sitemap URLs, robots, 2 canonical/hreflang pages, 12 links each, schema and OG image; " + socialCardPages + " full-page raster social cards; " + recordingRecords.length + " bilingual recording descriptions.");

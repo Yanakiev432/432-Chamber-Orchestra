@@ -1,0 +1,9 @@
+# Bilingual archival recording search descriptions — 19 December 2026
+
+## Scope and evidence
+
+- Google URL Inspection API: 13/13 principal pages indexed; 46/46 archived product URLs inspected, 35 indexed, 7 unknown, 3 discovered not indexed, 1 crawled not indexed. Current sitemap has 333 URLs, no errors or warnings. These are inspection snapshots, not a causal diagnosis.
+- Everest audit job 19d931bd-dc44-4343-8c06-d5e3571ac71f: all 46 products have at least seven inbound canonical-page references and a verified source-mapped Bandcamp destination; 35 descriptions repeated the historical title and 28 were shorter than 60 characters. Google recommends accurate, distinct page-specific descriptions: https://developers.google.com/search/docs/appearance/snippet. Google selects snippets; no promised ranking or indexation gain.
+- `recordingSearchDescriptions.json`: 46 complete unique Bulgarian/English descriptions in 23 reciprocal pairs with identical Bandcamp destinations, 112–150 characters (within existing 155-character project limit; not a Google limit). Source: historic archive, existing editorial-v5 registry and approved catalogue. Keep uncertain work/movement identity broad (Bizet: music from Carmen); omit disputed credits for O sole mio, What a Wonderful World and Yesterday. No new composer/arranger certification.
+- Only head description, og:description and twitter:description change. All historical title/H1, body, canonical, hreflang, URLs, Bandcamp links, social PNG, robots, sitemap, Apache, consent and protected buyer/media rules stay unchanged.
+- Gate requires exact 46-route map, unique complete descriptions, bilingual pairing, source-mapped Bandcamp destination and all three unique correct rendered tags. Production is a narrow metadata-only transaction with private original-file backups and independent external acceptance.

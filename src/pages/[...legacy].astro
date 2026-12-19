@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import archiveIndexationPolicy from "../content/archiveIndexationPolicy.json";
+import recordingSearchDescriptions from "../content/recordingSearchDescriptions.json";
 import LegacyWordPressPhotoGallery from "../components/LegacyWordPressPhotoGallery.astro";
 import LegacyWordPressVideoGallery from "../components/LegacyWordPressVideoGallery.astro";
 import LegacyMusicCatalogue from "../components/LegacyMusicCatalogue.astro";
@@ -36,11 +37,13 @@ const archiveCanonical = archiveAliases[record.path] ?? record.path;
 const archiveAlternate = archiveAlternates[archiveCanonical] ?? record.alternatePath;
 const emptyArchive = archiveIndexationPolicy.emptyArchives.includes(record.path);
 const archiveTitle = archiveTitles[record.path];
+const recordingDescriptions: Record<string, string> = recordingSearchDescriptions;
+const recordingDescription = record.kind === "product" ? recordingDescriptions[record.path] : undefined;
 const copy = {
   ...siteContent[lang],
   meta: {
     title: (archiveTitle?.title ?? record.title) + " · 432 Chamber Orchestra",
-    description: (archiveTitle?.description ?? (record.paragraphs[0] || record.title)).slice(0, 155)
+    description: (archiveTitle?.description ?? recordingDescription ?? (record.paragraphs[0] || record.title)).slice(0, 155)
   }
 };
 const itemById = new Map(legacy.items.filter((r) => r.kind === "post" || r.kind === "product" || r.kind === "event").map((r) => [r.id, r]));
