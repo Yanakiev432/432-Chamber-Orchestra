@@ -51,7 +51,7 @@ def main():
         psql("postgres","CREATE DATABASE "+DB+" TEMPLATE template0 ALLOW_CONNECTIONS false;")
         created=True
         psql("postgres","REVOKE ALL ON DATABASE "+DB+" FROM PUBLIC; ALTER DATABASE "+DB+" ALLOW_CONNECTIONS true;")
-        for filename in ["001_evidence.sql","002_settlement.sql","003_exact_amount.sql"]:
+        for filename in ["001_evidence.sql","002_settlement.sql","003_exact_amount.sql","004_observation_review_history.sql","005_settlement_review_history.sql"]:
             psql(DB,file=ROOT/filename)
         check("empty_qa",counts()=="0|0|0|0")
         check("first_insert",call(a)["status"]=="CREATED" and counts()=="1|6|0|0")
@@ -84,6 +84,8 @@ def main():
         b=copy.deepcopy(c);b["report_sha256"]="d"*64;b["observations"][0]["amount"]="99.99"
         rejected("sql_failure",lambda:call(b),"IMPORT_FAILED_OR_UNKNOWN")
         check("atomic_rollback",counts()=="3|13|0|0")
+        check("no_review_events",psql(DB,"SELECT count(*) FROM revenue_432.observation_review_event;")=="0")
+        check("no_settlement_review_events",psql(DB,"SELECT count(*) FROM revenue_432.settlement_review_event;")=="0")
         check("no_reviewed_figures",psql(DB,"SELECT (SELECT count(*) FROM revenue_432.reviewed_reported_metrics)+(SELECT count(*) FROM revenue_432.reviewed_settlement_monthly);")=="0")
         check("production_unchanged",psql("revenue_432","SELECT (SELECT count(*) FROM revenue_432.source_report),(SELECT count(*) FROM revenue_432.reported_observation);")==prod_before)
 try:
