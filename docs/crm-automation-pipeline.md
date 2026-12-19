@@ -18,8 +18,9 @@ The first form of support is attention. Donation does not lead the journey. The 
 
 - **Brevo:** CRM, contacts, segmentation, email automation, and deals.
 - **Tally:** specialist forms for host suggestions, expertise offers, and sponsor referrals.
-- **Google Sheets:** master prospect database, operational view, and backup.
-- **Make or Google Apps Script:** automation bridge for notifications, reminders, and controlled data movement.
+- **Notion:** canonical management register, decisions, tasks and evidence; not a duplicate operational contact CRM.
+- **Google Sheets:** optional controlled prospect workspace and backup for approved data, not a second authority for contact consent or active deals.
+- **Make or Google Apps Script:** optional automation bridge for notifications, reminders, and controlled data movement; use existing free capabilities before adding another service.
 
 No private API key belongs in the static website. Public form actions and URLs are configured through environment variables.
 

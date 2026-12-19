@@ -1,0 +1,114 @@
+[
+  {
+    "organization_id": "berlin-marien",
+    "opportunity_id": "berlin-marien-research",
+    "district_code": "11000001",
+    "source_url": "https://marienkirche-berlin.de/musik/",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-mauritius",
+    "opportunity_id": "berlin-mauritius-research",
+    "district_code": "11000002",
+    "source_url": "https://st-mauritius.berlin/gemeinschaft/musik-kultur/",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-alt-pankow",
+    "opportunity_id": "berlin-alt-pankow-research",
+    "district_code": "11000003",
+    "source_url": "https://www.alt-pankow.de/kirchenmusik/",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-hoffnung",
+    "opportunity_id": "berlin-hoffnung-research",
+    "district_code": "11000003",
+    "source_url": "https://www.hoffnungskirche-pankow.de/musik-kultur/chore-instrumentalgruppen/unsere-kantorei",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-gedaechtnis",
+    "opportunity_id": "berlin-gedaechtnis-research",
+    "district_code": "11000004",
+    "source_url": "https://www.gedaechtniskirche-berlin.de/ueber/kirchenmusiker/ueber",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-klassik-spandau",
+    "opportunity_id": "berlin-klassik-spandau-research",
+    "district_code": "11000005",
+    "source_url": "https://www.klassik-in-spandau.de/konzertbewerbung/",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-paulus-zehlendorf",
+    "opportunity_id": "berlin-paulus-zehlendorf-research",
+    "district_code": "11000006",
+    "source_url": "https://www.paulusgemeinde-zehlendorf.de/musik",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-kantorei-tempelhof",
+    "opportunity_id": "berlin-kantorei-tempelhof-research",
+    "district_code": "11000007",
+    "source_url": "https://www.kantorei-tempelhof.de/konzerte",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-nikodemus",
+    "opportunity_id": "berlin-nikodemus-research",
+    "district_code": "11000008",
+    "source_url": "https://www.mlg-neukoelln.de/nikodemuskirche/",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-st-josef",
+    "opportunity_id": "berlin-st-josef-research",
+    "district_code": "11000009",
+    "source_url": "https://www.katholisch-in-treptow-koepenick.de/pfarrei-st-josef-treptow-koepenick/kirchenmusik/",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-st-hildegard",
+    "opportunity_id": "berlin-st-hildegard-research",
+    "district_code": "11000010",
+    "source_url": "https://www.st-hildegard-von-bingen.de/pfarrei/kirchenmusik/konzerte",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-karlshorst",
+    "opportunity_id": "berlin-karlshorst-research",
+    "district_code": "11000011",
+    "source_url": "https://www.paul-gerhardt.com/musik/ensembles/kantorei-karlshorst",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "berlin-klangbruecken",
+    "opportunity_id": "berlin-klangbruecken-research",
+    "district_code": "11000012",
+    "source_url": "https://www.eva-luther-segen.de/musikalisch/konzerte-und-musikveranstaltungen/klangbruecken",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  },
+  {
+    "organization_id": "kght",
+    "opportunity_id": "kght-research",
+    "district_code": "11000002",
+    "source_url": "https://www.kght.de/angebote/konzerte--kulturelle-veranstaltungen",
+    "observed_at": "2026-12-14",
+    "category": "local_promoters"
+  }
+]

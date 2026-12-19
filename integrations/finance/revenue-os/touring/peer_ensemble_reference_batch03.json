@@ -1,0 +1,308 @@
+{
+  "schema": "peer_ensemble_reference_staging_v1",
+  "observed_on": "2026-12-15",
+  "purpose": "Research only; no current booking qualification or inferred fees. Historical advertisements not proof of performance. Some PDF text extracted but screenshot retrieval failed. No automatic entity merging.",
+  "historical": [
+    {
+      "id": "peer03-001",
+      "artist": "madrigal",
+      "country": "LU",
+      "locality": "Eschweiler",
+      "venue": "Église (dedication not stated)",
+      "date": "2008-04-25",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://archiv.woxx.lu/0900-0999/0950-0959/951/951WAL.pdf",
+      "note": "Stoyan Kralev; Klenge Marnecher Festival; 20:00",
+      "prices": null
+    },
+    {
+      "id": "peer03-002",
+      "artist": "madrigal",
+      "country": "LU",
+      "locality": "Troisvierges",
+      "venue": "Église (dedication not stated)",
+      "date": "2008-04-26",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://archiv.woxx.lu/0900-0999/0950-0959/951/951WAL.pdf",
+      "note": "Stoyan Kralev; Klenge Marnecher Festival; 20:00",
+      "prices": null
+    },
+    {
+      "id": "peer03-003",
+      "artist": "madrigal",
+      "country": "DE",
+      "locality": "Waxweiler",
+      "venue": "Kirche (dedication not stated)",
+      "date": "2008-04-27",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://archiv.woxx.lu/0900-0999/0950-0959/951/951WAL.pdf",
+      "note": "Stoyan Kralev; Klenge Marnecher Festival",
+      "prices": null
+    },
+    {
+      "id": "peer03-004",
+      "artist": "madrigal",
+      "country": "AT",
+      "locality": "Bregenz",
+      "venue": "Kreuzkirche",
+      "date": "2011-07-29",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://evang-bregenz.at/sites/default/files/documents/Gemeindebriefe/2011-2-min.pdf#page=14",
+      "note": "Explicit former Madrigalchor Sofia alias; 20:00; free entry, voluntary donations",
+      "prices": null
+    },
+    {
+      "id": "peer03-005",
+      "artist": "madrigal",
+      "country": "AT",
+      "locality": "Lauterach",
+      "venue": "St. Josefskloster, Klosterkirche",
+      "date": "2011-08-01",
+      "date_precision": "day",
+      "evidence": "reported_performed",
+      "source_url": "https://www.lauterach.at/wp-content/uploads/2025/06/september.pdf#page=14",
+      "note": "Festmesse, liturgical singing, NOT a standalone concert",
+      "prices": null
+    },
+    {
+      "id": "peer03-006",
+      "artist": "madrigal",
+      "country": "AT",
+      "locality": "Hard",
+      "venue": "Pfarrkirche St. Sebastian",
+      "date": "2012-07-23",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://doczz.net/doc/5771651/b%C3%BCrgerservice-juli-august-2012",
+      "note": "Indexed municipal bulletin; 20:00; voluntary donations; full page inaccessible",
+      "prices": null
+    },
+    {
+      "id": "peer03-007",
+      "artist": "madrigal",
+      "country": "CH",
+      "locality": "Biel/Bienne",
+      "venue": "Le Carré Noir",
+      "date": "2014-05-25",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://vision2035.ch/wp-content/uploads/Ausgabe-14-vision2035.pdf#page=8",
+      "note": "Obergasse 12; 11:00; ensemble name match only; Kralev not named; year inferred from publication/calendar",
+      "prices": null
+    },
+    {
+      "id": "peer03-008",
+      "artist": "madrigal",
+      "country": "FR",
+      "locality": "Palaja",
+      "venue": null,
+      "date": null,
+      "date_precision": "unknown_year",
+      "evidence": "archived_poster",
+      "source_url": "https://archivesdepartementales.aude.fr/sites/default/files/media/downloads/inventaire_11_fi.pdf#page=66",
+      "note": "11 Fi 552; 28 November, year and venue unknown; Stovan Kralev in catalogue; municipal/regional support",
+      "prices": null
+    },
+    {
+      "id": "peer03-009",
+      "artist": "madrigal",
+      "country": "BG",
+      "locality": "Sofia",
+      "venue": "Bulgaria Hall",
+      "date": "1997-06-06",
+      "date_precision": "day",
+      "evidence": "archived_event",
+      "source_url": "https://sofiaphilharmonic.com/en/ensembles/madrigal-choir",
+      "note": "Indexed archive; full page inaccessible",
+      "prices": null
+    },
+    {
+      "id": "peer03-010",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Hohen Viecheln",
+      "venue": "Evangelisch-lutherische Kirche",
+      "date": "2012-07-15",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.yumpu.com/de/document/view/3814432/mackelborger-wegweiser-amt-dorf-mecklenburg-bad-kleinen",
+      "note": "19:30; local parish, tourism association, tourist information and post office presale",
+      "prices": {
+        "presale_minor": 1600,
+        "door_minor": 1800,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "peer03-011",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Plettenberg",
+      "venue": "St. Laurentius",
+      "date": "2012",
+      "date_precision": "year",
+      "evidence": "video_record",
+      "source_url": "https://www.youtube.com/watch?v=0ygv5E2Vii0",
+      "note": "Video publication 2012-10-15; not exact concert date; indexed video",
+      "prices": null
+    },
+    {
+      "id": "peer03-012",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Werlte",
+      "venue": "St. Lukas Kirche",
+      "date": "2013-04-13",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://doczz.net/doc/5841252/unser-erfolg-ist-ihr-erfolg-ist-unser-erfolg-ist-ihr-erfo...",
+      "note": "Indexed bulletin, full source inaccessible",
+      "prices": null
+    },
+    {
+      "id": "peer03-013",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Heddesheim",
+      "venue": "Evangelische Kirche",
+      "date": "2013-11-17",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://kircheinheddesheim.de/media/download/integration/94827/das_scharnier_96_2013.pdf#page=27",
+      "note": "18:00; parish bulletin",
+      "prices": null
+    },
+    {
+      "id": "peer03-014",
+      "artist": "gregorian",
+      "country": "CH",
+      "locality": "Fribourg",
+      "venue": "Église du Collège Saint-Michel",
+      "date": "2014-01-17",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.ville-fribourg.ch/sites/default/files/1700_300.pdf#page=15",
+      "note": "19:30; rue Saint-Pierre-Canisius 10",
+      "prices": null
+    },
+    {
+      "id": "peer03-015",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Altenkrempe",
+      "venue": "Basilika",
+      "date": "2015-07-14",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.archiv.der-reporter.de/neustadt/2015/06_20_Jun_2015.pdf#page=17",
+      "note": "19:30; parish, Konzertagentur Haase and shops",
+      "prices": {
+        "presale_minor": 1990,
+        "door_minor": 2200,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "peer03-016",
+      "artist": "gregorian",
+      "country": "AT",
+      "locality": "Kapfenberg",
+      "venue": "Pfarrkirche St. Oswald",
+      "date": "2016-02-10",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.meinbezirk.at/bruck-an-der-mur/c-freizeit/konzert-mit-dem-ensemble-the-gregorian-voices_a1616926",
+      "note": "Indexed news only",
+      "prices": {
+        "presale_minor": 2190,
+        "door_minor": 2400,
+        "currency": "EUR"
+      }
+    },
+    {
+      "id": "peer03-017",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Schneverdingen",
+      "venue": "Eine-Welt-Kirche",
+      "date": "2016-08-06",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://expydoc.com/doc/10260931/erlebnissommer---findling",
+      "note": "Indexed bulletin only",
+      "prices": null
+    },
+    {
+      "id": "peer03-018",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Krauchenwies",
+      "venue": "St. Laurentius",
+      "date": "2017-01-02",
+      "date_precision": "day",
+      "evidence": "reported_performed",
+      "source_url": "https://www.suedkurier.de/region/linzgau/krauchenwies/Gregorian-Voices-begeistert-in-St-Laurentius%3Bart372563%2C9072408",
+      "note": "Indexed review; parish contract reported; full article inaccessible",
+      "prices": null
+    },
+    {
+      "id": "peer03-019",
+      "artist": "gregorian",
+      "country": "DE",
+      "locality": "Lamspringe",
+      "venue": "Klosterkirche",
+      "date": "2017-09-03",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.lamspringer-september.de/the-gregorian-voices/",
+      "note": "Der Lamspringer September; 19:00; prices include fees, not VVK/door",
+      "prices": {
+        "tiers_minor": [
+          2650,
+          2400,
+          2200
+        ],
+        "currency": "EUR"
+      }
+    }
+  ],
+  "current_venue_continuity": [
+    {
+      "locality": "Eschweiler (Wiltz)",
+      "country": "LU",
+      "venue": "Église",
+      "date": "2026-12-13",
+      "source_url": "https://www.wiltz.lu/fr/agenda/detail-event/2026-12-13/carols-for-christmas",
+      "note": "Other artists: Duke's Singers; organ association and DKMF support; indexed municipal listing"
+    },
+    {
+      "locality": "Troisvierges",
+      "country": "LU",
+      "venue": "Église de Troisvierges",
+      "date": "2022-12-10",
+      "source_url": "https://www.dkmf.lu/evenements/voyage-musical-pour-le-temps-de-lavent/7566/",
+      "note": "Other artists; DKMF, municipality, organ friends; published admission €10 full / €5 reduced"
+    },
+    {
+      "locality": "Waxweiler",
+      "country": "DE",
+      "venue": "St. Johannes der Täufer (current venue)",
+      "date": "2026-12-13",
+      "source_url": "https://www.bistum-trier.de/kultur-musik/veranstaltung/Eine-Legende-nimmt-Abschied-2026.12.13/?instancedate=1797181200000",
+      "note": "Other artists; diocesan listing; Kultur in der Kirche; historical 2008 dedication not confirmed"
+    }
+  ],
+  "archive_leads": [
+    {
+      "title": "Камерни хорове в България",
+      "author": "Евелина Тодорова Кръстева-Стоянова",
+      "year": 2011,
+      "source_url": "https://artstudies.bg/konkursi%20files/EKrasteva_pdf/Avtoreferat_EKrasteva.pdf",
+      "note": "Chapter III appendices 1В, 2Б, 3. Full dissertation in Institute library per abstract, not retrieved."
+    }
+  ]
+}

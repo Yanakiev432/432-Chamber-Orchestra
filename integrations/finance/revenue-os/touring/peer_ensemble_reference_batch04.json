@@ -1,0 +1,312 @@
+{
+  "schema": "peer_ensemble_reference_staging_v1",
+  "observed_on": "2026-12-15",
+  "purpose": "Concert-market references only. Separate artists, dates, admission categories and future announcements; no booking qualification.",
+  "historical": [
+    {
+      "id": "peer04-001",
+      "artist": "bolschoi",
+      "country": "DE",
+      "locality": "Wildau",
+      "venue": "Friedenskirche",
+      "date": "2018-01-06",
+      "date_precision": "day",
+      "evidence": "reported_performed",
+      "source_url": "https://www.wildau.de/wp-content/uploads/pdf-archiv/Wildauer-Rundschau-Nr-1-vom-02-03-2018-pdf-933031.pdf#page=7",
+      "note": "Municipal retrospective, printed page 12 visually checked; sold out.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": "sold_out"
+    },
+    {
+      "id": "peer04-002",
+      "artist": "bolschoi",
+      "country": "DE",
+      "locality": "Wildau",
+      "venue": "Friedenskirche",
+      "date": "2019-01-05",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.wildau.de/wp-content/uploads/pdf-archiv/Wildauer-Rundschau-Nr-4-vom-07-12-2018-pdf-942466.pdf#page=14",
+      "note": "Municipal bulletin printed p.14; text verified, screenshot unavailable. Ticket outlets A10 Center, municipal library and music shop in Königs Wusterhausen.",
+      "prices": {
+        "currency": "EUR",
+        "presale_minor": 1500,
+        "door_minor": 1700
+      },
+      "organizer": "Konzertdirektion Lera",
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-003",
+      "artist": "bolschoi",
+      "country": "DE",
+      "locality": "Berlin",
+      "venue": "Russisches Haus der Wissenschaft und Kultur",
+      "date": "2019-01-06",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.wildau.de/wp-content/uploads/pdf-archiv/Wildauer-Rundschau-Nr-4-vom-07-12-2018-pdf-942466.pdf#page=14",
+      "note": "Same programme announcement as Wildau; Wildau prices do not apply here.",
+      "prices": null,
+      "organizer": "Konzertdirektion Lera",
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-004",
+      "artist": "bolschoi",
+      "country": "DE",
+      "locality": "Braunschweig",
+      "venue": "St. Jakobi Kirche",
+      "date": "2015-12-30",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.adticket.de/Bolschoi-Don-Kosaken.html",
+      "note": "Historic date retained in sales page; modern price not assigned to 2015.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-005",
+      "artist": "bolschoi",
+      "country": "DE",
+      "locality": "Berlin",
+      "venue": "St. Marienkirche",
+      "date": "2025-12-20",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.adticket.de/Bolschoi-Don-Kosaken.html",
+      "note": "Archived page lists price from EUR28, additional service and delivery fees possible.",
+      "prices": {
+        "currency": "EUR",
+        "from_minor": 2800
+      },
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-006",
+      "artist": "bolschoi",
+      "country": "DE",
+      "locality": "Berlin",
+      "venue": "St. Marienkirche",
+      "date": "2025-12-25",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.adticket.de/Bolschoi-Don-Kosaken.html",
+      "note": "Same ticket listing; not assumed performed.",
+      "prices": {
+        "currency": "EUR",
+        "from_minor": 2800
+      },
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-007",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Wien",
+      "venue": "Stephansdom",
+      "date": "2011-04-24",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.meinbezirk.at/innere-stadt/c-lokales/bolschoi-don-kosaken-im-steffel_a58157",
+      "note": "Easter night concert; indexed text, full page unavailable.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-008",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Wien",
+      "venue": "Stephansdom",
+      "date": "2017-08",
+      "date_precision": "month",
+      "evidence": "reported_performed",
+      "source_url": "https://radio.pleven.bg/?p=1277",
+      "note": "Report dated 18 August 2017, exact concert day not established. Lyubomir Dyakovski participated.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-009",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Neunkirchen",
+      "venue": "Evangelische Kirche",
+      "date": "2018-06-15",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.meinbezirk.at/neunkirchen/c-leute/bolschoi-don-kosaken-singen-in-neunkirchen_a2652230",
+      "note": "Stockhammergasse 15–17; ticket channels ÖTicket and Sparkasse.",
+      "prices": null,
+      "organizer": "Konzertdirektion Lera",
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-010",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Ried im Innkreis",
+      "venue": "Stadtpfarrkirche",
+      "date": "2017-12-21",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.meinbezirk.at/ried/c-freizeit/benefizkonzert-mit-den-bolschoi-don-kosaken_a2344067",
+      "note": "Benefit concert; corroborated by Tips article; indexed text.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-011",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Wien",
+      "venue": "Kaasgrabenkirche",
+      "date": "2022-06-21",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://franzvonsales.at/21-juni-konzert-bolschoi-don-kosaken/",
+      "note": "Official parish announcement; Ettingshausengasse 1.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-012",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Neuhofen im Innkreis",
+      "venue": "Pfarrkirche",
+      "date": "2024-12-13",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.tips.at/nachrichten/ried/kultur/667497-bolschoi-don-kosaken-kommen-wieder-nach-neuhofen",
+      "note": "Return after years; bank and retail advance sale; indexed text.",
+      "prices": {
+        "currency": "EUR",
+        "presale_minor": 2000,
+        "door_minor": 2500
+      },
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-013",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Bad Tatzmannsdorf",
+      "venue": "Kultursaal",
+      "date": "2026-12-18",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.burgenland.info/en/dc/detail/Event/concert-with-bolschoi-don-kosaken",
+      "note": "Future at observation date; tourist office and online tickets.",
+      "prices": {
+        "currency": "EUR",
+        "presale_minor": 1800,
+        "door_minor": 2000
+      },
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-014",
+      "artist": "bolschoi",
+      "country": "AT",
+      "locality": "Wien",
+      "venue": "Wiener Konzerthaus – Mozart-Saal",
+      "date": "2026-12-23",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://konzerthaus.at/en/program-and-tickets/bolschoi-don-kosaken/63673",
+      "note": "Future at observation date; official venue calendar.",
+      "prices": {
+        "currency": "EUR",
+        "tiers_minor": [
+          4600,
+          5200,
+          5800
+        ]
+      },
+      "organizer": "Konzertdirektion Lera",
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-015",
+      "artist": "zarewitsch",
+      "country": "DE",
+      "locality": "Bad Sassendorf",
+      "venue": "St. Bonifatius-Kirche",
+      "date": "2014",
+      "date_precision": "year",
+      "evidence": "reported_performed",
+      "source_url": "https://www.soester-anzeiger.de/lokales/bad-sassendorf/zauber-russischen-musik-kosaken-gast-4583263.html",
+      "note": "Indexed review; year approximate from publication metadata, exact date unverified.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": null
+    },
+    {
+      "id": "peer04-016",
+      "artist": "zarewitsch",
+      "country": "AT",
+      "locality": "Bad Gleichenberg",
+      "venue": "Pfarrkirche",
+      "date": "2018-05-29",
+      "date_precision": "day",
+      "evidence": "advertised",
+      "source_url": "https://www.meinbezirk.at/suedoststeiermark/c-freizeit/zarewitsch-don-kosaken_a2493019",
+      "note": "Tourism association ticket sales; Kirchenweg 6.",
+      "prices": null,
+      "organizer": null,
+      "attendance_state": null
+    }
+  ],
+  "current_venue_continuity": [],
+  "archive_leads": [],
+  "artist_leads": [
+    {
+      "artist": "bolschoi",
+      "name": "Bolschoi Don Kosaken",
+      "source_url": "https://bnrnews.bg/radiobulgaria/post/553752/balgarskiyat-prinos-v-istoriyata-na-prochutiya-hor-golemite-donski-kazatsi",
+      "note": "Founded 1981; Dyakovski reports majority Bulgarian at start and BNR octet Haydushka pesen as core; later international. Separate from original Jaroff choir."
+    },
+    {
+      "artist": "zarewitsch",
+      "name": "Zarewitsch Don Kosaken",
+      "source_url": "https://www.steglitz-zehlendorf-zeitung.de/dilian-kushev-die-goldene-stimme-aus-bulgarien-zu-gast-in-schlachtensee/",
+      "note": "Article reports Dilian Kushev former artistic director, separate identity."
+    },
+    {
+      "artist": "alexandrow",
+      "name": "Alexandrow Don Kosaken",
+      "source_url": "https://www.steglitz-zehlendorf-zeitung.de/dilian-kushev-die-goldene-stimme-aus-bulgarien-zu-gast-in-schlachtensee/",
+      "note": "Reported founded 2004 by Dilian Kushev; no ensemble event in this batch."
+    },
+    {
+      "artist": "schwarzmeer",
+      "name": "Schwarzmeer Don Kosaken",
+      "source_url": "https://www.servatius-siegburg.de/export/sites/sankt-servatius/.content/.galleries/Pfarrbriefe-Kirchengemeinde-Kaldauen/1995_2-September.pdf#page=8",
+      "note": "Indexed 1995 parish bulletin names Russian/Bulgarian octet; verify exact event date before importing."
+    },
+    {
+      "artist": "jaroff",
+      "name": "Don Kosaken Chor Serge Jaroff",
+      "source_url": "https://www.don-kosaken-chor.de/",
+      "note": "Distinct history and current touring identity; original ensemble and successor periods require separation."
+    },
+    {
+      "artist": "ural",
+      "name": "Ural Kosaken Chor",
+      "source_url": "https://www.webarchiv-server.de/pin/archiv16/paz2016-49_gesamt.htm",
+      "note": "Separate touring choir, research lead only."
+    }
+  ]
+}

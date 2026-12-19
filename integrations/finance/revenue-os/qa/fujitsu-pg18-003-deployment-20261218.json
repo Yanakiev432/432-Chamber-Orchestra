@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "20261218T004352Z",
+  "db": "revenue_432",
+  "migration": "003_exact_amount.sql",
+  "sha256": "9fd25e7204cc694b50690b8c60456df93dfe4ac8bebcde94d25492a825bef582",
+  "backups": [
+    {
+      "file": "observations-v1/backups/pre003_20261218T004352Z.dump",
+      "sha256": "b0e191a625035decc72d5ddf56314557879f795999d78062867f4f73f0c77ec5",
+      "bytes": 20829
+    },
+    {
+      "file": "observations-v1/backups/post003_20261218T004352Z.dump",
+      "sha256": "425c7d5fdd87761f2911187e236d15a09b24ae51c7ad363060c0408105b5dbf4",
+      "bytes": 21433
+    }
+  ],
+  "checks": {
+    "catalog_parity": true,
+    "constraint_parity": true,
+    "exact_numeric_typmod_removed": true,
+    "public_database_denied": true,
+    "seven_tables_two_views": true,
+    "no_source_data": true,
+    "private_dumps": true,
+    "qa_removed": true
+  },
+  "real_financial_data_imported": false,
+  "separate_roles_pending": true,
+  "off_host_backup_pending": true
+}

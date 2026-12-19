@@ -1,0 +1,302 @@
+[
+  {
+    "code": "DE",
+    "name": "Germany",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "XK",
+    "name": "Kosovo",
+    "scope_note": "Operational code XK; not an ISO 3166-1 assignment",
+    "code_scheme": "project-code"
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "TR",
+    "name": "Türkiye",
+    "scope_note": "European territory first; transcontinental",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "scope_note": "Included for cultural and touring scope",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "VA",
+    "name": "Vatican City",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "scope_note": "",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "scope_note": "European territory first; feasibility and legal review required",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "scope_note": "Optional adjacent cultural market; not initial geographic rollout",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "scope_note": "Optional adjacent cultural market; not initial geographic rollout",
+    "code_scheme": "ISO3166-1-alpha2"
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "scope_note": "Optional adjacent cultural market; not initial geographic rollout",
+    "code_scheme": "ISO3166-1-alpha2"
+  }
+]
