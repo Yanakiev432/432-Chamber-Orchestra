@@ -1,198 +1,81 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, rename, unlink } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { createHash, randomBytes } from "node:crypto";
 import path from "node:path";
+import { CrmError, createClient, audit, applySchema, summarize, validateReceipt } from "./brevo-crm-schema.mjs";
 
 const root = process.cwd();
 const envPath = path.join(root, ".env.local");
 const outputPath = path.join(root, "generated", "brevo-crm-setup-result.json");
-const apiBase = "https://api.brevo.com/v3";
-const folderName = "432 Chamber Orchestra CRM";
-const smokeOnly = process.argv.includes("--smoke");
 
-const listNames = [
-  "01 Listening Circle",
-  "02 Sponsor Prospects",
-  "03 Donors / Patrons",
-  "04 Time & Expertise",
-  "05 Hosts / Venues",
-  "06 Media",
-  "07 Do Not Contact"
-];
-
-const attributes = [
-  { name: "LANGUAGE", type: "text" },
-  { name: "HELP_TYPE", type: "text" },
-  { name: "SOURCE", type: "text" },
-  { name: "LEAD_TYPE", type: "text" },
-  { name: "SECTOR", type: "text" },
-  { name: "FIT_SCORE", type: "float" },
-  { name: "CONSENT_SOURCE", type: "text" },
-  { name: "CONSENT_DATE", type: "date" },
-  { name: "NEXT_ACTION", type: "text" },
-  { name: "NOTES", type: "text" }
-];
-
-async function loadEnvFile(filePath) {
-  if (!existsSync(filePath)) return;
-  const raw = await readFile(filePath, "utf8");
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
-    const index = trimmed.indexOf("=");
-    const key = trimmed.slice(0, index).trim();
-    let value = trimmed.slice(index + 1).trim();
-    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
-      value = value.slice(1, -1);
-    }
-    if (!(key in process.env)) process.env[key] = value;
+async function getKey() {
+  // Use only the pre-existing local configuration; never print or persist the key.
+  if (process.env.BREVO_API_KEY?.trim()) return process.env.BREVO_API_KEY.trim();
+  if (!existsSync(envPath)) throw new CrmError("KEY_MISSING");
+  const raw = await readFile(envPath,"utf8");
+  const lines = raw.split(/\r?\n/).filter(s=>/^\s*BREVO_API_KEY\s*=/.test(s));
+  if (lines.length !== 1) throw new CrmError(lines.length ? "KEY_AMBIGUOUS" : "KEY_MISSING");
+  let value = lines[0].slice(lines[0].indexOf("=")+1).trim();
+  if ((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'")))
+    value=value.slice(1,-1);
+  if(!value) throw new CrmError("KEY_MISSING");
+  return value;
+}
+async function historical() {
+  if(!existsSync(outputPath)) return {raw:null,receipt:null};
+  const raw=await readFile(outputPath);
+  if(raw.length>100_000) throw new CrmError("RECEIPT_SIZE");
+  try { return {raw,receipt:validateReceipt(JSON.parse(raw.toString("utf8")))}; }
+  catch { throw new CrmError("RECEIPT_INVALID"); }
+}
+async function saveResult(result,previous) {
+  const dir=path.dirname(outputPath);
+  await mkdir(dir,{recursive:true});
+  // Refuse to overwrite a locally changed historical receipt.
+  const current=existsSync(outputPath)?await readFile(outputPath):null;
+  if((current===null)!==(previous===null)||(current&&!current.equals(previous)))
+    throw new CrmError("LOCAL_RECEIPT_CHANGED");
+  if(previous) {
+    const hash=createHash("sha256").update(previous).digest("hex");
+    const backup=path.join(dir,"brevo-crm-setup-result."+hash+".json");
+    try { await writeFile(backup,previous,{flag:"wx",mode:0o600}); }
+    catch(e) { if(e.code!=="EEXIST"||!(await readFile(backup)).equals(previous)) throw new CrmError("RECEIPT_BACKUP_FAILED"); }
   }
+  const temp=outputPath+"."+randomBytes(8).toString("hex")+".tmp";
+  try {
+    await writeFile(temp,JSON.stringify(result,null,2)+"\n",{flag:"wx",mode:0o600});
+    await rename(temp,outputPath);
+  } finally { await unlink(temp).catch(()=>{}); }
 }
-
-function safeErrorMessage(errorBody) {
-  if (!errorBody) return "No response body.";
-  if (typeof errorBody === "string") return errorBody.slice(0, 500);
-  return JSON.stringify(errorBody).slice(0, 500);
-}
-
-async function brevoRequest(pathname, options = {}) {
-  const response = await fetch(`${apiBase}${pathname}`, {
-    ...options,
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      "api-key": process.env.BREVO_API_KEY,
-      ...options.headers
-    }
-  });
-
-  const text = await response.text();
-  const body = text ? JSON.parse(text) : null;
-
-  if (!response.ok) {
-    throw new Error(`Brevo API error ${response.status}: ${safeErrorMessage(body)}`);
-  }
-
-  return body;
-}
-
-async function getAllFolders() {
-  const body = await brevoRequest("/contacts/folders?limit=50&offset=0");
-  return body.folders || [];
-}
-
-async function getAllLists() {
-  const body = await brevoRequest("/contacts/lists?limit=50&offset=0");
-  return body.lists || [];
-}
-
-async function getAllAttributes() {
-  const body = await brevoRequest("/contacts/attributes");
-  return body.attributes || [];
-}
-
-async function ensureFolder(summary) {
-  const folders = await getAllFolders();
-  const existing = folders.find((folder) => folder.name === folderName);
-  if (existing) {
-    summary.skipped.folders.push(folderName);
-    return existing;
-  }
-
-  const created = await brevoRequest("/contacts/folders", {
-    method: "POST",
-    body: JSON.stringify({ name: folderName })
-  });
-  summary.created.folders.push(folderName);
-  return { id: created.id, name: folderName };
-}
-
-async function ensureLists(folderId, summary) {
-  const lists = await getAllLists();
-  const result = [];
-
-  for (const name of listNames) {
-    const existing = lists.find((list) => list.name === name);
-    if (existing) {
-      summary.skipped.lists.push(name);
-      result.push({ id: existing.id, name });
-      continue;
-    }
-
-    const created = await brevoRequest("/contacts/lists", {
-      method: "POST",
-      body: JSON.stringify({ name, folderId })
-    });
-    summary.created.lists.push(name);
-    result.push({ id: created.id, name });
-  }
-
-  return result;
-}
-
-async function ensureAttributes(summary) {
-  const existingAttributes = await getAllAttributes();
-  const existingNames = new Set(existingAttributes.map((attribute) => attribute.name));
-  const result = [];
-
-  for (const attribute of attributes) {
-    if (existingNames.has(attribute.name)) {
-      summary.skipped.attributes.push(attribute.name);
-      result.push(attribute);
-      continue;
-    }
-
-    await brevoRequest(`/contacts/attributes/normal/${encodeURIComponent(attribute.name)}`, {
-      method: "POST",
-      body: JSON.stringify({ type: attribute.type })
-    });
-    summary.created.attributes.push(attribute.name);
-    result.push(attribute);
-  }
-
-  return result;
-}
-
-await loadEnvFile(envPath);
-
-if (!process.env.BREVO_API_KEY) {
-  console.error("BREVO_API_KEY is missing. Add it to .env.local before running crm:brevo:setup.");
-  process.exit(1);
-}
-
-const summary = {
-  created: { folders: [], lists: [], attributes: [] },
-  skipped: { folders: [], lists: [], attributes: [] }
-};
-
-try {
-  if (smokeOnly) {
-    await brevoRequest("/account");
+async function main(){
+  const flags=process.argv.slice(2);
+  const known=["--audit","--smoke","--apply","--allow-initial-setup"];
+  if(flags.some(x=>!known.includes(x))||new Set(flags).size!==flags.length||
+    flags.filter(x=>x!=="--allow-initial-setup").length>1||
+    (flags.includes("--allow-initial-setup")&&!flags.includes("--apply")))
+    throw new CrmError("ARGUMENTS_INVALID");
+  const request=createClient(await getKey());
+  if(flags.includes("--smoke")){
+    await request("/account");
     console.log("Brevo smoke test succeeded.");
-    console.log("Account endpoint is reachable. No secrets were printed.");
-    process.exit(0);
+    return;
   }
-
-  const folder = await ensureFolder(summary);
-  const lists = await ensureLists(folder.id, summary);
-  const ensuredAttributes = await ensureAttributes(summary);
-
-  const output = {
-    timestamp: new Date().toISOString(),
-    folder: { id: folder.id, name: folderName },
-    lists,
-    attributes: ensuredAttributes.map((attribute) => attribute.name),
-    summary
-  };
-
-  await mkdir(path.dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
-
-  console.log("Brevo CRM setup complete.");
-  console.log(`Folder: ${summary.created.folders.length} created, ${summary.skipped.folders.length} reused.`);
-  console.log(`Lists: ${summary.created.lists.length} created, ${summary.skipped.lists.length} reused.`);
-  console.log(`Attributes: ${summary.created.attributes.length} created, ${summary.skipped.attributes.length} reused.`);
-  console.log("Result written to generated/brevo-crm-setup-result.json.");
-} catch (error) {
-  console.error(error instanceof Error ? error.message : "Unknown Brevo setup error.");
-  process.exit(1);
+  const {raw,receipt}=await historical();
+  if(flags.includes("--apply")){
+    const result=await applySchema(request,{receipt,allowInitialSetup:flags.includes("--allow-initial-setup")});
+    await saveResult(result,raw);
+    console.log(JSON.stringify({status:"READY",created:result.summary.created,
+      lists:result.lists.length,attributes:result.attributes.length,receiptSaved:true}));
+    return;
+  }
+  const plan=await audit(request,receipt);
+  console.log(JSON.stringify({...summarize(plan),historicalReceiptPresent:Boolean(receipt),
+    contactsRead:0,workflowsActivated:0,emailsSent:0}));
+  if(!plan.ready) process.exitCode=1;
+}
+try { await main(); }
+catch(e) {
+  console.error(JSON.stringify({status:"BLOCKED",reason:e instanceof CrmError?e.message:"LOCAL_OR_SCHEMA_ERROR",
+    instruction:"Review the existing configuration and run the read-only audit before any apply."}));
+  process.exitCode=1;
 }

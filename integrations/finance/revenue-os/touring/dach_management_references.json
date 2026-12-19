@@ -1,0 +1,300 @@
+{
+  "schema": "432-cultural-management-reference/1",
+  "as_of": "2026-12-15",
+  "scope": "DACH interpreted as Germany, Austria, Switzerland; academic source catalogue and proposed internal domain controls, not normative clause mapping or ISO conformity assessment.",
+  "sources": [
+    {
+      "id": "hmtmh",
+      "region": "DE",
+      "title": "HMTMH / IJK — Medien und Musik",
+      "kind": "academic_programme",
+      "url": "https://www.ijk.hmtm-hannover.de/de/bewerbung/master-studium-medien-und-musik/",
+      "scope": "Strategic music and media management, research, digital markets and audiences.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "winter",
+      "region": "DE",
+      "title": "Carsten Winter — Medien- und Musikmanagement",
+      "kind": "research_profile",
+      "url": "https://www.ijk.hmtm-hannover.de/de/institut/personen/univ-prof-dr-carsten-winter/",
+      "scope": "Network value creation, cultural and media business models, transformation.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "winter-network",
+      "region": "DE",
+      "title": "IJK network research 2020",
+      "kind": "research_project",
+      "url": "https://www.ijk.hmtm-hannover.de/de/forschung/forschungsprojekte/forschungsprojekte-2011-2021/2020/",
+      "scope": "Network management and digital adaptation in the music industry.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "leibniz",
+      "region": "DE",
+      "title": "Leibniz Universität Hannover — Kulturmanagement",
+      "kind": "academic_programme",
+      "url": "https://www.zew.uni-hannover.de/weiterbildungen/management/kulturmanagement/",
+      "scope": "Practical cultural management, project management, marketing, finance, law and sustainability.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "mdw",
+      "region": "AT",
+      "title": "mdw Wien — IKM Kulturmanagement & Kulturökonomie",
+      "kind": "research_institute",
+      "url": "https://www.mdw.ac.at/ikm/forschung/kulturmanagement-und-kulturwirtschaft/",
+      "scope": "Production, distribution, audience, fundraising and business models.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "imbra",
+      "region": "AT",
+      "title": "International Music Business Research Association",
+      "kind": "research_network",
+      "url": "https://www.mdw.ac.at/Ikm/imbra/",
+      "scope": "Music business research network.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "vmbrd",
+      "region": "AT",
+      "title": "Vienna Music Business Research Days",
+      "kind": "research_network",
+      "url": "https://www.mdw.ac.at/ikm/vmbrd/",
+      "scope": "Music business research conference archive.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "zhaw",
+      "region": "CH",
+      "title": "ZHAW Zentrum für Kulturmanagement",
+      "kind": "research_institute",
+      "url": "https://www.zhaw.ch/de/sml/institute-zentren/zkm/forschung-und-beratung",
+      "scope": "Cultural entrepreneurship, value chains, audience development and evaluation.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "zhaw-iso",
+      "region": "CH",
+      "title": "ZHAW Culture for the Planet ISO initiative",
+      "kind": "research_project",
+      "url": "https://www.zhaw.ch/de/sml/institute-zentren/zkm/newsdetail/event-news/zkm-fuehrt-internationale-iso-initiative-an",
+      "scope": "Announcement 2026-05-07: sector-specific sustainability guidance initiative.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "zhaw-brief",
+      "region": "CH",
+      "title": "Sustainability standard as a tool for diagnosis, learning, and improvement in arts and cultural organisations",
+      "kind": "research_reference",
+      "url": "https://digitalcollection.zhaw.ch/entities/publication/78b15933-31ca-47bd-b3bb-a70afe5ffafb",
+      "scope": "Publication record identified; full text not reviewed in this checkpoint.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "zhaw-audience",
+      "region": "CH",
+      "title": "Audience Development Monitor",
+      "kind": "research_project",
+      "url": "https://www.zhaw.ch/de/forschung/projekt/72908",
+      "scope": "Audience and non-attendee segmentation for cultural planning.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "fachverband",
+      "region": "DACH",
+      "title": "Fachverband für Kulturmanagementforschung",
+      "kind": "research_network",
+      "url": "https://fachverband-kulturmanagement.org/forschung-und-publikation/",
+      "scope": "Research literature and Fachinformationsdienst leads.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "iso20121",
+      "region": "INT",
+      "title": "ISO 20121:2024",
+      "kind": "published_standard",
+      "url": "https://www.iso.org/standard/86389.html",
+      "scope": "Event sustainability management requirements and guidance.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "iso26540",
+      "region": "INT",
+      "title": "ISO/AWI 26540",
+      "kind": "draft_standard",
+      "url": "https://www.iso.org/standard/93826.html",
+      "scope": "Under development, cultural organizations guidance for ISO 20121:2024; not a published conformity basis.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "iso26540-status",
+      "region": "INT",
+      "title": "ISO/TC 354/SC 1 catalogue",
+      "kind": "standards_status",
+      "url": "https://www.iso.org/committee/11312855/x/catalogue/",
+      "scope": "ISO/AWI 26540 stage 20.00 at observation date.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "iso9001",
+      "region": "INT",
+      "title": "ISO 9001:2026",
+      "kind": "published_standard",
+      "url": "https://www.iso.org/standard/9001",
+      "scope": "Quality management systems, published edition.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "iso9001-launch",
+      "region": "INT",
+      "title": "ISO 9001:2026 launch",
+      "kind": "standards_status",
+      "url": "https://committee.iso.org/news/2026/09/ISO9001-2026",
+      "scope": "Publication announcement 2026-09-16.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    },
+    {
+      "id": "iso31000",
+      "region": "INT",
+      "title": "ISO 31000:2018",
+      "kind": "published_guidance",
+      "url": "https://www.iso.org/standard/31000",
+      "scope": "Risk management guidelines, not a certifiable standard.",
+      "observed_on": "2026-12-15",
+      "access_level": "public_page_metadata_or_description"
+    }
+  ],
+  "controls": [
+    {
+      "id": "CM01",
+      "title": "Strategy and value creation",
+      "source_ids": [
+        "winter",
+        "hmtmh",
+        "mdw"
+      ],
+      "proposal": "Define artistic proposition, beneficiary groups, revenue streams and partner roles; compare distinct cohorts.",
+      "evidence": "Approved strategy, programme rationale, revenue hypotheses and dated evidence.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    },
+    {
+      "id": "CM02",
+      "title": "Audience development",
+      "source_ids": [
+        "zhaw-audience",
+        "zhaw",
+        "hmtmh"
+      ],
+      "proposal": "Measure new vs repeat audiences and conversion through permissioned first-party data; separate unknown from zero.",
+      "evidence": "Ticketing reports, consent-aware audience cohorts, evaluation.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    },
+    {
+      "id": "CM03",
+      "title": "Partner and venue network",
+      "source_ids": [
+        "winter-network",
+        "winter",
+        "mdw"
+      ],
+      "proposal": "Map ownership, organizers, contracts, venue activity, partner dependence and alternative routes.",
+      "evidence": "Verified organization identities, role-specific contacts, recent programmes, signed agreements.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    },
+    {
+      "id": "CM04",
+      "title": "Financial resilience and fair terms",
+      "source_ids": [
+        "leibniz",
+        "mdw",
+        "iso31000"
+      ],
+      "proposal": "Calculate full costs, cash timing, guarantees, downside, musician terms and break-even for each proposed event.",
+      "evidence": "Approved budget, contract, liquidity and downside scenario, settlement.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    },
+    {
+      "id": "CM05",
+      "title": "Sustainable touring and production",
+      "source_ids": [
+        "iso20121",
+        "iso26540",
+        "zhaw-iso"
+      ],
+      "proposal": "Track route and travel modes, energy where available, materials, access, working conditions and impacts; avoid arbitrary proxy emissions.",
+      "evidence": "Trip distances, mode, source/version of emissions factors, supplier and artist conditions, exceptions.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    },
+    {
+      "id": "CM06",
+      "title": "Quality and learning",
+      "source_ids": [
+        "iso9001",
+        "zhaw-brief",
+        "leibniz"
+      ],
+      "proposal": "Define responsibilities, process acceptance, incident logging, review and corrective actions; preserve artistic autonomy.",
+      "evidence": "Named owner, checklist, event review and action closure.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    },
+    {
+      "id": "CM07",
+      "title": "Risk and contracting",
+      "source_ids": [
+        "iso31000",
+        "iso20121",
+        "leibniz"
+      ],
+      "proposal": "Maintain project risk register; approve legal, insurance, cancellation, travel and technical gates before commitment.",
+      "evidence": "Risk evidence, mitigations, approval, decision timestamp.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    },
+    {
+      "id": "CM08",
+      "title": "Research and model validation",
+      "source_ids": [
+        "hmtmh",
+        "fachverband",
+        "vmbrd"
+      ],
+      "proposal": "Use documented sampling frame, reproducible indicators and separate exploratory from validated models.",
+      "evidence": "Source snapshots, denominators, missingness, uncertainty and validation results.",
+      "implementation_status": "proposed",
+      "assessment_status": "not_assessed"
+    }
+  ],
+  "limitations": [
+    "No full ISO normative texts reviewed or licensed copies obtained.",
+    "No claim of conformity or certification. ISO/AWI 26540 is in development.",
+    "Academic programmes and projects are references, not proof of causal impact or profitability.",
+    "Controls are original proposed domain practices; not mandated clauses.",
+    "BRAIN owns shared execution, security and audit infrastructure. Revenue OS owns cultural domain process design."
+  ]
+}

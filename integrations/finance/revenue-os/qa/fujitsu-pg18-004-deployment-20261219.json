@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "20261219T134047Z",
+  "db": "revenue_432",
+  "migration": "004_observation_review_history.sql",
+  "sha256": "49f9f0e81d966bc85c7c0d09a04cac9167313bbbcb72204bfe53e17be9d193f8",
+  "backups": [
+    {
+      "file": "backups/pre004_20261219T134047Z.dump",
+      "sha256": "ec8ea358019e7af0eaf49850017bfbcd0ec5c973a3b7509facf6981bd1225098",
+      "bytes": 21433
+    },
+    {
+      "file": "backups/post004_20261219T134047Z.dump",
+      "sha256": "2f1f7fd458c56ea93c445170bfeab1a2e398fbb26ca88b17128b5330eecbe238",
+      "bytes": 30644
+    }
+  ],
+  "checks": {
+    "catalog_parity": true,
+    "constraint_parity": true,
+    "trigger_parity": true,
+    "view_parity": true,
+    "public_database_denied": true,
+    "eight_tables_two_views_one_sequence": true,
+    "no_source_or_review_data": true,
+    "private_dumps": true,
+    "qa_removed": true
+  },
+  "real_financial_data_imported": false,
+  "separate_roles_pending": true,
+  "settlement_history_pending": true,
+  "off_host_backup_pending": true
+}

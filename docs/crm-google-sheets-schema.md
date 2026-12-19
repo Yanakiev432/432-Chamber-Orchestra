@@ -1,6 +1,6 @@
 # CRM Google Sheets Schema
 
-Google Sheets is the master prospect database and backup for Brevo and Tally activity.
+Google Sheets is an optional controlled prospect workspace and backup for approved Brevo and Tally data. Notion is the management register, while Brevo owns operational contact consent, suppression and active deals.
 
 ## 01 Prospects Columns
 
@@ -46,7 +46,7 @@ Maximum score: 25.
 - `10-14`: nurture
 - Under `10`: ignore for now
 
-Keep `07 Do Not Contact` separate and respect it before any outreach.
+Keep the Brevo `07 Do Not Contact` list and Sheets `09 Do Not Contact` tab distinct and respect it before any outreach.
 
 ## Local Setup Automation
 

@@ -1,0 +1,205 @@
+{
+  "ref": "17f7cfa636141616351ed36f862955a9e6eb1d6e",
+  "scope": "isolated synthetic PostgreSQL on Lenovo; no production DB touched",
+  "results": [
+    {
+      "name": "source_parity",
+      "ok": true,
+      "detail": "0a2b4d7d42ad2713c3240490b996276653a646fd31d829af82b179ca547b97f2"
+    },
+    {
+      "name": "postgresql_18",
+      "ok": true,
+      "detail": "postgres (PostgreSQL) 18.4"
+    },
+    {
+      "name": "loopback_only",
+      "ok": true
+    },
+    {
+      "name": "server_version",
+      "ok": true
+    },
+    {
+      "name": "owner_not_superuser",
+      "ok": true
+    },
+    {
+      "name": "migration_repeatable",
+      "ok": true
+    },
+    {
+      "name": "duplicate_observation_rejected",
+      "ok": true
+    },
+    {
+      "name": "wrong_calendar_rejected",
+      "ok": true
+    },
+    {
+      "name": "wrong_metric_rejected",
+      "ok": true
+    },
+    {
+      "name": "wrong_period_rejected",
+      "ok": true
+    },
+    {
+      "name": "wrong_currency_rejected",
+      "ok": true
+    },
+    {
+      "name": "missing_source_rejected",
+      "ok": true
+    },
+    {
+      "name": "unreviewed_not_visible",
+      "ok": true
+    },
+    {
+      "name": "second_reviewed_revision_rejected",
+      "ok": true
+    },
+    {
+      "name": "revision_not_summed",
+      "ok": true
+    },
+    {
+      "name": "separate_currency_rows",
+      "ok": true,
+      "detail": "\"EUR=7.77\\nUSD=13.37\""
+    },
+    {
+      "name": "evidence_not_bank_verified",
+      "ok": true
+    },
+    {
+      "name": "reader_view_only",
+      "ok": true
+    },
+    {
+      "name": "reader_base_table_denied",
+      "ok": true
+    },
+    {
+      "name": "reader_no_write_privilege",
+      "ok": true
+    },
+    {
+      "name": "reader_base_write_denied",
+      "ok": true
+    },
+    {
+      "name": "reader_view_write_denied",
+      "ok": true
+    },
+    {
+      "name": "reader_no_data_changed",
+      "ok": true
+    },
+    {
+      "name": "reader_schema_ddl_denied",
+      "ok": true
+    },
+    {
+      "name": "settlement_source_hash",
+      "ok": true
+    },
+    {
+      "name": "settlement_email_not_official_evidence",
+      "ok": true
+    },
+    {
+      "name": "same_evidence_cannot_have_two_roles",
+      "ok": true
+    },
+    {
+      "name": "wrong_provider_evidence_denied",
+      "ok": true
+    },
+    {
+      "name": "platform_statement_not_receipt",
+      "ok": true
+    },
+    {
+      "name": "paypal_not_bank",
+      "ok": true
+    },
+    {
+      "name": "negative_receipt_denied",
+      "ok": true
+    },
+    {
+      "name": "nan_receipt_denied",
+      "ok": true
+    },
+    {
+      "name": "duplicate_payout_denied",
+      "ok": true
+    },
+    {
+      "name": "unmatched_not_reported",
+      "ok": true
+    },
+    {
+      "name": "mismatch_currency_denied",
+      "ok": true
+    },
+    {
+      "name": "mismatch_amount_denied",
+      "ok": true
+    },
+    {
+      "name": "one_payout_one_receipt",
+      "ok": true
+    },
+    {
+      "name": "one_receipt_one_payout_across_providers",
+      "ok": true
+    },
+    {
+      "name": "separate_receipt_month_currency_rail_and_evidence",
+      "ok": true
+    },
+    {
+      "name": "settlement_reader_aggregate",
+      "ok": true
+    },
+    {
+      "name": "settlement_reader_base_denied",
+      "ok": true
+    },
+    {
+      "name": "settlement_reader_write_denied",
+      "ok": true
+    },
+    {
+      "name": "settlement_reader_no_dml",
+      "ok": true
+    },
+    {
+      "name": "backup_created",
+      "ok": true
+    },
+    {
+      "name": "restore_observations",
+      "ok": true
+    },
+    {
+      "name": "restore_view_and_acl",
+      "ok": true
+    },
+    {
+      "name": "settlement_restore_rows_acl",
+      "ok": true
+    },
+    {
+      "name": "isolated_instance_stopped",
+      "ok": true
+    },
+    {
+      "name": "synthetic_cluster_removed",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "432-touring-regional-seed/1",
+  "batch_id": "at-ch-20261219-01",
+  "observed_date": "2026-12-19",
+  "records": [
+    {
+      "key": "at-st-paul-kultursommer",
+      "name": "St. Pauler Kultursommer",
+      "country": "AT",
+      "locality": "St. Paul im Lavanttal",
+      "venue": null,
+      "url": "https://www.sanktpaulerkultursommer.at/",
+      "source": "https://www.sanktpaulerkultursommer.at/bewerbung/",
+      "application": "https://www.sanktpaulerkultursommer.at/bewerbungsformular/",
+      "level": "official_application",
+      "fit": "classical_instrumental",
+      "admission": "unknown",
+      "channel": "Published application form; verify current form before submission",
+      "access": "direct_text",
+      "route": "open_application",
+      "qualification": "Professional ensembles welcomed without a fixed instrumentation or era; coherent concept, recording, references, press materials, fee expectation and availability required. Application details page read; form indexed but not opened. No booking or deadline confirmed.",
+      "next_action": "Prepare a coherent string programme, approved instrumentation and fee floor; verify current form availability."
+    },
+    {
+      "key": "ch-schlosskonzerte-spiez",
+      "name": "Verein Schlosskonzerte Spiez",
+      "country": "CH",
+      "locality": "Spiez",
+      "venue": "Schlosskirche Spiez (principal venue, not assigned to 432)",
+      "url": "https://www.schlosskonzerte-spiez.ch/",
+      "source": "https://www.schlosskonzerte-spiez.ch/bewerbung",
+      "application": "https://www.schlosskonzerte-spiez.ch/bewerbung",
+      "level": "official_application",
+      "fit": "classical_instrumental",
+      "admission": "ticket_receipts",
+      "channel": "Application form only; organizer explicitly rejects applications by direct email",
+      "access": "indexed_text",
+      "route": "open_application",
+      "qualification": "Indexed official form accepts ensembles, programme concept, recording links and instrumentation. Official contact page confirms exclusive form channel; direct form open failed. Most concerts about 75 minutes; no accepted instrumentation or fee for 432.",
+      "next_action": "Verify live form and prospective season; clarify string ensemble size and fee."
+    },
+    {
+      "key": "ch-klassik-im-rueden",
+      "name": "Verein Klassik im Rüden",
+      "country": "CH",
+      "locality": "Schaffhausen",
+      "venue": "Zunftsaal zum Rüden",
+      "url": "https://www.klassikimrueden.ch/",
+      "source": "https://www.klassikimrueden.ch/",
+      "application": "https://www.klassikimrueden.ch/",
+      "level": "official_application",
+      "fit": "classical_instrumental",
+      "admission": "ticket_receipts",
+      "channel": "Published application address; consult official application instructions",
+      "access": "direct_text",
+      "route": "small_ensemble_review",
+      "qualification": "Applications accepted throughout the year; next calendar-year programme planned April–June of preceding year. Professional solos and small formations; regional connection weighted. German bios per player and ensemble description in text/Word, not PDF; professional high-resolution images and programme/recording links required. Published CHF29/39 standard/front seating; not artist fee. 2027 programme already listed.",
+      "next_action": "Target 2028 planning window April–June 2027; confirm scale and regional eligibility; consult application section."
+    },
+    {
+      "key": "at-musik-in-der-pforte",
+      "name": "Musik in der Pforte",
+      "country": "AT",
+      "locality": "Feldkirch",
+      "venue": null,
+      "url": "https://www.pforte.at/",
+      "source": "https://www.pforte.at/abo-2027/",
+      "application": null,
+      "level": "official_concert_activity",
+      "fit": "classical_instrumental",
+      "admission": "ticket_receipts",
+      "channel": "Official artistic management contact page https://www.pforte.at/%C3%BCber-uns/kontakt/",
+      "access": "indexed_text",
+      "route": "local_collaboration",
+      "qualification": "2027 subscription programme with six Feldkirch programmes, four also performed in Hittisau. Official contact page read; existing orchestra projects. No published open application or paid guest policy established.",
+      "next_action": "Clarify artistic partnership versus external guest concert; no assumed availability."
+    }
+  ],
+  "screened_out": [
+    {
+      "name": "Klassik im Schloss Arbon",
+      "country": "CH",
+      "url": "https://www.klassikimschloss.com/contact",
+      "reason": "Swiss conservatory graduation, Swiss residency or strong Swiss connection required; eligibility of 432 not established."
+    },
+    {
+      "name": "Tribschener Salonkonzerte",
+      "country": "CH",
+      "url": "https://www.richard-wagner-museum.ch/de/museum/salonkonzerte-2027/",
+      "reason": "Swiss music-school students or graduates after 2023; maximum four performers. Fee offered but incompatible with unverified orchestra eligibility."
+    },
+    {
+      "name": "Jeunesse Austria",
+      "country": "AT",
+      "url": "https://www.jeunesse.at/ueber-uns/wer-wir-sind",
+      "reason": "Young audiences and early-career artists are core mission; not treated as an open full-orchestra application."
+    }
+  ]
+}
