@@ -19,7 +19,7 @@ For a complete disposable PostgreSQL integration test on Fujitsu:
 python3 qa_import_observations.py
 ```
 The latter creates an isolated random QA DB with PUBLIC privileges revoked,
-applies 001/002/003, tests with synthetic preflight inputs, drops the QA DB,
+applies 001–005, tests with synthetic preflight inputs, drops the QA DB,
 and proves the production source/report counts did not change.
 It requires local peer authentication, PostgreSQL 18, psql and the current
 dedicated owner's CREATEDB permission. Do not run against another project's
@@ -28,29 +28,32 @@ database. No psycopg dependency, external HTTP, API token, new role or service.
 The import uses fixed SQL and base64-encoded validated JSON over stdin,
 never arbitrary SQL or payload in process arguments. Local socket,
 search_path, database-name guard, migration guard, statement and lock
-timeouts and ON_ERROR_STOP are enforced. Both source and observation tables
-are locked in a consistent order using SHARE ROW EXCLUSIVE (self-conflicting);
-this serializes low-volume imports. Identical metadata and complete observation
-set => NOOP; same report hash with changed metadata/row set => reject.
+timeouts and ON_ERROR_STOP are enforced. READ COMMITTED and the unique report
+key with INSERT ON CONFLICT DO NOTHING serialize concurrent imports of that
+report without requiring UPDATE/DELETE/MAINTAIN privileges. On conflict the
+next SQL statement compares complete metadata and all observation rows.
+Identical content => NOOP; changed content with same hash => reject.
 Different report hash is retained as a competing revision, never summed.
 Rows are inserted in one transaction. A SQL failure rolls back the source
 and its rows; uncertain connection outcomes require reconciliation/retry.
 No reviewed revision or settlement row is selected by the importer.
 
-QA: 25/25 checks on PostgreSQL 18.7, including concurrent same-report import,
+QA: 27/27 checks on PostgreSQL 18.7 after migrations 001–005, including concurrent same-report import,
 conflicting amount, provenance, warning count and missing row; unknown
 currency, duplicate rows/JSON keys, non-finite constants, oversize file,
 false settlement, overprecision, expected SHA mismatch, deliberate SQL
 constraint failure after metadata insert, rollback, competing revisions,
 no reviewed totals, production unchanged, and QA DB removal.
-Hashes: import_observations.py 26b9a46a47b510b2f7dfa28081c06fc7a3e6f0fbe9fd542b5925a28b5b1d1274;
-qa_import_observations.py 8d3335b7943006156f139674abb961d5470e059ea2d69a70d160a49c636f5ae4.
+Hashes: import_observations.py db367ec01f9bb8f0090d73ed456734fbb58aa4df432d1564b4a931b55fad4776;
+qa_import_observations.py b40abe8185824a318a74771dbba32579a7ae19a48e776fb4f44975fb1fea5dcf.
 No raw provider statements have been imported.
 
 Live import remains deliberately prohibited in both Python and SQL. Next
 acceptance: confirm report/account provenance and currency precision using
-real official reports, separate roles, enforce immutable review history,
+real official reports, separate service identities (role-group script tested; production groups pending),
 and complete independent encrypted backup/restore. Do not lift the guard
 merely to show a PASS. Relevant official documentation:
 https://www.postgresql.org/docs/18/app-psql.html
 https://www.postgresql.org/docs/18/explicit-locking.html
+
+2026-12-19: exact importer SQL also passed under the restricted import role in the isolated-cluster role QA. See ROLE-GROUPS.md. Live import remains disabled.

@@ -90,7 +90,7 @@ def validate(report, currencies):
     return report
 
 SQL = """
-BEGIN;
+BEGIN ISOLATION LEVEL READ COMMITTED;
 SET LOCAL search_path=pg_catalog,pg_temp;
 SET LOCAL lock_timeout='5s';
 SET LOCAL statement_timeout='30s';
@@ -104,7 +104,6 @@ BEGIN
    RAISE EXCEPTION 'IMPORT_MIGRATION_REQUIRED';
  END IF;
 END $guard$;
-LOCK TABLE revenue_432.source_report,revenue_432.reported_observation IN SHARE ROW EXCLUSIVE MODE;
 CREATE TEMP TABLE import_meta ON COMMIT DROP AS
 SELECT d->>'source' AS source,d->>'report_sha256' AS report_sha256,
        d->>'schema' AS report_schema,(d->>'warning_count')::integer AS warning_count,
@@ -117,14 +116,17 @@ FROM import_meta m CROSS JOIN LATERAL jsonb_to_recordset(m.observations)
  AS r(period text,currency text,metric text,amount text,calendar text);
 CREATE TEMP TABLE import_result (result text, n bigint);
 DO $import$
-DECLARE m record; stored record; present boolean; n bigint;
+DECLARE m record; stored record; inserted_count bigint; n bigint;
 BEGIN
  SELECT * INTO STRICT m FROM import_meta;
- SELECT * INTO stored FROM revenue_432.source_report s
- WHERE s.source=m.source AND s.report_sha256=m.report_sha256;
- present := FOUND;
  SELECT count(*) INTO n FROM import_rows;
- IF present THEN
+ INSERT INTO revenue_432.source_report(source,report_sha256,report_schema,warning_count,source_hashes)
+ VALUES(m.source,m.report_sha256,m.report_schema,m.warning_count,m.source_hashes)
+ ON CONFLICT (source,report_sha256) DO NOTHING;
+ GET DIAGNOSTICS inserted_count = ROW_COUNT;
+ IF inserted_count = 0 THEN
+   SELECT * INTO STRICT stored FROM revenue_432.source_report s
+   WHERE s.source=m.source AND s.report_sha256=m.report_sha256;
    IF (stored.report_schema,stored.warning_count,stored.source_hashes)
       IS DISTINCT FROM (m.report_schema,m.warning_count,m.source_hashes)
       OR EXISTS (
@@ -142,8 +144,6 @@ BEGIN
    END IF;
    INSERT INTO import_result VALUES ('NOOP',n);
  ELSE
-   INSERT INTO revenue_432.source_report(source,report_sha256,report_schema,warning_count,source_hashes)
-   VALUES(m.source,m.report_sha256,m.report_schema,m.warning_count,m.source_hashes);
    INSERT INTO revenue_432.reported_observation(source,report_sha256,period,currency,metric,amount,calendar)
    SELECT source,report_sha256,period,currency,metric,amount,calendar FROM import_rows;
    INSERT INTO import_result VALUES ('CREATED',n);
